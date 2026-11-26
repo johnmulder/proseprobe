@@ -201,6 +201,15 @@ This article delves into the intricate tapestry of modern software architecture.
 This article explores the complex structure of modern software architecture.
 ```
 
+Literal/named exceptions also preserve woven or embroidered tapestries, Old/New
+Testament, dynamic dispatch/typing/linking/programming/allocation, ecosystem
+biodiversity/restoration, and network/memory/radio/channel bandwidth. These are
+narrow matched-span exceptions; figurative uses elsewhere still receive prompts.
+V001 omits synonym suggestions for `nuanced`, `testament`, `quietly`, `deeply`,
+`arguably`, and `stakeholders`: a literal substitution can change meaning or
+certainty. Their findings remain review prompts. Vocabulary confidence is a
+heuristic priority, not an independently calibrated error probability.
+
 ---
 
 ### V002: Collaborative Phrases

@@ -116,16 +116,15 @@ AI_VOCABULARY_TIER3 = {
 # Combined vocabulary (all tiers)
 AI_VOCABULARY = AI_VOCABULARY_TIER1 | AI_VOCABULARY_TIER2 | AI_VOCABULARY_TIER3
 
-# Suggested replacements for diagnostic output
+# Suggested replacements for diagnostic output. Omit alternatives that change
+# evidential force, ownership, or distinctions without sentence-level judgment.
 VOCABULARY_SUGGESTIONS: dict[str, str] = {
     # Tier 1
     "delve": "explore",
     "tapestry": "collection",
     "multifaceted": "complex",
     "intricately": "closely",
-    "nuanced": "subtle",
     "underscores": "shows",
-    "testament": "proof",
     "interplay": "interaction",
     "showcasing": "showing",
     "underscoring": "showing",
@@ -157,10 +156,7 @@ VOCABULARY_SUGGESTIONS: dict[str, str] = {
     "empower": "enable",
     "endeavor": "effort",
     # Magic adverbs
-    "quietly": "silently",
-    "deeply": "very",
     "fundamentally": "basically",
-    "arguably": "perhaps",
     # Journalism impact words
     "bombshell": "surprise",
     "shocking": "surprising",
@@ -171,7 +167,6 @@ VOCABULARY_SUGGESTIONS: dict[str, str] = {
     "uproar": "outcry",
     # Pseudo-tech jargon
     "ecosystem": "system",
-    "stakeholders": "participants",
     "narrative": "story",
     # Academic jargon (academic tropes)
     "problematize": "question",

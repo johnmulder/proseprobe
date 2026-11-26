@@ -2773,3 +2773,66 @@ def test_technical_terms_and_review_choices_remain_supported() -> None:
     )
     [issue] = rule.check("We value synergy among the contributors.", "guide.md")
     assert issue.suggestion == "cooperation, collaboration"
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        "The tapestry was woven in 1650.",
+        "A woven tapestry hangs on the wall.",
+        "Read the New Testament before the commentary.",
+        "The Old\nTestament contains this passage.",
+        "The compiler uses dynamic dispatch.",
+        "Measure the ecosystem biodiversity.",
+        "The network bandwidth is 100 Mbps.",
+    ],
+)
+def test_vocabulary_preserves_literal_and_named_uses(content: str) -> None:
+    assert AIVocabularyRule().check(content, "draft.md") == []
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        "The tapestry of modern development needs attention.",
+        "This is a testament to our success.",
+        "Our dynamic team delivers results.",
+        "Our ecosystem of partners is growing.",
+        "I lack the bandwidth for another meeting.",
+    ],
+)
+def test_vocabulary_literal_exceptions_keep_figurative_prompts(content: str) -> None:
+    assert AIVocabularyRule().check(content, "draft.md")
+
+
+@pytest.mark.parametrize(
+    "word", ["nuanced", "testament", "quietly", "deeply", "arguably", "stakeholders"]
+)
+def test_vocabulary_avoids_meaning_changing_substitutions(word: str) -> None:
+    [issue] = AIVocabularyRule().check(f"A {word} example.", "draft.md")
+    assert issue.suggestion is None
+    assert "consider" not in issue.message
+
+
+def test_literal_exception_preserves_only_the_matched_occurrence() -> None:
+    content = "The tapestry was woven beside a tapestry of ideas."
+    [issue] = AIVocabularyRule().check(content, "draft.md")
+    assert issue.column == content.rindex("tapestry") + 1
+
+
+@pytest.mark.parametrize(
+    ("content", "filename"),
+    [
+        ("Read the **New** Testament.", "draft.md"),
+        ("Read the `New` Testament.", "draft.md"),
+        ("# The network\n# bandwidth is limited.\n", "draft.py"),
+        ('def f():\n    """Use dynamic dispatch."""\n', "draft.py"),
+    ],
+)
+def test_literal_context_uses_source_mapping(content: str, filename: str) -> None:
+    issues = AIVocabularyRule().check(content, filename)
+    if "`New`" in content:
+        # Code cannot supply the prose context needed to exempt Testament.
+        assert len(issues) == 1
+    else:
+        assert issues == []

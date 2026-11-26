@@ -245,6 +245,13 @@ class AIVocabularyRule(Rule):
     _TECHNICAL_PATTERNS: ClassVar[tuple[re.Pattern[str], ...]] = tuple(
         re.compile(pattern, re.IGNORECASE)
         for pattern in (
+            # Preserve only explicit literal/named constructions, not whole sentences.
+            r"\b(?P<term>tapestry)\s+(?:was|is|had\s+been|has\s+been)\s+(?:woven|embroidered|hung)\b",
+            r"\b(?:woven|embroidered|medieval)\s+(?P<term>tapestry)\b",
+            r"\b(?:Old|New)(?:\*\*|__)?\s+(?P<term>Testament)\b",
+            r"\b(?P<term>dynamic)\s+(?:dispatch|typing|linking|programming|allocation)\b",
+            r"\b(?P<term>ecosystem)\s+(?:biodiversity|restoration)\b",
+            r"\b(?:network|memory|radio|channel)\s+(?P<term>bandwidth)\b",
             r"\b(?P<term>robust)\s+regressions?\b",
             r"\bstatistically\s+(?P<term>significant)\b",
             r"\b(?P<term>fundamental)\s+theorem\s+of\s+(?:calculus|algebra|arithmetic)\b",
