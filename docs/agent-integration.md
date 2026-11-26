@@ -92,6 +92,40 @@ proof that stdout is empty, because info findings may still be present. On exit
 `2` or `3`, fix the invocation, configuration, or input access before editing
 prose.
 
+## Advisory editing pass
+
+For drafts without an established project policy, start with the profile matching
+its audience, for example `--profile general` or `--profile technical-docs`.
+Profiles include informational findings; inspect them without treating them as
+required edits. Keep the same policy for the before and after scans.
+
+For each distinct editing decision, read the whole paragraph and classify the
+finding as **revise**, **intentional**, or **uncertain**. Group overlapping spans
+for review while retaining every original diagnostic. Confidence prioritizes
+inspection; it is not a calibrated probability that the wording needs changing.
+A vocabulary match alone does not prove overuse, an error, or LLM authorship.
+
+Use this instruction when asking an LLM to review the diagnostics:
+
+> Use these diagnostics as editorial questions. For each proposed edit, explain
+> the concrete benefit to this paragraph: clearer meaning, less repetition,
+> more specific wording, or repaired markup. Preserve facts, uncertainty,
+> scope, technical distinctions, quotations, and the author's voice. Leave
+> intentional wording unchanged and mark ambiguous cases uncertain. Do not
+> replace a word solely because it appears in the vocabulary list. Consolidate
+> overlapping findings into one decision. Return the revised draft and a short
+> ledger of changed and deliberately retained findings with reasons.
+
+Prefer removing an empty claim or naming its subject over exchanging one vague
+adjective for another. Judge the entire revised sentence; a shorter synonym may
+lose a useful distinction. A missing suggestion means the tool does not offer a
+replacement, not that the word must be deleted.
+
+Review the diff, then rescan. Stop when no further edits have a clear benefit;
+remaining intentional or uncertain findings can stay. Warning-count reductions
+are mechanical observations, not evidence of improved writing. Review argument,
+evidence, factual accuracy, and document-wide organization separately.
+
 ## Repair loop
 
 1. Run `check --format jsonl` on the task's files from the project root.

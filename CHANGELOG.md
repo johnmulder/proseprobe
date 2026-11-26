@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 0.1.0 - Unreleased
 
+### Changed
+
+- V001 preserves additional explicit literal and technical constructions and
+  omits six potentially meaning-changing synonym suggestions.
+- Agent integration guidance now defines an advisory review with intentional
+  and uncertain dispositions, paragraph-level edit reasons, and a stopping rule.
+
 ### Added
 
 - Experimental C010 explicit return-documentation conflicts and opt-in M012
