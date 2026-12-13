@@ -90,7 +90,11 @@ class FileDiscovery:
         ignored = self._gitignored(
             [file for file in files if file not in explicit_files], roots
         )
-        return [file for file in files if file not in ignored]
+        return [
+            file
+            for file in files
+            if file not in ignored and (file in explicit_files or file.is_file())
+        ]
 
     def _is_excluded(self, file: Path, roots: list[Path]) -> bool:
         """Check if a file should be excluded."""

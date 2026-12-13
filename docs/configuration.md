@@ -140,6 +140,8 @@ exclude = ["venv/**", ".venv/**", "node_modules/**", ".git/**"]
 
 `include` controls files discovered from directory arguments. An explicitly
 named file bypasses `include` and `.gitignore`, but still respects `exclude`.
+If a directory matches a file pattern, discovery skips the directory itself
+and still considers matching files inside it.
 
 `exclude` matches path components. `*`, `?`, and bracket expressions stay within
 one component; `**` matches zero or more components. A trailing `/` excludes a
