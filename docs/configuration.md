@@ -288,8 +288,11 @@ Only documented keys are accepted in the proseprobe configuration table and its
 nested vocabulary, threshold, and per-file-ignore tables. Rule IDs and category
 prefixes are normalized to uppercase; repeated references are collapsed.
 Unknown profiles, keys, or rule references stop scan commands with exit code 2.
-`--show-config` prints the effective normalized policy and the explicit or
-auto-discovered source path, or `default` when no file was loaded.
+`--show-config` prints the effective policy, including vocabulary and
+thresholds, and the explicit or discovered source path. It shows
+`default` when no file was loaded. Vocabulary lists use lowercase and
+omit duplicates. Allowed words take precedence over additional words.
+Baseline selection is separate. Pass `--baseline PATH` on the scan itself.
 
 ## Example Configuration
 

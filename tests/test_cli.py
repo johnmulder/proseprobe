@@ -3117,3 +3117,75 @@ def test_stdin_uses_utf8_and_file_newlines_independent_of_text_stream_encoding(
         run_cli("check", "-", "--filename", "a.md", *options, stdin=source.decode())
         == expected
     )
+
+
+def test_show_config_lists_default_vocabulary_and_thresholds(tmp_path: Path) -> None:
+    path = tmp_path / "settings.toml"
+    path.write_text("")
+    result = run_cli("check", "--config", str(path), "--show-config", str(tmp_path))
+    assert result.exit_code == 0
+    assert "vocabulary.allowed: []" in result.stdout
+    assert "vocabulary.additional: []" in result.stdout
+    assert (
+        "vocabulary.allowed_phrases: ['all notable changes', 'critical issue']"
+        in result.stdout
+    )
+    for name, value in asdict(Config().thresholds).items():
+        assert f"thresholds.{name}: {value}\n" in result.stdout
+
+
+def test_show_config_reflects_scanned_vocabulary_and_thresholds(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    path = tmp_path / ".proseprobe.toml"
+    path.write_text(
+        'minimum_severity = "error"\nmin_confidence = "high"\n'
+        '[vocabulary]\nallowed = ["DELVE", "delve"]\n'
+        'additional = ["Delve", "Widget", "widget"]\n'
+        'allowed_phrases = ["Special Case"]\n'
+        "[thresholds]\nrule_of_three = 42\n"
+        '[severity]\nv001 = "error"\n'
+        '[[per-file-ignores]]\npattern = "muted.md"\nignore = ["v001"]\n'
+    )
+    draft = tmp_path / "draft.md"
+    triad = "One, two, and three.\n"
+    draft.write_text("Delve. Widget.\nSpecial case widget.\n" + triad * 42)
+    (tmp_path / "muted.md").write_text("Widget.\n")
+    options = (
+        "check",
+        ".",
+        "--profile",
+        "general",
+        "--select",
+        "V001,S001",
+        "--format",
+        "jsonl",
+    )
+    result = run_cli(*options, "--show-config")
+    assert result.exit_code == 0
+    assert f"Config file: {path.resolve()}" in result.stdout
+    assert "Minimum severity: info" in result.stdout
+    assert "Minimum confidence: medium" in result.stdout
+    assert "Severity overrides: {'V001': 'error'}" in result.stdout
+    assert (
+        "Per-file ignores: [{'pattern': 'muted.md', 'ignore': ['V001']}]"
+        in result.stdout
+    )
+    assert "vocabulary.allowed: ['delve']" in result.stdout
+    assert "vocabulary.additional: ['widget']" in result.stdout
+    assert "vocabulary.allowed_phrases: ['special case']" in result.stdout
+    assert "thresholds.rule_of_three: 42" in result.stdout
+
+    scan = run_cli(*options)
+    assert scan.exit_code == 1
+    [issue] = [json.loads(line) for line in scan.stdout.splitlines()]
+    assert issue["severity"] == "error"
+    assert issue["path"] == "draft.md"
+    assert (issue["line"], issue["column"]) == (1, 8)
+    draft.write_text(triad * 43)
+    scan = run_cli(*options)
+    assert scan.exit_code == 0
+    assert [json.loads(line)["rule_id"] for line in scan.stdout.splitlines()] == [
+        "S001"
+    ] * 43

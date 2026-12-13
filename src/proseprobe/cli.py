@@ -7,6 +7,7 @@ import io
 import json
 import sys
 import time
+from dataclasses import asdict
 from pathlib import Path
 from threading import TIMEOUT_MAX
 from typing import TYPE_CHECKING
@@ -252,12 +253,16 @@ def _cmd_check(args: argparse.Namespace) -> int:
         print(f"  Ignore: {config.ignore}")
         print(f"  Include patterns: {config.include}")
         print(f"  Exclude patterns: {config.exclude}")
-        config_severity = args.severity or config.severity
-        print(f"  Minimum severity: {config_severity}")
-        config_confidence = args.min_confidence or (
-            "medium" if args.hide_low else config.min_confidence
-        )
-        print(f"  Minimum confidence: {config_confidence}")
+        print(f"  Minimum severity: {config.severity}")
+        print(f"  Minimum confidence: {config.min_confidence}")
+        allowed = {word.lower() for word in config.vocabulary.allowed}
+        additional = {word.lower() for word in config.vocabulary.additional}
+        phrases = {phrase.lower() for phrase in config.vocabulary.allowed_phrases}
+        print(f"  vocabulary.allowed: {sorted(allowed)}")
+        print(f"  vocabulary.additional: {sorted(additional - allowed)}")
+        print(f"  vocabulary.allowed_phrases: {sorted(phrases)}")
+        for name, value in asdict(config.thresholds).items():
+            print(f"  thresholds.{name}: {value}")
         if config.severity_overrides:
             print(f"  Severity overrides: {config.severity_overrides}")
         if config.per_file_ignores:
