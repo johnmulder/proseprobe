@@ -347,6 +347,23 @@ def test_legacy_unbound_evaluation_is_rejected(side: str) -> None:
         paired_report(original, revision, ORIGINAL, REVISION)
 
 
+@pytest.mark.parametrize("separator", ["\u2028", "\u2029", "\f"])
+def test_pair_coordinates_preserve_intraline_separators(separator: str) -> None:
+    raw = f"a{separator}b\r\nNotable".encode()
+    diagnostic = finding(line=2, end_line=2)
+    original = evaluation(raw, "original", [diagnostic])
+    revision = evaluation(REVISION, "revision", [])
+    report = paired_report(original, revision, raw, REVISION)
+    assert report["original"]["findings"] == [diagnostic]
+
+    # Neither the internal separator nor a trailing newline creates a third line.
+    for suffix in (b"", b"\r\n"):
+        source = raw + suffix
+        bogus = evaluation(source, "original", [finding(line=3, end_line=3)])
+        with pytest.raises(ValueError, match="outside source bytes"):
+            paired_report(bogus, revision, source, REVISION)
+
+
 def test_invalid_utf8_bytes_do_not_claim_utf8_source_binding() -> None:
     original = evaluation(b"\xff", "original", [])
     revision = evaluation(REVISION, "revision", [])
