@@ -268,8 +268,9 @@ class SuperficialAnalysisRule(Rule):
         issues: list[Issue] = []
         for line_num, line in iter_prose_block_lines(content, filename):
             for pattern in PARTICIPLE_CHAIN_PATTERNS:
-                match = re.search(pattern, line, re.IGNORECASE)
-                if match:
+                for match in re.finditer(pattern, line, re.IGNORECASE):
+                    if not matches_source_line(content, line_num, match):
+                        continue
                     issues.append(
                         Issue(
                             rule_id=self.id,
@@ -280,6 +281,7 @@ class SuperficialAnalysisRule(Rule):
                             severity=self.severity,
                         )
                     )
+                    break
 
         return issues
 

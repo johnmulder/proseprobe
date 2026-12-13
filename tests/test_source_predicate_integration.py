@@ -305,6 +305,7 @@ def test_vocabulary_requires_source_backed_words(
     [
         ("V007", "Automation `x` paradox. Innovation trap."),
         ("S001", "Speed, `x` size, and cost. " + "Red, blue, and green. " * 3),
+        ("S006", "We are leveraging `x` its virtues, enhancing performance."),
         ("S007", "Use examples from `x` basic to advanced."),
         (
             "S018",
@@ -621,3 +622,10 @@ def test_comparative_suppression_leaves_other_claims_visible(config_path: Path) 
             )
         ],
     )
+
+
+def test_participle_chain_keeps_later_valid_match() -> None:
+    source = "Using `x` the data, gaining ground. Taking the lead, giving credit."
+    rule = next(rule for rule in get_all_rules() if rule.id == "S006")
+    [issue] = rule.check(source, "draft.md")
+    assert source[issue.column - 1 : issue.end_column - 1] == "Taking the lead, giving"
