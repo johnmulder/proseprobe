@@ -112,7 +112,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Malformed configuration and invalid UTF-8 input now return the documented
   exit codes. Configuration display includes vocabulary and thresholds.
 - Mixed quote detection skips internal apostrophes. Vocabulary suggestions
-  preserve initial capitals and omit unsafe substitutions in recognized
+  preserve sentence-initial capitals and omit unsafe substitutions in recognized
   contexts, including some quotations and technical terms.
 
 - Preserved V001 technical `key` occurrences in supported duplicate and record

@@ -46,6 +46,30 @@ from GitHub:
 python -m pip install "proseprobe @ git+https://github.com/johnmulder/proseprobe.git"
 ```
 
+### After publication
+
+Once version 0.1.0 is available on PyPI, choose one of these commands.
+Use pip in a virtual environment or pipx for an isolated command-line tool.
+
+```bash
+python -m pip install "proseprobe==0.1.0"
+```
+
+```bash
+pipx install "proseprobe==0.1.0"
+```
+
+When the `v0.1.0` tag exists, the corresponding entry in
+`.pre-commit-config.yaml` will be
+
+```yaml
+repos:
+  - repo: https://github.com/johnmulder/proseprobe
+    rev: v0.1.0
+    hooks:
+      - id: proseprobe
+```
+
 ## Quick Start
 
 ```bash
