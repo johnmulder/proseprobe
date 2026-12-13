@@ -2862,3 +2862,33 @@ def test_local_link_baseline_retains_only_reviewed_destination(tmp_path: Path) -
     [record] = [json.loads(line) for line in changed.stdout.splitlines()]
     assert record["rule_id"] == "M012"
     assert "other.md" in record["message"]
+
+
+@pytest.mark.parametrize("newline", ["\n", "\r\n", "\r"])
+def test_baseline_tracks_physical_lines_after_unicode_separator(
+    tmp_path: Path, newline: str
+) -> None:
+    path = tmp_path / "a.md"
+    base = tmp_path / "base.json"
+    args = (
+        str(path),
+        "--profile",
+        "general",
+        "--select",
+        "V001",
+        "--baseline",
+        str(base),
+    )
+    prefix = "one\u2028two" + newline
+    path.write_bytes((prefix + "Delve.").encode())
+    assert run_cli("baseline", "create", *args).exit_code == 0
+    assert json.loads(base.read_text())["entries"][0]["match"] == "delve"
+    path.write_bytes((newline + prefix + "Delve." + newline).encode())
+    assert run_cli("check", *args).exit_code == 0
+    path.write_bytes((prefix + "Meticulous.").encode())
+    result = run_cli("check", *args, "--format", "jsonl")
+    assert result.exit_code == 1
+    assert json.loads(result.stdout)["line"] == 2
+    summary = run_cli("baseline", "summary", *args)
+    assert "Stale: 1" in summary.stdout
+    assert "New: 1" in summary.stdout

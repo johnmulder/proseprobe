@@ -386,6 +386,10 @@ final entry counts.
 
 Version 2 stores deterministic entries containing a repository-relative path,
 rule ID, normalized matched source, and a hash of limited same-line context.
+Baseline coordinates follow file scans. CRLF and CR become LF, while U+2028,
+U+2029 and form feed stay within a physical line. Earlier entries for files
+with these characters may point at the wrong text. Inspect stale and new
+counts with `baseline summary` before deciding whether to change a baseline.
 Concrete multiline findings include their complete matched source in the hash,
 so a changed continuation cannot match an accepted first token alone. Earlier
 first-token identities for multiline findings remain readable but become stale;

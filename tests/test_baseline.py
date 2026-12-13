@@ -442,3 +442,14 @@ class TestFilterNewIssues:
 
         # No issues should remain
         assert len(filtered) == 0
+
+
+@pytest.mark.parametrize("separator", ["\u2028", "\u2029", "\f", "\x85"])
+def test_multiline_match_uses_only_physical_source_lines(
+    tmp_path: Path, separator: str
+) -> None:
+    source = f"one{separator}two\nWe retry in\norder to recover."
+    [issue] = WordyPhraseRule().check(source, "case.md")
+    baseline = Baseline(tmp_path / "base.json")
+    baseline.add_issue(issue, tmp_path / "case.md", source, tmp_path)
+    assert baseline.entries[0].match == "in order to"

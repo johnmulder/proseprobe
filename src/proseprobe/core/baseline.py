@@ -255,10 +255,12 @@ class Baseline:
     def _build_entry(
         self, issue: Issue, file_path: Path, content: str, workspace: Path | None
     ) -> BaselineEntry:
-        line = _issue_line(content, issue.line)
+        # Match the scanner after universal newline decoding. Unicode
+        # separators inside a line are content, not source line breaks.
+        lines = content.split("\n")
+        line = lines[issue.line - 1] if 1 <= issue.line <= len(lines) else ""
         start = min(max(issue.column - 1, 0), len(line))
         end = start
-        lines = content.splitlines()
         multiline = (
             issue.end_line is not None
             and 1 <= issue.line < issue.end_line <= len(lines)
@@ -345,13 +347,6 @@ class Baseline:
 
 def _normalize(value: str) -> str:
     return " ".join(value.split()).casefold()
-
-
-def _issue_line(content: str, line_number: int) -> str:
-    lines = content.splitlines()
-    if 1 <= line_number <= len(lines):
-        return lines[line_number - 1]
-    return ""
 
 
 def _relative_path(file_path: Path, workspace: Path | None) -> str:
