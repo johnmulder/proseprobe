@@ -3189,3 +3189,63 @@ def test_show_config_reflects_scanned_vocabulary_and_thresholds(
     assert [json.loads(line)["rule_id"] for line in scan.stdout.splitlines()] == [
         "S001"
     ] * 43
+
+
+@pytest.mark.parametrize(
+    ("name", "prefix"), [("wrapped.md", "> "), ("wrapped.py", "# ")]
+)
+@pytest.mark.parametrize("format_name", ["json", "jsonl", "sarif"])
+def test_wrapped_unicode_region_agrees_on_disk_and_stdin(
+    tmp_path: Path, name: str, prefix: str, format_name: str
+) -> None:
+    path = tmp_path / name
+    source = f"{prefix}Café 🍐 I hope\n{prefix}this helps."
+    path.write_text(source)
+    options = ("--format", format_name, "--select", "V002")
+    disk = run_cli("check", str(path), *options)
+    stream = run_cli("check", "-", "--filename", str(path), *options, stdin=source)
+    assert disk == stream
+    assert disk.exit_code == 1
+    payload = json.loads(disk.stdout)
+    if format_name == "sarif":
+        [result] = payload["runs"][0]["results"]
+        region = result["locations"][0]["physicalLocation"]["region"]
+        actual = tuple(
+            region[k] for k in ("startLine", "startColumn", "endLine", "endColumn")
+        )
+    else:
+        record = payload if format_name == "jsonl" else payload["files"][0]["issues"][0]
+        actual = tuple(record[k] for k in ("line", "column", "end_line", "end_column"))
+    assert actual == (1, source.index("I hope") + 1, 2, len(prefix + "this helps") + 1)
+
+
+def test_parallel_policy_matches_serial_with_suppressions_and_baseline(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / ".proseprobe.toml").write_text(
+        'profile="general"\nminimum_severity="error"\nmin_confidence="high"\n'
+        '[severity]\nV001="error"\nV002="error"\n'
+    )
+    Path("a.md").write_text("Delve.\n")
+    Path("b.md").write_text(
+        "<!-- proseprobe-ignore-next-line V001 -->\nDelve.\nI hope this helps.\n"
+    )
+    base = ("--baseline", "base.json")
+    assert run_cli("baseline", "create", ".", *base).exit_code == 0
+    Path("a.md").write_text("Delve.\nMeticulous.\n")
+    Path("c.py").write_text("# Delve.\n")
+    options = ("--format", "jsonl", *base)
+    paths = ("a.md", "b.md", "c.py")
+    serial = [run_cli("check", path, *options) for path in paths]
+    directory = run_cli("check", ".", *options)
+    reverse = run_cli("check", *reversed(paths), *options)
+    assert directory == reverse
+    assert directory.exit_code == 1
+    assert [result.exit_code for result in serial] == [1, 0, 1]
+    assert directory.stdout == "".join(result.stdout for result in serial)
+    records = [json.loads(line) for line in directory.stdout.splitlines()]
+    assert [(r["path"], r["line"], r["rule_id"], r["severity"]) for r in records] == [
+        ("a.md", 2, "V001", "error"),
+        ("c.py", 1, "V001", "error"),
+    ]

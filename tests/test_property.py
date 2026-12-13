@@ -324,3 +324,17 @@ class TestBaselineEntry:
         bl.add_issue(issue, P("test.md"), content)
 
         assert bl.entries == first
+
+
+@given(
+    prefix=st.text(alphabet="üçñ🍐é中", max_size=12),
+    code=st.text(alphabet="a_1b", min_size=1, max_size=12),
+    marker=st.sampled_from(["`", "``"]),
+)
+def test_masked_gap_does_not_supply_layout_whitespace(
+    prefix: str, code: str, marker: str
+) -> None:
+    line = f"{prefix} interrogate {marker}{code}{marker} the idea. Delve."
+    [issue] = AIVocabularyRule().check(line, "notes.md")
+    assert issue.column == line.index("Delve") + 1
+    assert issue.end_column == issue.column + len("Delve")

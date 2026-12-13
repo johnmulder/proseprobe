@@ -408,3 +408,30 @@ class TestQuietText:
         output = format_results(results, quiet=True)
 
         assert output == "doc.md:2:1: V002 [error] Error"
+
+
+def test_shared_source_range_retains_both_ids_across_structured_reports() -> None:
+    from proseprobe.rules.vocab import AIVocabularyRule, PromotionalLanguageRule
+
+    source = "Été 🍐 groundbreaking."
+    issues = [
+        rule.check(source, "draft.md")[0]
+        for rule in (AIVocabularyRule(), PromotionalLanguageRule())
+    ]
+    results = {Path("draft.md"): issues}
+    group = json.loads(format_results(results, "json"))["files"][0]["issues"]
+    lines = [json.loads(line) for line in format_results(results, "jsonl").splitlines()]
+    sarif = json.loads(format_results(results, "sarif"))["runs"][0]
+    assert sarif["columnKind"] == "unicodeCodePoints"
+    start = source.index("groundbreaking") + 1
+    end = start + len("groundbreaking")
+    expected = [("V001", start, end), ("V004", start, end)]
+    for records in [group, lines]:
+        assert [
+            (r["rule_id"], r["column"], r["end_column"]) for r in records
+        ] == expected
+    actual = []
+    for result in sarif["results"]:
+        region = result["locations"][0]["physicalLocation"]["region"]
+        actual.append((result["ruleId"], region["startColumn"], region["endColumn"]))
+    assert actual == expected
