@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from proseprobe.config import ConfigError
+from proseprobe.core.linter import LintReadError
 from proseprobe.rules.base import Issue
 
 __all__ = [
@@ -211,12 +212,14 @@ class Baseline:
         self,
         results: dict[Path, list[Issue]],
         workspace: Path | None = None,
+        *,
+        source_hashes: dict[Path, bytes] | None = None,
     ) -> BaselineComparison:
         """Partition current issue identities into active, stale, and new sets."""
         current: set[BaselineEntry] = set()
         legacy_by_entry: dict[BaselineEntry, str] = {}
         for file_path, issues in results.items():
-            content = file_path.read_text(encoding="utf-8")
+            content = read_baseline_source(file_path, source_hashes)
             for issue in issues:
                 entry = self._build_entry(issue, file_path, content, workspace)
                 current.add(entry)
@@ -386,18 +389,30 @@ def resolve_workspace(paths: list[Path]) -> Path:
         ) from exc
 
 
+def read_baseline_source(path: Path, source_hashes: dict[Path, bytes] | None) -> str:
+    """Verify the decoded source used for baseline coordinates still matches the scan."""
+    try:
+        content = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        raise LintReadError(path, str(exc)) from exc
+    if source_hashes is not None and hashlib.sha256(
+        content.encode()
+    ).digest() != source_hashes.get(path):
+        raise LintReadError(path, "source changed during scan")
+    return content
+
+
 def filter_new_issues(
     results: dict[Path, list[Issue]],
     baseline: Baseline,
     workspace: Path | None = None,
+    *,
+    source_hashes: dict[Path, bytes] | None = None,
 ) -> dict[Path, list[Issue]]:
     """Filter results to only issues absent from the loaded baseline."""
     filtered: dict[Path, list[Issue]] = {}
     for file_path, issues in results.items():
-        try:
-            content = file_path.read_text(encoding="utf-8")
-        except OSError:
-            continue
+        content = read_baseline_source(file_path, source_hashes)
         new_issues = [
             issue
             for issue in issues

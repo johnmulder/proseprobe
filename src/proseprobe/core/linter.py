@@ -1,6 +1,7 @@
 """Main linting orchestrator."""
 
 import fnmatch
+import hashlib
 import os
 import subprocess
 from collections.abc import Callable
@@ -46,6 +47,7 @@ class LintResults:
 
     issues_by_file: dict[Path, list[Issue]]
     files_checked: int = 0
+    source_hashes: dict[Path, bytes] | None = None
 
 
 class FileDiscovery:
@@ -229,11 +231,14 @@ class Linter:
 
     def check_file(self, path: Path) -> list[Issue]:
         """Read and check a single file for issues."""
+        return self._scan_file(path)[0]
+
+    def _scan_file(self, path: Path) -> tuple[list[Issue], str]:
         try:
             content = path.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError) as exc:
             raise LintReadError(path, str(exc)) from exc
-        return self._check_content(content, path, source_path=path.absolute())
+        return self._check_content(content, path, source_path=path.absolute()), content
 
     def check_content(self, content: str, path: Path) -> list[Issue]:
         """Check in-memory content using a path for file-specific policy."""
@@ -294,11 +299,12 @@ class Linter:
             and issue.rule_id[0] not in ignored_by_line.get(issue.line, set())
         ]
 
-    def check(self, paths: list[Path]) -> LintResults:
+    def check(self, paths: list[Path], *, verify_sources: bool = False) -> LintResults:
         """Check multiple paths for issues.
 
         Args:
             paths: Files or directories to check.
+            verify_sources: Retain digests to verify baseline rereads.
 
         Returns:
             Results containing issues by file and the number of files checked.
@@ -309,7 +315,16 @@ class Linter:
 
         worker_count = min(32, (os.cpu_count() or 1) + 4)
 
-        file_results: list[tuple[Path, list[Issue]]]
+        def scan(path: Path) -> tuple[Path, list[Issue], bytes]:
+            if not verify_sources:
+                return path, self.check_file(path), b""
+            issues, text = self._scan_file(path)
+            return (
+                path,
+                issues,
+                hashlib.sha256(text.encode()).digest() if issues else b"",
+            )
+
         project_rules = self._project_rules()
         for rule in project_rules:
             rule.begin_scan()
@@ -318,20 +333,21 @@ class Linter:
                 with ThreadPoolExecutor(
                     max_workers=min(worker_count, len(files))
                 ) as pool:
-                    file_results = list(pool.map(self._check_file_with_path, files))
+                    file_results = list(pool.map(scan, files))
             else:
-                file_results = [self._check_file_with_path(file) for file in files]
+                file_results = [scan(file) for file in files]
         finally:
             for rule in project_rules:
                 rule.end_scan()
 
         file_results.sort(key=lambda item: str(item[0]))
-        issues_by_file = {path: issues for path, issues in file_results if issues}
-        return LintResults(issues_by_file, files_checked=len(files))
-
-    def _check_file_with_path(self, path: Path) -> tuple[Path, list[Issue]]:
-        """Return a file path paired with lint issues for executor mapping."""
-        return (path, self.check_file(path))
+        issues_by_file = {path: issues for path, issues, _ in file_results if issues}
+        hashes = None
+        if verify_sources:
+            hashes = {path: digest for path, _, digest in file_results if digest}
+        return LintResults(
+            issues_by_file, files_checked=len(files), source_hashes=hashes
+        )
 
     def _rule_enabled(self, rule: Rule, path: Path) -> bool:
         """Check if a rule is enabled for a file.

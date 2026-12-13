@@ -2892,3 +2892,49 @@ def test_baseline_tracks_physical_lines_after_unicode_separator(
     summary = run_cli("baseline", "summary", *args)
     assert "Stale: 1" in summary.stdout
     assert "New: 1" in summary.stdout
+
+
+@pytest.mark.parametrize(
+    "action", ["filter", "generate", "create", "update", "summary", "prune"]
+)
+@pytest.mark.parametrize("replacement", [b"Meticulous.", None, b"\xff", "denied"])
+def test_baseline_rejects_source_drift_and_reread_errors(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    action: str,
+    replacement: bytes | str | None,
+) -> None:
+    path = tmp_path / "draft.md"
+    path.write_text("Delve.")
+    base = tmp_path / "base.json"
+    original = b'{"version":2,"entries":[]}\n'
+    base.write_bytes(original)
+    read = Path.read_text
+    reads = 0
+
+    def change_after_scan(self: Path, *args, **kwargs):
+        nonlocal reads
+        if self == path:
+            reads += 1
+            if reads == 2:
+                if replacement is None:
+                    path.unlink()
+                elif isinstance(replacement, str):
+                    raise PermissionError(replacement)
+                else:
+                    path.write_bytes(replacement)
+        return read(self, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", change_after_scan)
+    commands = {
+        "filter": ("check", "--format", "jsonl"),
+        "generate": ("check", "--generate-baseline"),
+    }
+    result = run_cli(
+        *commands.get(action, ("baseline", action)), str(path), "--baseline", str(base)
+    )
+    assert result.exit_code == 3
+    assert str(path) in result.stderr
+    assert "Traceback" not in result.stderr
+    assert result.stdout == ""
+    assert base.read_bytes() == original

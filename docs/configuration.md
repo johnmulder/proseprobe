@@ -384,6 +384,10 @@ severity, inline suppression, and confidence filters before comparing entries.
 All successful maintenance actions return 0 and print active, stale, new, and
 final entry counts.
 
+If a file with findings changes or becomes unreadable between the scan and
+the baseline comparison, the command reports the path and exits with code 3.
+The previous baseline stays intact. Rerun once the file is stable.
+
 Version 2 stores deterministic entries containing a repository-relative path,
 rule ID, normalized matched source, and a hash of limited same-line context.
 Baseline coordinates follow file scans. CRLF and CR become LF, while U+2028,

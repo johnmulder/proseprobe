@@ -12,7 +12,12 @@ from typing import TYPE_CHECKING
 from proseprobe import __version__
 from proseprobe._ansi import clear_screen, style, table
 from proseprobe.config import ConfigError, load_config
-from proseprobe.core.baseline import Baseline, filter_new_issues, resolve_workspace
+from proseprobe.core.baseline import (
+    Baseline,
+    filter_new_issues,
+    read_baseline_source,
+    resolve_workspace,
+)
 from proseprobe.core.linter import Linter, LintReadError, LintResults
 from proseprobe.core.policy import filter_by_confidence, prepare_scan
 from proseprobe.core.reporter import JSON_SCHEMA_VERSION
@@ -81,10 +86,7 @@ def _apply_baseline(
     if args.generate_baseline:
         generated = Baseline(Path(args.baseline) if args.baseline else None)
         for file_path, issues in results.items():
-            try:
-                content = file_path.read_text(encoding="utf-8")
-            except (OSError, UnicodeDecodeError) as exc:
-                raise LintReadError(file_path, str(exc)) from exc
+            content = read_baseline_source(file_path, lint_results.source_hashes)
             for issue in issues:
                 generated.add_issue(issue, file_path, content, workspace)
         generated.save()
@@ -98,7 +100,9 @@ def _apply_baseline(
         return lint_results
 
     original_count = sum(len(issues) for issues in results.values())
-    filtered = filter_new_issues(results, baseline, workspace)
+    filtered = filter_new_issues(
+        results, baseline, workspace, source_hashes=lint_results.source_hashes
+    )
     new_count = sum(len(issues) for issues in filtered.values())
     if not args.quiet and args.verbose:
         print(
@@ -132,9 +136,14 @@ def _scan_paths(
     config: Config,
 ) -> LintResults:
     """Scan paths and apply all non-baseline filters."""
-    lint_results = linter.check(paths)
+    verify = args.command == "baseline" or bool(args.baseline or args.generate_baseline)
+    lint_results = linter.check(paths, verify_sources=verify)
     results = _filter_by_confidence(lint_results.issues_by_file, args, config)
-    return LintResults(results, files_checked=lint_results.files_checked)
+    return LintResults(
+        results,
+        files_checked=lint_results.files_checked,
+        source_hashes=lint_results.source_hashes,
+    )
 
 
 def _scan_content(
@@ -282,7 +291,11 @@ def _cmd_baseline(args: argparse.Namespace) -> int:
         if args.action != "create" and not baseline.load():
             raise ConfigError(baseline.baseline_path, "baseline file not found")
         lint_results = _scan_paths(linter, paths, args, config)
-        comparison = baseline.compare(lint_results.issues_by_file, workspace)
+        comparison = baseline.compare(
+            lint_results.issues_by_file,
+            workspace,
+            source_hashes=lint_results.source_hashes,
+        )
     except ConfigError as exc:
         print(f"Configuration error: {exc}", file=sys.stderr)
         return 2
