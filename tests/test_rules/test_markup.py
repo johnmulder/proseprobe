@@ -781,3 +781,14 @@ def test_empty_heading_jump_reports_opening_markers(prefix: str, suffix: str) ->
     assert source.splitlines()[2][issue.column - 1 : issue.end_column - 1] == "###"
     assert issue.message == "Heading level jumps from 1 to 3"
     assert issue.confidence is Confidence.HIGH
+
+
+@pytest.mark.parametrize("filename", ["guide.md", "guide.mdx"])
+def test_raw_html_fence_is_literal_but_later_unclosed_fence_is_reported(
+    filename: str,
+) -> None:
+    source = "<pre>\n```\n</pre>\nDelve deeper."
+    rule = UnclosedCodeFenceRule()
+    assert rule.check(source, filename) == []
+    [issue] = rule.check(source + "\n~~~python", filename)
+    assert (issue.line, issue.column, issue.end_column) == (5, 1, 4)

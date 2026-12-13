@@ -2430,6 +2430,10 @@ Detects fenced Markdown code blocks that reach end of file without a valid
 closing delimiter. Findings are high-confidence errors reported across the
 opening delimiter and suggest adding the matching fence.
 
+Fences inside complete leading front matter, HTML blocks, comments or MDX
+components are examples or data. They cannot open a code block. Likewise,
+an example tag inside a fence cannot hide prose after the closing fence.
+
 **Detected patterns:**
 - Opening fences of three or more backticks or tildes, indented by zero to
   three spaces, without a closer

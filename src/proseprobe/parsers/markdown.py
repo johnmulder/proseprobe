@@ -1,7 +1,8 @@
 """Markdown parser for extracting structured content."""
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from functools import cached_property
 
 from proseprobe.parsers.prose import (
     InlineSuppression,
@@ -100,6 +101,17 @@ class MarkdownCodeBlock:
     closed: bool
 
 
+@dataclass
+class _BlockMasks:
+    """One scan owns delimiter precedence for all Markdown consumers."""
+
+    excluded: set[int]
+    fences: list[MarkdownCodeBlock] = field(default_factory=list)
+    code: set[int] = field(default_factory=set)
+    mdx: set[int] = field(default_factory=set)
+    comments: list[int] = field(default_factory=list)
+
+
 MarkdownProseBlock = ProseBlock
 
 
@@ -117,11 +129,8 @@ class MarkdownParser:
         """
         self.content = content
         self._lines = content.split("\n")
-        self._code_blocks: list[MarkdownCodeBlock] | None = None
-        self._code_block_lines: set[int] | None = None
         self._setext_heading_lines: set[int] | None = None
         self._setext_underline_lines: set[int] | None = None
-        self._html_block_lines: set[int] | None = None
         self._prose_blocks: list[MarkdownProseBlock] | None = None
         self._prose_sentences: list[ProseSentence] | None = None
         self._inline_suppressions: list[InlineSuppression] | None = None
@@ -153,175 +162,112 @@ class MarkdownParser:
             "figcaption",
         }
 
-    def _ensure_code_blocks(self) -> None:
-        if self._code_blocks is not None and self._code_block_lines is not None:
-            return
+    def _read_fence(
+        self, start: int, opening: re.Match[str], prefix: int
+    ) -> MarkdownCodeBlock:
+        """Consume a fence through its closer or the end of its container."""
+        fence = opening.group(2)
+        information = opening.group(3).strip()
+        close = re.compile(rf"^ {{0,3}}{re.escape(fence[0])}{{{len(fence)},}}\s*$")
+        body: list[str] = []
+        end = start
+        closed = False
+        while end < len(self._lines):
+            line = self._lines[end]
+            if prefix:
+                line, quote = self._strip_blockquote_prefix(line)
+                if not quote:
+                    break
+            end += 1
+            if close.match(line):
+                closed = True
+                break
+            body.append(line)
+        return MarkdownCodeBlock(
+            start_line=start,
+            end_line=end,
+            language=information.split(maxsplit=1)[0] if information else "",
+            content="\n".join(body),
+            fence=fence,
+            column=prefix + opening.start(2) + 1,
+            closed=closed,
+        )
 
-        blocks: list[MarkdownCodeBlock] = []
-        code_lines: set[int] = set()
-
-        in_block = False
-        fence_char = ""
-        fence_len = 0
-        opening_fence = ""
-        opening_column = 0
-        blockquoted_fence = False
-        language = ""
-        start_line = 0
-        content_lines: list[str] = []
-
+    @cached_property
+    def _blocks(self) -> _BlockMasks:
+        """Skip whole opaque regions before looking for another opening marker."""
+        masks = _BlockMasks(excluded=self._front_matter_lines())
         fence_re = re.compile(r"^( {0,3})(`{3,}|~{3,})(.*)$")
-
-        for line_num, line in enumerate(self._lines, start=1):
-            fence_line, blockquote_prefix_length = self._strip_blockquote_prefix(line)
-            if in_block and blockquoted_fence and not blockquote_prefix_length:
-                blocks.append(
-                    MarkdownCodeBlock(
-                        start_line=start_line,
-                        end_line=line_num - 1,
-                        language=language,
-                        content="\n".join(content_lines),
-                        fence=opening_fence,
-                        column=opening_column,
-                        closed=False,
-                    )
-                )
-                in_block = False
-            if not in_block:
-                match = fence_re.match(fence_line)
-                if match:
-                    opening_fence = match.group(2)
-                    fence_char = opening_fence[0]
-                    information = match.group(3).strip()
-                    if fence_char == "`" and "`" in information:
-                        continue
-                    fence_len = len(opening_fence)
-                    opening_column = blockquote_prefix_length + match.start(2) + 1
-                    blockquoted_fence = blockquote_prefix_length > 0
-                    language = information.split(maxsplit=1)[0] if information else ""
-                    start_line = line_num
-                    content_lines = []
-                    in_block = True
-                    code_lines.add(line_num)
-                continue
-
-            code_lines.add(line_num)
-            active_line = fence_line if blockquoted_fence else line
-            close_re = re.compile(
-                rf"^ {{0,3}}{re.escape(fence_char)}{{{fence_len},}}\s*$"
-            )
-            if close_re.match(active_line):
-                blocks.append(
-                    MarkdownCodeBlock(
-                        start_line=start_line,
-                        end_line=line_num,
-                        language=language,
-                        content="\n".join(content_lines),
-                        fence=opening_fence,
-                        column=opening_column,
-                        closed=True,
-                    )
-                )
-                in_block = False
-            else:
-                content_lines.append(active_line)
-
-        if in_block:
-            blocks.append(
-                MarkdownCodeBlock(
-                    start_line=start_line,
-                    end_line=len(self._lines),
-                    language=language,
-                    content="\n".join(content_lines),
-                    fence=opening_fence,
-                    column=opening_column,
-                    closed=False,
-                )
-            )
-
-        self._code_blocks = blocks
-        self._code_block_lines = code_lines
-
-    def _code_lines(self) -> set[int]:
-        self._ensure_code_blocks()
-        return self._code_block_lines or set()
-
-    def _ensure_html_blocks(self) -> None:
-        if self._html_block_lines is not None:
-            return
-
-        self._ensure_code_blocks()
-        code_lines = self._code_lines()
-        html_lines: set[int] = set()
-
-        comment_start_re = re.compile(r"^\s*<!--")
-        comment_end_re = re.compile(r"-->")
-        raw_start_re = re.compile(
+        raw_re = re.compile(
             r"^ {0,3}<(script|pre|style|textarea)(?=[ \t>]|$)", re.IGNORECASE
         )
-        tag_start_re = re.compile(r"^\s*<([a-zA-Z][\w:-]*)\b[^>]*>\s*$")
-        tag_end_template = r"^\s*</{tag}>\s*$"
+        tag_re = re.compile(r"^\s*<([a-zA-Z][\w.:-]*)\b[^>]*>\s*$")
+        import_re = re.compile(r'^\s*import\s+.+\s+from\s+["\'][^"\']+["\'];?\s*$')
+        export_re = re.compile(
+            r"^\s*export\s+(?:default|const|let|var|function|class|\{)\b"
+        )
 
-        in_comment = False
-        open_tag: str | None = None
-        raw_end_re: re.Pattern[str] | None = None
-
-        for line_num, line in enumerate(self._lines, start=1):
-            if line_num in code_lines:
+        index = len(masks.excluded)
+        while index < len(self._lines):
+            line, prefix = self._strip_blockquote_prefix(self._lines[index])
+            index += 1
+            start = index
+            fence = fence_re.match(line)
+            if fence:
+                if fence.group(2)[0] == "`" and "`" in fence.group(3):
+                    continue
+                block = self._read_fence(start, fence, prefix)
+                masks.fences.append(block)
+                masks.code.update(range(start, block.end_line + 1))
+                index = block.end_line
                 continue
 
-            if in_comment:
-                html_lines.add(line_num)
-                if comment_end_re.search(line):
-                    in_comment = False
-                continue
-
-            if raw_end_re is not None:
-                html_lines.add(line_num)
-                if raw_end_re.search(line):
-                    raw_end_re = None
-                continue
-
-            if comment_start_re.match(line):
-                html_lines.add(line_num)
-                if not comment_end_re.search(line):
-                    in_comment = True
-                continue
-
-            raw_start = raw_start_re.match(line)
-            if raw_start is not None:
-                html_lines.add(line_num)
+            is_mdx = False
+            if line.lstrip().startswith("<!--"):
+                if not prefix:
+                    masks.comments.append(start)
+                closing = re.compile(r"-->")
+            elif raw := raw_re.match(line):
+                closing = re.compile(rf"</{raw.group(1)}>", re.IGNORECASE)
+            elif tag_match := tag_re.fullmatch(line):
+                tag = tag_match.group(1)
+                is_mdx = tag.lower() not in self._html_block_tags
+                if is_mdx and not tag[0].isupper():
+                    continue
+                if line.rstrip().endswith("/>"):
+                    masks.excluded.add(start)
+                    if is_mdx:
+                        masks.mdx.add(start)
+                    continue
                 closing = re.compile(
-                    rf"</{re.escape(raw_start.group(1))}>", re.IGNORECASE
+                    rf"^\s*</{re.escape(tag)}>\s*$", 0 if is_mdx else re.IGNORECASE
                 )
-                if closing.search(line) is None:
-                    raw_end_re = closing
+            elif import_re.match(line) or export_re.match(line):
+                masks.mdx.add(start)
+                masks.excluded.add(start)
+                continue
+            else:
                 continue
 
-            if open_tag:
-                html_lines.add(line_num)
-                end_re = re.compile(tag_end_template.format(tag=re.escape(open_tag)))
-                if end_re.match(line):
-                    open_tag = None
-                continue
+            while not closing.search(line) and index < len(self._lines):
+                line = self._lines[index]
+                if prefix:
+                    line, quote = self._strip_blockquote_prefix(line)
+                    if not quote:
+                        break
+                index += 1
+            masks.excluded.update(range(start, index + 1))
+            if is_mdx:
+                masks.mdx.update(range(start, index + 1))
 
-            start_match = tag_start_re.match(line)
-            if start_match:
-                tag = start_match.group(1).lower()
-                if tag in self._html_block_tags:
-                    html_lines.add(line_num)
-                    if line.strip().endswith("/>"):
-                        continue
-                    end_re = re.compile(tag_end_template.format(tag=re.escape(tag)))
-                    if end_re.match(line):
-                        continue
-                    open_tag = tag
+        masks.excluded.update(masks.code)
+        return masks
 
-        self._html_block_lines = html_lines
+    def _code_lines(self) -> set[int]:
+        return self._blocks.code
 
-    def _html_lines(self) -> set[int]:
-        self._ensure_html_blocks()
-        return self._html_block_lines or set()
+    def _mdx_block_lines(self) -> set[int]:
+        return self._blocks.mdx
 
     def _ensure_setext_headings(self) -> None:
         if (
@@ -330,8 +276,7 @@ class MarkdownParser:
         ):
             return
 
-        self._ensure_code_blocks()
-        code_lines = self._code_lines()
+        excluded = self._blocks.excluded
         heading_lines: set[int] = set()
         underline_lines: set[int] = set()
         setext_re = re.compile(r"^ {0,3}(=+|-+)\s*$")
@@ -339,7 +284,7 @@ class MarkdownParser:
         for idx in range(len(self._lines) - 1):
             line_num = idx + 1
             next_line_num = idx + 2
-            if line_num in code_lines or next_line_num in code_lines:
+            if line_num in excluded or next_line_num in excluded:
                 continue
             line_text, _ = self._strip_blockquote_prefix(self._lines[idx])
             next_text, _ = self._strip_blockquote_prefix(self._lines[idx + 1])
@@ -365,21 +310,14 @@ class MarkdownParser:
         Returns:
             List of heading sections.
         """
-        self._ensure_code_blocks()
-        code_lines = self._code_lines()
-        html_lines = self._html_lines()
-        front_matter_lines = self._front_matter_lines()
+        excluded = self._blocks.excluded
         headings: list[tuple[int, int, str, int, int]] = []
         heading_re = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]+(.*?))?\s*$")
         setext_re = re.compile(r"^ {0,3}(=+|-+)\s*$")
         idx = 0
         while idx < len(self._lines):
             line_num = idx + 1
-            if (
-                line_num in code_lines
-                or line_num in html_lines
-                or line_num in front_matter_lines
-            ):
+            if line_num in excluded:
                 idx += 1
                 continue
             raw_line = self._lines[idx]
@@ -399,11 +337,7 @@ class MarkdownParser:
 
             if idx + 1 < len(self._lines):
                 next_line_num = idx + 2
-                if (
-                    next_line_num not in code_lines
-                    and next_line_num not in html_lines
-                    and next_line_num not in front_matter_lines
-                ):
+                if next_line_num not in excluded:
                     next_stripped, _ = self._strip_blockquote_prefix(
                         self._lines[idx + 1]
                     )
@@ -427,7 +361,7 @@ class MarkdownParser:
             end_line = (next_line - 1) if next_line else len(self._lines)
             content_lines: list[str] = []
             for content_line in range(line_num + 1, end_line + 1):
-                if content_line in code_lines:
+                if content_line in self._blocks.code:
                     continue
                 content_lines.append(self._lines[content_line - 1])
             sections.append(
@@ -474,9 +408,7 @@ class MarkdownParser:
         Returns:
             List of (start_line, end_line, text) tuples.
         """
-        self._ensure_code_blocks()
-        code_lines = self._code_lines()
-        html_lines = self._html_lines()
+        excluded = self._blocks.excluded
         setext_headings, setext_underline = self._setext_lines()
         paragraphs: list[tuple[int, int, str]] = []
         heading_re = re.compile(r"^ {0,3}(#{1,6})\s+")
@@ -495,7 +427,7 @@ class MarkdownParser:
                 start_line = 0
 
         for line_num, line in enumerate(self._lines, start=1):
-            if line_num in code_lines or line_num in html_lines:
+            if line_num in excluded:
                 flush(line_num - 1)
                 continue
             stripped_line, _ = self._strip_blockquote_prefix(line)
@@ -608,14 +540,12 @@ class MarkdownParser:
         if self._references is not None:
             return self._references
 
-        self._ensure_code_blocks()
-        code_lines = self._code_lines()
-        html_lines = self._html_lines()
+        excluded = self._blocks.excluded
         definitions: list[MarkdownReference] = []
         definition_lines: set[int] = set()
 
         for line_num, line in enumerate(self._lines, start=1):
-            if line_num in code_lines or line_num in html_lines:
+            if line_num in excluded:
                 continue
             stripped_line, prefix_len = self._strip_blockquote_prefix(line)
             definition = self._reference_definition(
@@ -631,11 +561,7 @@ class MarkdownParser:
         uses: list[MarkdownReference] = []
 
         for line_num, line in enumerate(self._lines, start=1):
-            if (
-                line_num in code_lines
-                or line_num in html_lines
-                or line_num in definition_lines
-            ):
+            if line_num in excluded or line_num in definition_lines:
                 continue
             stripped_line, prefix_len = self._strip_blockquote_prefix(line)
             masked = self._mask_inline_code(stripped_line)
@@ -701,9 +627,7 @@ class MarkdownParser:
         Returns:
             List of links with positions.
         """
-        self._ensure_code_blocks()
-        code_lines = self._code_lines()
-        html_lines = self._html_lines()
+        excluded = self._blocks.excluded
         links: list[MarkdownLink] = []
         link_re = re.compile(r"\[([^\]]+)\]\(([^)]*)\)")
         autolink_re = re.compile(r"<(https?://[^>\s]+)>")
@@ -719,7 +643,7 @@ class MarkdownParser:
                 uses_by_line.setdefault(reference.line, []).append(reference)
 
         for line_num, line in enumerate(self._lines, start=1):
-            if line_num in code_lines or line_num in html_lines:
+            if line_num in excluded:
                 continue
             stripped_line, prefix_len = self._strip_blockquote_prefix(line)
             masked = self._mask_inline_code(stripped_line)
@@ -777,8 +701,7 @@ class MarkdownParser:
 
     def get_code_block_records(self) -> list[MarkdownCodeBlock]:
         """Return fenced code blocks with source and closure metadata."""
-        self._ensure_code_blocks()
-        return list(self._code_blocks or [])
+        return list(self._blocks.fences)
 
     def get_code_blocks(self) -> list[tuple[int, int, str, str]]:
         """Extract fenced code blocks as backward-compatible tuples."""
@@ -793,9 +716,7 @@ class MarkdownParser:
         Returns:
             List of (start_line, end_line, items) tuples.
         """
-        self._ensure_code_blocks()
-        code_lines = self._code_lines()
-        html_lines = self._html_lines()
+        excluded = self._blocks.excluded
         list_re = re.compile(r"^\s*(?:[-*+]|\d+\.)\s+(.*)")
         lists: list[tuple[int, int, list[str]]] = []
 
@@ -810,7 +731,7 @@ class MarkdownParser:
                 start_line = 0
 
         for line_num, line in enumerate(self._lines, start=1):
-            if line_num in code_lines or line_num in html_lines:
+            if line_num in excluded:
                 flush(line_num - 1)
                 continue
             stripped_line, _ = self._strip_blockquote_prefix(line)
@@ -828,13 +749,11 @@ class MarkdownParser:
 
     def get_lines(self) -> list[tuple[int, str]]:
         """Return non-code lines with line numbers."""
-        self._ensure_code_blocks()
-        code_lines = self._code_lines()
-        html_lines = self._html_lines()
+        excluded = self._blocks.excluded
         return [
             (line_num, line)
             for line_num, line in enumerate(self._lines, start=1)
-            if line_num not in code_lines and line_num not in html_lines
+            if line_num not in excluded
         ]
 
     def get_inline_suppressions(self) -> list[InlineSuppression]:
@@ -847,14 +766,9 @@ class MarkdownParser:
             re.IGNORECASE,
         )
         suppressions: list[InlineSuppression] = []
-        code_lines = self._code_lines()
-        for line_num, line in enumerate(self._lines, start=1):
-            if line_num in code_lines:
-                continue
-            stripped = line.strip()
-            if not stripped.lower().startswith("<!--") or (
-                "proseprobe-ignore-next-line" not in stripped.lower()
-            ):
+        for line_num in self._blocks.comments:
+            line = self._lines[line_num - 1]
+            if "proseprobe-ignore-next-line" not in line.lower():
                 continue
             match = directive_re.fullmatch(line)
             if match is None:
@@ -870,15 +784,8 @@ class MarkdownParser:
         if self._prose_blocks is not None:
             return self._prose_blocks
 
-        code_lines = self._code_lines()
-        html_lines = self._html_lines()
         setext_headings, setext_underlines = self._setext_lines()
-        skipped_lines = (
-            code_lines
-            | html_lines
-            | self._front_matter_lines()
-            | self._mdx_block_lines()
-        )
+        skipped_lines = self._blocks.excluded
         heading_re = re.compile(r"^ {0,3}#{1,6}(?:[ \t]+|$)")
         trailing_heading_re = re.compile(r"[ \t]+#+[ \t]*$")
         list_re = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+")
@@ -1005,36 +912,6 @@ class MarkdownParser:
             if line.strip() == delimiter:
                 return set(range(1, idx + 1))
         return set()
-
-    def _mdx_block_lines(self) -> set[int]:
-        """Return narrow top-level MDX statement and component block spans."""
-        mdx_lines: set[int] = set()
-        import_re = re.compile(r'^\s*import\s+.+\s+from\s+["\'][^"\']+["\'];?\s*$')
-        export_re = re.compile(
-            r"^\s*export\s+(?:default|const|let|var|function|class|\{)\b"
-        )
-        open_re = re.compile(r"^\s*<([A-Z][\w.:]*)\b[^>]*>\s*$")
-        self_closing_re = re.compile(r"^\s*<[A-Z][\w.:]*\b[^>]*/>\s*$")
-        open_tag = ""
-
-        for line_num, line in enumerate(self._lines, start=1):
-            if open_tag:
-                mdx_lines.add(line_num)
-                if re.match(rf"^\s*</{re.escape(open_tag)}>\s*$", line):
-                    open_tag = ""
-                continue
-            if (
-                import_re.match(line)
-                or export_re.match(line)
-                or self_closing_re.match(line)
-            ):
-                mdx_lines.add(line_num)
-                continue
-            match = open_re.match(line)
-            if match and match.group(1).lower() not in self._html_block_tags:
-                mdx_lines.add(line_num)
-                open_tag = match.group(1)
-        return mdx_lines
 
     def _find_inline_code_spans(self, line: str) -> list[tuple[int, int]]:
         spans: list[tuple[int, int]] = []
