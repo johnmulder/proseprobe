@@ -118,6 +118,7 @@ findings or select M011 with an appropriate severity override. A severity
 override alone cannot enable a renderer that remains off.
 
 ```toml
+[tool.proseprobe]
 markdown_anchor_style = "github"
 minimum_severity = "info"
 select = ["M011"]
@@ -182,7 +183,7 @@ Per-rule severity overrides use a nested table:
 # Per-rule severity overrides
 [tool.proseprobe.severity]
 V001 = "error"      # Upgrade to error
-S002 = "info"       # Downgrade to info
+S003 = "info"       # Downgrade to info
 ```
 
 Override keys must be full rule IDs. The legacy scalar form
@@ -209,6 +210,10 @@ allowed_phrases = ["All notable changes", "Critical issue"]
 Vocabulary entries must contain at least one non-whitespace character.
 
 ### Confidence Filtering
+
+Confidence is a rule-specific heuristic for review. A high-confidence
+pattern can still be intentional, especially in a quotation. Verify the
+source before editing quoted language.
 
 ```toml
 [tool.proseprobe]
@@ -342,11 +347,13 @@ ignore = ["C001", "C002", "C003"]
 
 ## CLI Precedence
 
-CLI arguments override config file settings:
+The example configuration ignores `T001` and sets a warning threshold.
+`--select T001` overrides the global ignore. Add `--severity info` to see
+the rule's informational findings. A file containing
+`## Getting Started With The Project` produces a finding at column 4.
 
 ```bash
-# Config says ignore T001, but CLI enables it
-proseprobe check --select T001 .
+proseprobe check --select T001 --severity info .
 ```
 
 All scan commands use the resulting policy in this order:
@@ -481,11 +488,17 @@ current working directory.
 
 ## Output Formats
 
+These examples use the [README sample guide](../README.md#example-output)
+with no project configuration.
+
 ### Text (default)
 
+Run `proseprobe check --select T001,V001 --severity info docs/guide.md`.
+Text reports omit the medium-confidence label.
+
 ```
-docs/guide.md:15:5: V001 [high] [warning] Overused word: 'delve' → consider 'explore'
-docs/guide.md:23:1: S001 [info] Triadic pattern (rule of three): 'fast, safe, and clear'
+docs/guide.md:1:4: T001 [info] Title case heading (consider sentence case)
+docs/guide.md:3:5: V001 [high] [warning] Overused word: 'delve' → consider 'explore'
 
 Found 2 issue(s) (0 error, 1 warning, 1 info) in 1 file(s)
 Confidence: 1 high, 1 medium, 0 low
@@ -494,7 +507,7 @@ Confidence: 1 high, 1 medium, 0 low
 ### JSON
 
 ```bash
-proseprobe check --format json . > report.json
+proseprobe check --select V001 --format json docs/guide.md > report.json
 ```
 
 ```json
@@ -508,7 +521,7 @@ proseprobe check --format json . > report.json
         {
           "rule_id": "V001",
           "message": "Overused word: 'delve' → consider 'explore'",
-          "line": 15,
+          "line": 3,
           "column": 5,
           "end_line": null,
           "end_column": 10,
@@ -541,13 +554,13 @@ contract changes.
 Use JSON Lines for line-oriented subprocess and agent integrations:
 
 ```bash
-proseprobe check --format jsonl . > diagnostics.jsonl
+proseprobe check --select V001 --format jsonl docs/guide.md > diagnostics.jsonl
 ```
 
 Each line is one complete diagnostic object:
 
 ```json
-{"schema_version":1,"version":"0.1.0","path":"docs/guide.md","rule_id":"V001","message":"Overused word: 'delve' → consider 'explore'","line":15,"column":5,"end_line":null,"end_column":10,"severity":"warning","confidence":"high","suggestion":"explore"}
+{"schema_version":1,"version":"0.1.0","path":"docs/guide.md","rule_id":"V001","message":"Overused word: 'delve' → consider 'explore'","line":3,"column":5,"end_line":null,"end_column":10,"severity":"warning","confidence":"high","suggestion":"explore"}
 ```
 
 Records use the same `schema_version`, package `version`, diagnostic fields,
@@ -607,12 +620,15 @@ version changes only for incompatible contract changes.
 
 ## Exit Codes
 
+These codes apply to `check`. A warning hidden by `--quiet` still counts.
+Watch continues after failed batches and exits with 0 on Ctrl+C.
+
 | Code | Meaning |
 |------|---------|
 | `0` | No warning or error findings; info findings may still be reported |
-| `1` | Warning or error findings reported |
+| `1` | At least one warning or error after filtering |
 | `2` | Configuration or usage error |
-| `3` | An input file could not be read |
+| `3` | Document read or UTF-8 decoding failure, or source changed during baseline comparison |
 
 ## Pre-commit Integration
 
@@ -620,7 +636,7 @@ version changes only for incompatible contract changes.
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/johnmulder/proseprobe
-    rev: master  # Replace with a release tag when one is available.
+    rev: a6cec0634952815ef770e0c857c16dedfc54832e  # Pinned commit from main
     hooks:
       - id: proseprobe
         args: [--select, "V001,V002,M002,M003"]
@@ -646,7 +662,7 @@ jobs:
           python-version: '3.12'
       - run: >-
           python -m pip install
-          "proseprobe @ git+https://github.com/johnmulder/proseprobe.git"
+          "proseprobe @ git+https://github.com/johnmulder/proseprobe.git@a6cec0634952815ef770e0c857c16dedfc54832e"
       - run: proseprobe check --format sarif docs/ > results.sarif || test $? -eq 1
       - uses: github/codeql-action/upload-sarif@v4
         with:

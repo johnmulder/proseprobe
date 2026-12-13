@@ -95,7 +95,7 @@ def test_spec_mentions_existing_test_files() -> None:
 def test_spec_documents_watch_command() -> None:
     """SPEC should include the implemented watch command."""
     spec = (ROOT / "SPEC.md").read_text()
-    assert "proseprobe watch [OPTIONS] [PATHS]..." in spec
+    assert "proseprobe watch [OPTIONS] PATHS..." in spec
 
 
 def test_spec_documents_baseline_lifecycle() -> None:
@@ -103,7 +103,7 @@ def test_spec_documents_baseline_lifecycle() -> None:
     spec = (ROOT / "SPEC.md").read_text()
     makefile = (ROOT / "Makefile").read_text()
 
-    assert "proseprobe baseline ACTION [OPTIONS] [PATHS]..." in spec
+    assert "proseprobe baseline ACTION [OPTIONS] PATHS..." in spec
     for action in ("create", "update", "prune", "summary"):
         assert f"`{action}`" in spec
         assert f'grep -q "{action}"' in makefile

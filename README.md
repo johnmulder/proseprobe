@@ -54,6 +54,12 @@ proseprobe check --profile technical-docs README.md docs/
 proseprobe explain V001
 ```
 
+With no configuration, `check` selects all categories and reports warnings and
+errors at any confidence. Named profiles select a subset of rules and include
+informational findings. Run `proseprobe check --show-config .` to inspect the
+effective settings. A check exits with 0 for clean or info-only results, 1 for
+warnings or errors, 2 for usage or configuration errors and 3 for read failures.
+
 See the
 [configuration guide](https://github.com/johnmulder/proseprobe/blob/main/docs/configuration.md)
 for watch mode, standard input, baselines, filters, output formats, and
@@ -75,11 +81,11 @@ integrations.
 
 <!-- rule-docs:categories:end -->
 
-Most prose-scoped `V`, `S`, `T`, and `G` rules run on Markdown prose and
-source-mapped Python docstrings and comments; `G015` examines only Markdown
-document openers. `C` rules cover Python-specific documentation issues. `M001`
-checks Markdown syntax in Python comments, while `M002`-`M010`, `S025`, `S028`, and `S029` are
-Markdown-only.
+Most vocabulary, structure, style and grammar rules apply to Markdown prose
+and source-mapped Python docstrings and comments. The Markdown-only rules
+are `G015` for document openers, `S004`, `S016`, `S025`, `S028`, `S029`, `T001`,
+`T002` and `M002`–`M012`. The `C` rules apply only to Python, as does `M001`,
+which checks Markdown syntax in comments.
 Wrapped prose is segmented once into cached sentences that retain start and end
 line and column positions. Conservative standard-library handling keeps common
 abbreviations, decimals, URLs, trailing quotes, and hard prose-block boundaries
@@ -87,11 +93,32 @@ without adding an NLP dependency.
 
 ### Example output
 
-```text
-docs/guide.md:15:10: V001 [warning] Overused word: 'delve' → consider 'explore'
-docs/guide.md:23:1: S001 [info] Triadic pattern (rule of three): 'fast, safe, and clear'
-src/main.py:45:8: V002 [warning] Collaborative phrase: 'I hope this helps'
+Suppose `docs/guide.md` starts with these lines.
+
+```markdown
+## Getting Started With The Project
+
+Now delve further into the report.
 ```
+
+A comment in `src/main.py` contains `I hope this helps` at line 45, column 8.
+Check both files with informational findings enabled.
+
+```bash
+proseprobe check --select T001,V001,V002 --severity info docs/guide.md src/main.py
+```
+
+```text
+docs/guide.md:1:4: T001 [info] Title case heading (consider sentence case)
+docs/guide.md:3:5: V001 [high] [warning] Overused word: 'delve' → consider 'explore'
+src/main.py:45:8: V002 [warning] Collaborative phrase: 'I hope this helps'
+
+Found 3 issue(s) (0 error, 2 warning, 1 info) in 2 file(s)
+Confidence: 1 high, 2 medium, 0 low
+```
+
+Confidence is a heuristic for prioritizing review. Text reports mark high and
+low confidence and leave medium unmarked.
 
 ## Configuration
 
@@ -103,6 +130,10 @@ profile = "technical-docs"
 minimum_severity = "warning"
 ignore = ["T001", "T005"]
 ```
+
+To check title case headings with this configuration, run
+`proseprobe check --select T001 --severity info .`. The selection overrides
+the global ignore for `T001` and the severity flag admits its info findings.
 
 The
 [configuration reference](https://github.com/johnmulder/proseprobe/blob/main/docs/configuration.md)

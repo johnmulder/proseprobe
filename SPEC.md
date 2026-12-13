@@ -1,7 +1,7 @@
 # ProseProbe - Technical Specification
 
 > Version: 0.1.0
-> Last Updated: 2026-08-08
+> Last Updated: 2026-12-13
 
 ## 1. Purpose
 
@@ -70,12 +70,13 @@ rtk proxy .venv/bin/python -m benchmarks.bench_rules --mode scan --profile techn
 
 <!-- rule-docs:categories:end -->
 
-Most prose-scoped `V`, `S`, `T`, and `G` rules inspect Markdown prose and
-source-mapped Python docstrings and comments; `G015` examines only Markdown
-document openers. Python blocks are evaluated independently so thresholds do
-not combine unrelated documentation. `C` rules cover Python-specific
-documentation issues. `M001` checks Markdown syntax in Python comments, while
-`M002`-`M010`, `S025`, `S028`, and `S029` are Markdown-only.
+Most vocabulary, structure, style and grammar rules apply to Markdown prose
+and source-mapped Python docstrings and comments. The Markdown-only rules
+are `G015` for document openers, `S004`, `S016`, `S025`, `S028`, `S029`, `T001`,
+`T002` and `M002`–`M012`. The `C` rules apply only to Python, as does `M001`,
+which checks Markdown syntax in comments.
+Python blocks are evaluated independently so thresholds do not combine
+unrelated documentation.
 
 Markdown and Python parsers cache source-mapped sentence records with exact
 start and end line and column positions. Sentence segmentation uses
@@ -94,6 +95,12 @@ insight nouns, including plurals. These occurrence-specific exceptions do not
 join separate paragraphs, list items, or code gaps, or change existing profiles,
 baselines, or corpus contracts. See
 [V001 rule details](docs/rules.md#v001-overused-vocabulary).
+
+V001 can withhold suggestions inside paired straight or curly quotations in
+one prose block. Other rules can still flag quoted text. T004 checks for
+mixed quote styles and treats single marks as delimiters only in pairs.
+Nested or unmatched marks can be ambiguous. Check quotations against the
+source before editing.
 
 ### 3.2 Rule Severity Levels
 
@@ -124,14 +131,14 @@ minimum severity, and low minimum confidence.
 ### 4.1 Commands
 
 ```
-proseprobe check [OPTIONS] [PATHS]...   Check files for prose and documentation problems
+proseprobe check [OPTIONS] PATHS...     Check files for prose and documentation problems
 proseprobe rules [--format text|json]   List all available rules
 proseprobe explain RULE_ID [--format text|json]
                                        Show detailed rule documentation
 proseprobe init                         Create .proseprobe.toml config file
 proseprobe version                      Show version information
-proseprobe watch [OPTIONS] [PATHS]...   Watch files and re-check changes
-proseprobe baseline ACTION [OPTIONS] [PATHS]...
+proseprobe watch [OPTIONS] PATHS...     Watch files and re-check changes
+proseprobe baseline ACTION [OPTIONS] PATHS...
                                        Create and maintain a baseline
 ```
 
@@ -176,6 +183,10 @@ canonical defaults and does not load project configuration.
 `--verbose` options from `check`. It also accepts `--interval` (positive seconds, default
 `2.0`) and `--no-clear`. Watch is text-only; `--format`,
 `--generate-baseline`, and `--show-config` remain check-only.
+Watch requires at least one path. It scans the discovered
+files on the first poll and changed files on later polls. A read failure or
+invalid suppression triggers a retry of the whole failed batch at the next
+poll. Ctrl+C stops the loop with exit code 0.
 
 ### 4.5 Baseline Command
 
@@ -217,12 +228,14 @@ the same batch pipeline as `check`.
 
 ### 4.7 Exit Codes
 
+These codes apply to `check`. A warning hidden by `--quiet` still counts.
+
 | Code | Meaning |
 |------|---------|
 | 0 | No warning or error findings; info findings may still be reported |
 | 1 | Issues found (warning or error severity) |
 | 2 | Configuration or usage error |
-| 3 | An input file could not be read |
+| 3 | Document read or UTF-8 decoding failure, or source changed during baseline comparison |
 
 ## 5. Configuration
 
@@ -267,7 +280,7 @@ Severity overrides use a nested table:
 # Severity overrides per rule
 [tool.proseprobe.severity]
 V001 = "error"
-S002 = "info"
+S003 = "info"
 
 # Custom vocabulary additions
 [tool.proseprobe.vocabulary]
@@ -306,8 +319,10 @@ or `default` when no file was loaded.
 The only enabled policy is `"github"`, covering supported static headings,
 explicit HTML anchors, and same-document direct/reference destinations.
 Renderer-off takes precedence over a rule severity override. Liquid/MDX anchors generated at render time are unsupported and skipped conservatively. No network lookup occurs.
-The three new precision rules C009, G039, and M011 remain experimental without
-named profile promotion; C009/G039 can run in informational category scans.
+M012 requires `local_links = true` and an existing `project_root`. Its file
+checks work with the anchor policy off. See the [configuration reference](docs/configuration.md)
+for local link exclusions and the list of experimental rules outside named
+profiles.
 
 ### 5.3 Inline Suppressions
 
@@ -336,8 +351,8 @@ before confidence and baseline filtering.
 ### 6.1 Text (Default)
 
 ```
-docs/api.md:15:10: V001 [high] [warning] Overused word: 'delve' → consider 'explore'
-docs/api.md:23:1: S001 [info] Triadic pattern (rule of three): 'fast, safe, and clear'
+docs/guide.md:1:4: T001 [info] Title case heading (consider sentence case)
+docs/guide.md:3:5: V001 [high] [warning] Overused word: 'delve' → consider 'explore'
 src/main.py:45:8: V002 [warning] Collaborative phrase: 'I hope this helps'
 
 Found 3 issue(s) (0 error, 2 warning, 1 info) in 2 file(s)
@@ -352,15 +367,15 @@ Confidence: 1 high, 2 medium, 0 low
   "version": "0.1.0",
   "files": [
     {
-      "path": "docs/api.md",
+      "path": "docs/guide.md",
       "issues": [
         {
           "rule_id": "V001",
           "message": "Overused word: 'delve' → consider 'explore'",
-          "line": 15,
-          "column": 10,
+          "line": 3,
+          "column": 5,
           "end_line": null,
-          "end_column": 15,
+          "end_column": 10,
           "severity": "warning",
           "confidence": "high",
           "suggestion": "explore"
@@ -390,7 +405,7 @@ contract changes.
 JSON Lines (`--format jsonl`) writes one complete diagnostic object per line:
 
 ```json
-{"schema_version":1,"version":"0.1.0","path":"docs/guide.md","rule_id":"V001","message":"Overused word: 'delve' → consider 'explore'","line":15,"column":5,"end_line":null,"end_column":10,"severity":"warning","confidence":"high","suggestion":"explore"}
+{"schema_version":1,"version":"0.1.0","path":"docs/guide.md","rule_id":"V001","message":"Overused word: 'delve' → consider 'explore'","line":3,"column":5,"end_line":null,"end_column":10,"severity":"warning","confidence":"high","suggestion":"explore"}
 ```
 
 Records use the same version, diagnostic fields, position semantics, and
@@ -495,8 +510,9 @@ writing.
 
 ### 7.3 Confidence Levels
 
-Each `Issue` carries a `confidence` field (`high`, `medium`, or `low`)
-indicating how certain the rule is that the match is a real problem.
+Each `Issue` carries a `confidence` field. These heuristic levels help prioritize
+review. They have no calibrated probability. Text reports omit the medium
+label. JSON and JSON Lines include the level for every finding.
 
 | Level | Meaning | Example |
 |-------|---------|--------|
