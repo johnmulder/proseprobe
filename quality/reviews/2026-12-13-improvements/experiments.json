@@ -1,0 +1,2953 @@
+{
+  "scope": "Invented Markdown development cases only. Agent judgments about review value. No human ratings or generalization estimates.",
+  "method": "Each unchanged run uses its named profile. A select run measures only the named rule with --select. Add/remove are simulated source regex changes to exact spans, without parser integration. Group changes only the review display. No candidate combinations or shipped changes.",
+  "execution": "Run each command in a fresh temporary project with an empty .proseprobe.toml. Replace python with the checkout's .venv/bin/python. Feed source unchanged as UTF-8 stdin. raw_jsonl is exact stdout, including trailing newlines. Successful runs have empty stderr.",
+  "scoring": "One decision per distinct target span in each file under both policies. Only the listed rule IDs count. Coordinates are 1-based line, column, end line, exclusive end column. Null end column denotes a summary anchor. A missed positive is a wanted prompt absent at its span. An extra is a prompt on a protected control. Cases repeated across profiles are the same sources.",
+  "results": [
+    {
+      "name": "dispatch",
+      "profile": "general",
+      "rules": "V001",
+      "action": "remove",
+      "pattern": "(?i)\\b(dynamic) \\*\\*dispatch\\*\\*",
+      "retain_reason": "Emphasis hides the programming term. The same wording can be sales copy for couriers. Revisit with domain context.",
+      "positives": 2,
+      "controls": 2,
+      "counts": {
+        "unchanged": {
+          "prompts": 3,
+          "missed_positives": 0,
+          "extra_prompts": 1
+        },
+        "candidate": {
+          "prompts": 1,
+          "missed_positives": 1,
+          "extra_prompts": 0
+        }
+      },
+      "cases": [
+        {
+          "source": "Use dynamic **dispatch** to call the method. Avoid our dynamic workflow.\n",
+          "sha256": "bbffdf756e2c70a77a2def7ecb7595bf0d96cf91a64125bf822025a589e2ca4d",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 1,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'dynamic'\", \"line\": 1, \"column\": 5, \"end_line\": null, \"end_column\": 12, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'dynamic' \\u2192 consider 'changing'\", \"line\": 1, \"column\": 56, \"end_line\": null, \"end_column\": 63, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": \"changing\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                5,
+                1,
+                12
+              ],
+              "wanted": false,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": false
+            },
+            {
+              "span": [
+                1,
+                56,
+                1,
+                63
+              ],
+              "wanted": true,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "The team uses dynamic dispatch.\n",
+          "sha256": "b2ebbbf90b45a0274c56012686ee9b9450aad52575911363c5413469829db3f2",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                15,
+                1,
+                22
+              ],
+              "wanted": false,
+              "unchanged_ids": [],
+              "candidate_prompt": false
+            }
+          ]
+        },
+        {
+          "source": "We offer dynamic **dispatch** services for couriers.\n",
+          "sha256": "827cb5f0b318ca8f029a8838e35990d36188964b019d3722a90e656b8b30a126",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 1,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'dynamic'\", \"line\": 1, \"column\": 10, \"end_line\": null, \"end_column\": 17, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                10,
+                1,
+                17
+              ],
+              "wanted": true,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "filter",
+      "profile": "general",
+      "rules": "V001",
+      "action": "remove",
+      "pattern": "(?i)\\bfilter (bandwidth)\\b",
+      "retain_reason": "A frequency in Hz distinguishes a measurement here. The noun pair alone also hides vague staffing language.",
+      "positives": 2,
+      "controls": 1,
+      "counts": {
+        "unchanged": {
+          "prompts": 3,
+          "missed_positives": 0,
+          "extra_prompts": 1
+        },
+        "candidate": {
+          "prompts": 1,
+          "missed_positives": 1,
+          "extra_prompts": 0
+        }
+      },
+      "cases": [
+        {
+          "source": "Set filter bandwidth to 12 Hz. We lack bandwidth to test it.\n",
+          "sha256": "20817d858123ade9a11fb0e017dd549a27813dd5f8a76f8bcb467da0494698bd",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 1,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'bandwidth'\", \"line\": 1, \"column\": 12, \"end_line\": null, \"end_column\": 21, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'bandwidth' \\u2192 consider 'capacity, time'\", \"line\": 1, \"column\": 40, \"end_line\": null, \"end_column\": 49, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": \"capacity, time\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                12,
+                1,
+                21
+              ],
+              "wanted": false,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": false
+            },
+            {
+              "span": [
+                1,
+                40,
+                1,
+                49
+              ],
+              "wanted": true,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "Assign more spam filter bandwidth to the support team.\n",
+          "sha256": "ae10a4132fa151828e4a91b94f1c1254e824d4828f3c9359c35428072dcc7747",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 1,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'bandwidth'\", \"line\": 1, \"column\": 25, \"end_line\": null, \"end_column\": 34, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                25,
+                1,
+                34
+              ],
+              "wanted": true,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "range",
+      "profile": "general",
+      "rules": "V001",
+      "action": "remove",
+      "pattern": "(?i)\\b(dynamic) range\\b",
+      "retain_reason": "Preserve the audio specification. A phrase exemption also hides praise for luggage.",
+      "positives": 2,
+      "controls": 1,
+      "counts": {
+        "unchanged": {
+          "prompts": 3,
+          "missed_positives": 0,
+          "extra_prompts": 1
+        },
+        "candidate": {
+          "prompts": 1,
+          "missed_positives": 1,
+          "extra_prompts": 0
+        }
+      },
+      "cases": [
+        {
+          "source": "Its dynamic range is 98 dB. Sales calls it a dynamic product.\n",
+          "sha256": "d4c9f1d71878291ad7869a1103c72ddcf3eb06ffaa82cc19f7f3f339e24b61bf",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 1,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'dynamic'\", \"line\": 1, \"column\": 5, \"end_line\": null, \"end_column\": 12, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'dynamic' \\u2192 consider 'changing'\", \"line\": 1, \"column\": 46, \"end_line\": null, \"end_column\": 53, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": \"changing\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                5,
+                1,
+                12
+              ],
+              "wanted": false,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": false
+            },
+            {
+              "span": [
+                1,
+                46,
+                1,
+                53
+              ],
+              "wanted": true,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "Meet our dynamic range of travel bags.\n",
+          "sha256": "c2a43b13227fffdde553d501b071d0cd0626b881ae9ed495425bfaae10c5841e",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 1,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'dynamic'\", \"line\": 1, \"column\": 10, \"end_line\": null, \"end_column\": 17, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                10,
+                1,
+                17
+              ],
+              "wanted": true,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unroll",
+      "profile": "general",
+      "rules": "V001",
+      "action": "remove",
+      "pattern": "(?i)\\bunrolled the (tapestry)\\b",
+      "retain_reason": "The verb describes literal handling and figurative narration. A blanket exemption misses the speech.",
+      "positives": 2,
+      "controls": 1,
+      "counts": {
+        "unchanged": {
+          "prompts": 3,
+          "missed_positives": 0,
+          "extra_prompts": 1
+        },
+        "candidate": {
+          "prompts": 1,
+          "missed_positives": 1,
+          "extra_prompts": 0
+        }
+      },
+      "cases": [
+        {
+          "source": "Lin unrolled the tapestry on the table. The label calls it a tapestry of ideas.\n",
+          "sha256": "5f39688db11569c3ef052631f178d82f59c47b941009495bf7e22ebec1ffa9d0",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 1,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'tapestry'\", \"line\": 1, \"column\": 18, \"end_line\": null, \"end_column\": 26, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": null}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'tapestry' \\u2192 consider 'collection'\", \"line\": 1, \"column\": 62, \"end_line\": null, \"end_column\": 70, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": \"collection\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                18,
+                1,
+                26
+              ],
+              "wanted": false,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": false
+            },
+            {
+              "span": [
+                1,
+                62,
+                1,
+                70
+              ],
+              "wanted": true,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "The speech unrolled the tapestry of our hopes.\n",
+          "sha256": "a903cfd15b9903cc0946caae5f4b60ab2cbb541ffa107c32ac690b837b5f5916",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 1,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'tapestry'\", \"line\": 1, \"column\": 25, \"end_line\": null, \"end_column\": 33, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": null}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                25,
+                1,
+                33
+              ],
+              "wanted": true,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "weaving",
+      "profile": "general",
+      "rules": "V001",
+      "action": "add",
+      "pattern": "(?i)\\b(tapestry) was woven from\\b",
+      "retain_reason": "Reopening this exception catches a metaphor and questions real wool. Revisit the complement with more examples.",
+      "positives": 2,
+      "controls": 1,
+      "counts": {
+        "unchanged": {
+          "prompts": 1,
+          "missed_positives": 1,
+          "extra_prompts": 0
+        },
+        "candidate": {
+          "prompts": 3,
+          "missed_positives": 0,
+          "extra_prompts": 1
+        }
+      },
+      "cases": [
+        {
+          "source": "A tapestry was woven from their stories.\n",
+          "sha256": "66ed5674a5276b5edda82952e3c1a1fc22fad05e717d1e33ae82d0b2c1c27cdb",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                3,
+                1,
+                11
+              ],
+              "wanted": true,
+              "unchanged_ids": [],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "A tapestry was woven from wool.\n",
+          "sha256": "d0d3ffc1c1d61a1cebf027f47313b37ceaa88d15080cc008479ee9a93c0872b4",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                3,
+                1,
+                11
+              ],
+              "wanted": false,
+              "unchanged_ids": [],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "The tapestry of opinions grew.\n",
+          "sha256": "2f43a1e504af8d3d15bf0617eb9fcbe5d9c066eb6571be3d6e645d3976c7c835",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 1,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'tapestry' \\u2192 consider 'collection'\", \"line\": 1, \"column\": 5, \"end_line\": null, \"end_column\": 13, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": \"collection\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                5,
+                1,
+                13
+              ],
+              "wanted": true,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "names",
+      "profile": "general",
+      "rules": "V001",
+      "action": "remove",
+      "pattern": "\\b(Dynamic) [A-Z][a-z]+\\b",
+      "retain_reason": "Capitalization identifies an invented publisher and hides vague headline copy. The existing named-text exception stays local.",
+      "positives": 3,
+      "controls": 2,
+      "counts": {
+        "unchanged": {
+          "prompts": 4,
+          "missed_positives": 0,
+          "extra_prompts": 1
+        },
+        "candidate": {
+          "prompts": 2,
+          "missed_positives": 1,
+          "extra_prompts": 0
+        }
+      },
+      "cases": [
+        {
+          "source": "Dynamic Press hired a dynamic team.\n",
+          "sha256": "138887c8f88411bc3f7e7c69b941bead66d5521f8ce4c6d76c2230ca30744476",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 1,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'dynamic' \\u2192 consider 'Changing'\", \"line\": 1, \"column\": 1, \"end_line\": null, \"end_column\": 8, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": \"Changing\"}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'dynamic' \\u2192 consider 'changing'\", \"line\": 1, \"column\": 23, \"end_line\": null, \"end_column\": 30, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": \"changing\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                1,
+                1,
+                8
+              ],
+              "wanted": false,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": false
+            },
+            {
+              "span": [
+                1,
+                23,
+                1,
+                30
+              ],
+              "wanted": true,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "# Dynamic Results\n\nWe won.\n",
+          "sha256": "5f092fa347bb951869025fdbf8d6412aafa85be5a999feae4a58c330aa0924a6",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 1,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'dynamic' \\u2192 consider 'Changing'\", \"line\": 1, \"column\": 3, \"end_line\": null, \"end_column\": 10, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": \"Changing\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                3,
+                1,
+                10
+              ],
+              "wanted": true,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": false
+            }
+          ]
+        },
+        {
+          "source": "The New Testament was a testament to her patience.\n",
+          "sha256": "c663681045fc5c25bab829bd9ef66f79b0ce4b2cd152dd65b7f69d849fe0b0b5",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 1,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'testament'\", \"line\": 1, \"column\": 25, \"end_line\": null, \"end_column\": 34, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": null}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                9,
+                1,
+                18
+              ],
+              "wanted": false,
+              "unchanged_ids": [],
+              "candidate_prompt": false
+            },
+            {
+              "span": [
+                1,
+                25,
+                1,
+                34
+              ],
+              "wanted": true,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nuance",
+      "profile": "general",
+      "rules": "V001",
+      "action": "remove",
+      "pattern": "(?i)\\b(nuanced) account\\b",
+      "retain_reason": "One account spells out the distinction. The other calls for a question about missing detail.",
+      "positives": 1,
+      "controls": 1,
+      "counts": {
+        "unchanged": {
+          "prompts": 2,
+          "missed_positives": 0,
+          "extra_prompts": 1
+        },
+        "candidate": {
+          "prompts": 0,
+          "missed_positives": 1,
+          "extra_prompts": 0
+        }
+      },
+      "cases": [
+        {
+          "source": "A nuanced account distinguishes coercion from consent.\n",
+          "sha256": "5af1826abd107b1ca88215cea33983f9c1e08c1bf7efcf1b415793f7c891ab65",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 1,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'nuanced'\", \"line\": 1, \"column\": 3, \"end_line\": null, \"end_column\": 10, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": null}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                3,
+                1,
+                10
+              ],
+              "wanted": false,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": false
+            }
+          ]
+        },
+        {
+          "source": "Our report gives a nuanced account.\n",
+          "sha256": "fc123d561b39f1bc8030861e7fc596d0eda3ccbefcb35fbeeaa8d35a67185ab2",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 1,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'nuanced'\", \"line\": 1, \"column\": 20, \"end_line\": null, \"end_column\": 27, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": null}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                20,
+                1,
+                27
+              ],
+              "wanted": true,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "care",
+      "profile": "general",
+      "rules": "V001",
+      "action": "remove",
+      "pattern": "(?i)\\b(meticulous) notes\\b",
+      "retain_reason": "The stitch detail supports the description. Suppressing the noun phrase also hides unsupported praise.",
+      "positives": 1,
+      "controls": 1,
+      "counts": {
+        "unchanged": {
+          "prompts": 2,
+          "missed_positives": 0,
+          "extra_prompts": 1
+        },
+        "candidate": {
+          "prompts": 0,
+          "missed_positives": 1,
+          "extra_prompts": 0
+        }
+      },
+      "cases": [
+        {
+          "source": "Her meticulous notes list each stitch by color and length.\n",
+          "sha256": "8ad0f2f674e0fb4d4749f83a4381114440cb394b07258f307bed21f268bf8768",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 1,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'meticulous' \\u2192 consider 'careful'\", \"line\": 1, \"column\": 5, \"end_line\": null, \"end_column\": 15, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": \"careful\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                5,
+                1,
+                15
+              ],
+              "wanted": false,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": false
+            }
+          ]
+        },
+        {
+          "source": "Buy our meticulous notes today.\n",
+          "sha256": "8801e1ceebe87ae900c6cfa9ad11eb73de8271ae2d6bbe2b5e0bd458430e4f2e",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 1,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'meticulous' \\u2192 consider 'careful'\", \"line\": 1, \"column\": 9, \"end_line\": null, \"end_column\": 19, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": \"careful\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                9,
+                1,
+                19
+              ],
+              "wanted": true,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "attribution",
+      "profile": "general",
+      "rules": "V001",
+      "action": "remove",
+      "pattern": "(?i)\\bsaid, “[^”]*?\\b(robust)\\b[^”]*”",
+      "retain_reason": "Keep attributed wording intact. The any-load promise still merits a verification query. A review prompt need not entail an edit.",
+      "positives": 3,
+      "controls": 1,
+      "counts": {
+        "unchanged": {
+          "prompts": 4,
+          "missed_positives": 0,
+          "extra_prompts": 1
+        },
+        "candidate": {
+          "prompts": 2,
+          "missed_positives": 1,
+          "extra_prompts": 0
+        }
+      },
+      "cases": [
+        {
+          "source": "Ira said, “Our setup is robust.” We sell a robust package.\n",
+          "sha256": "a8436827a91819f0fa58b2402490d0013cbc273f08743a22e7da2ed4567d38d2",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 1,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'robust'\", \"line\": 1, \"column\": 25, \"end_line\": null, \"end_column\": 31, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'robust' \\u2192 consider 'strong'\", \"line\": 1, \"column\": 44, \"end_line\": null, \"end_column\": 50, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": \"strong\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                25,
+                1,
+                31
+              ],
+              "wanted": false,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": false
+            },
+            {
+              "span": [
+                1,
+                44,
+                1,
+                50
+              ],
+              "wanted": true,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "Ira said, “Our robust setup can handle any load.”\n",
+          "sha256": "0882fc5bf56460951869356059ea07653dd3f841f2b733387f1e1e4d561df49a",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 1,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'robust'\", \"line\": 1, \"column\": 16, \"end_line\": null, \"end_column\": 22, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                16,
+                1,
+                22
+              ],
+              "wanted": true,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": false
+            }
+          ]
+        },
+        {
+          "source": "Our setup is robust.\n",
+          "sha256": "2f89ca5fdb083b407e9a761b34476d5aefea3364f2d19566f87195a61c2d548f",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 1,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'robust' \\u2192 consider 'strong'\", \"line\": 1, \"column\": 14, \"end_line\": null, \"end_column\": 20, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": \"strong\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                14,
+                1,
+                20
+              ],
+              "wanted": true,
+              "unchanged_ids": [
+                "V001"
+              ],
+              "candidate_prompt": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "checklist",
+      "profile": "general",
+      "rules": "S004",
+      "action": "remove",
+      "pattern": "(?m)^# Checklist\\n\\n()(?=- )",
+      "retain_reason": "Labels help locate parts. The same heading can introduce repetitive sales claims with no checks.",
+      "positives": 1,
+      "controls": 1,
+      "counts": {
+        "unchanged": {
+          "prompts": 2,
+          "missed_positives": 0,
+          "extra_prompts": 1
+        },
+        "candidate": {
+          "prompts": 0,
+          "missed_positives": 1,
+          "extra_prompts": 0
+        }
+      },
+      "cases": [
+        {
+          "source": "# Checklist\n\n- **Jar**: Wash it.\n- **Lid**: Dry it.\n- **Seal**: Inspect it.\n",
+          "sha256": "db27331ee7f49212d5c968cbb6450c0bb361a30989f21055147101acd986fd83",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"S004\", \"message\": \"Inline header list pattern (3 items)\", \"line\": 3, \"column\": 1, \"end_line\": null, \"end_column\": null, \"severity\": \"info\", \"confidence\": \"medium\", \"suggestion\": null}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                3,
+                1,
+                3,
+                null
+              ],
+              "wanted": false,
+              "unchanged_ids": [
+                "S004"
+              ],
+              "candidate_prompt": false
+            }
+          ]
+        },
+        {
+          "source": "# Checklist\n\n- **Speed**: Fast.\n- **Value**: Good.\n- **Price**: Low.\n",
+          "sha256": "1c7d821784c3e74216ad97ea50d27fa6dea1c2413aa2a8a5b21b692baa732602",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"S004\", \"message\": \"Inline header list pattern (3 items)\", \"line\": 3, \"column\": 1, \"end_line\": null, \"end_column\": null, \"severity\": \"info\", \"confidence\": \"medium\", \"suggestion\": null}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                3,
+                1,
+                3,
+                null
+              ],
+              "wanted": true,
+              "unchanged_ids": [
+                "S004"
+              ],
+              "candidate_prompt": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "anaphora",
+      "profile": "general",
+      "rules": "S010",
+      "action": "remove",
+      "pattern": "^()(?=We saw )",
+      "retain_reason": "Preserve the narrative cadence. The same opening in a screen inventory warrants compression.",
+      "positives": 1,
+      "controls": 1,
+      "counts": {
+        "unchanged": {
+          "prompts": 2,
+          "missed_positives": 0,
+          "extra_prompts": 1
+        },
+        "candidate": {
+          "prompts": 0,
+          "missed_positives": 1,
+          "extra_prompts": 0
+        }
+      },
+      "cases": [
+        {
+          "source": "We saw the tide. We saw the mast. We saw the last light go out.\n",
+          "sha256": "46ebadbd0c636a38c0a0fd9c9f5c4f5901460e13197f1b12ffe112e4019ece9f",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 1,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"S010\", \"message\": \"Anaphora: 3 consecutive sentences starting with 'We'\", \"line\": 1, \"column\": 1, \"end_line\": null, \"end_column\": null, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                1,
+                1,
+                null
+              ],
+              "wanted": false,
+              "unchanged_ids": [
+                "S010"
+              ],
+              "candidate_prompt": false
+            }
+          ]
+        },
+        {
+          "source": "We saw a file. We saw a folder. We saw a menu.\n",
+          "sha256": "857f2e6942d2c6032f246e72510ef14db277731f025211d91c21883224a6f416",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 1,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"S010\", \"message\": \"Anaphora: 3 consecutive sentences starting with 'We'\", \"line\": 1, \"column\": 1, \"end_line\": null, \"end_column\": null, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                1,
+                1,
+                null
+              ],
+              "wanted": true,
+              "unchanged_ids": [
+                "S010"
+              ],
+              "candidate_prompt": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "opener",
+      "profile": "general",
+      "rules": "G015",
+      "action": "add",
+      "pattern": "(?i)^(In today['’]s fast-paced world)(?=[,.])",
+      "retain_reason": "The opener merits further tests in sales copy. A deliberately literal joke gets the same prompt. This approximation only scans the document start.",
+      "positives": 3,
+      "controls": 2,
+      "counts": {
+        "unchanged": {
+          "prompts": 1,
+          "missed_positives": 2,
+          "extra_prompts": 0
+        },
+        "candidate": {
+          "prompts": 4,
+          "missed_positives": 0,
+          "extra_prompts": 1
+        }
+      },
+      "cases": [
+        {
+          "source": "In today's fast-paced world, our store ships daily.\n",
+          "sha256": "2603c2fbf7e0873123b39b6a5a27fe889b7d8c42ff3f989ed4cb385087d1fe7a",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                1,
+                1,
+                28
+              ],
+              "wanted": true,
+              "unchanged_ids": [],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "In today's fast-paced world.\n",
+          "sha256": "4e3c950dd503513a73781330d11f4c1f2ceef2b87484cae4610623082ddfbadc",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                1,
+                1,
+                28
+              ],
+              "wanted": true,
+              "unchanged_ids": [],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "In today’s fast-paced world, the clock runs backward. That is the opening joke of the play.\n",
+          "sha256": "dcce7c6fea6fcbef25496fbdf8bf6b2f90c19943b4cab6803ac89397a880d48b",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                1,
+                1,
+                28
+              ],
+              "wanted": false,
+              "unchanged_ids": [],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "In today's world, our store ships daily.\n",
+          "sha256": "c9c1a58c8fb540955af8dc7e7a3f4f6f9df4851d0ae549ac865b9ff4ee60561e",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"G015\", \"message\": \"Generic scene-setting opener: 'In today's world'\", \"line\": 1, \"column\": 1, \"end_line\": 1, \"end_column\": 17, \"severity\": \"info\", \"confidence\": \"medium\", \"suggestion\": \"Replace the generic opener with the concrete subject or change\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                1,
+                1,
+                17
+              ],
+              "wanted": true,
+              "unchanged_ids": [
+                "G015"
+              ],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "The store ships daily. In today's fast-paced world, a day feels long.\n",
+          "sha256": "20b06ee50a0bdc320fd9ccb9228fa3881dfd131cc627132fb3ea0d61b1ecfe81",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                24,
+                1,
+                51
+              ],
+              "wanted": false,
+              "unchanged_ids": [],
+              "candidate_prompt": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "articles",
+      "profile": "general",
+      "rules": "G039",
+      "action": "select",
+      "pattern": null,
+      "retain_reason": "Opt-in catches both accidental repeats and a verbatim hesitation. Preserve experimental status.",
+      "positives": 2,
+      "controls": 2,
+      "counts": {
+        "unchanged": {
+          "prompts": 0,
+          "missed_positives": 2,
+          "extra_prompts": 0
+        },
+        "candidate": {
+          "prompts": 3,
+          "missed_positives": 0,
+          "extra_prompts": 1
+        }
+      },
+      "cases": [
+        {
+          "source": "Save the the index.\n",
+          "sha256": "9e17e42f897e2c550a7048c4fc508acfb3b855a2f6779ff6dc1ecb841a72f4dc",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "selected": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "--select",
+              "G039",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"G039\", \"message\": \"Repeated function word: 'the'\", \"line\": 1, \"column\": 10, \"end_line\": null, \"end_column\": 13, \"severity\": \"info\", \"confidence\": \"high\", \"suggestion\": \"Keep one occurrence\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                10,
+                1,
+                13
+              ],
+              "wanted": true,
+              "unchanged_ids": [],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "Open a\na file.\n",
+          "sha256": "3c75c9b1c68c14defe40faf581c2aeb0df6d0d0b17e1235a07df3954f565139c",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "selected": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "--select",
+              "G039",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"G039\", \"message\": \"Repeated function word: 'a'\", \"line\": 2, \"column\": 1, \"end_line\": null, \"end_column\": 2, \"severity\": \"info\", \"confidence\": \"high\", \"suggestion\": \"Keep one occurrence\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                2,
+                1,
+                2,
+                2
+              ],
+              "wanted": true,
+              "unchanged_ids": [],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "Mia said, “Take the the blue one.”\n",
+          "sha256": "15a5a1101e8ff10fcd8a7ed883becd2f9534ea50ef9cebd14a652ab54c844614",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "selected": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "--select",
+              "G039",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"G039\", \"message\": \"Repeated function word: 'the'\", \"line\": 1, \"column\": 21, \"end_line\": null, \"end_column\": 24, \"severity\": \"info\", \"confidence\": \"high\", \"suggestion\": \"Keep one occurrence\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                21,
+                1,
+                24
+              ],
+              "wanted": false,
+              "unchanged_ids": [],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "Read the index.\n",
+          "sha256": "75721adbe434da6423a697642c77eb287c538419280ddadf9de3599730f6c014",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "selected": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "--select",
+              "G039",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                10,
+                1,
+                15
+              ],
+              "wanted": false,
+              "unchanged_ids": [],
+              "candidate_prompt": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "overlap",
+      "profile": "general",
+      "rules": "V001,V004,G009,V002",
+      "action": "group",
+      "pattern": null,
+      "retain_reason": "Review each exact span once while retaining both rule explanations. No suppression or reporting schema change is needed.",
+      "positives": 2,
+      "controls": 0,
+      "counts": {
+        "unchanged": {
+          "prompts": 2,
+          "missed_positives": 0,
+          "extra_prompts": 0
+        },
+        "candidate": {
+          "prompts": 2,
+          "missed_positives": 0,
+          "extra_prompts": 0
+        }
+      },
+      "cases": [
+        {
+          "source": "We offer a best-in-class service.\n",
+          "sha256": "33de14e3e0f3d184c6082c83f54b4ba5dd34472f07767152e040ff1f4436e517",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 1,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'best-in-class' \\u2192 consider 'leading, top'\", \"line\": 1, \"column\": 12, \"end_line\": null, \"end_column\": 25, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": \"leading, top\"}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V004\", \"message\": \"Promotional language: 'best-in-class'\", \"line\": 1, \"column\": 12, \"end_line\": null, \"end_column\": 25, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                12,
+                1,
+                25
+              ],
+              "wanted": true,
+              "unchanged_ids": [
+                "V001",
+                "V004"
+              ],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "Let's break this down.\n",
+          "sha256": "69533ed994686c4836d83d07d851f49992780ca5ee11c760711d51ee096d0010",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 1,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"G009\", \"message\": \"Pedagogical voice: 'let's break this down'\", \"line\": 1, \"column\": 1, \"end_line\": null, \"end_column\": 22, \"severity\": \"info\", \"confidence\": \"medium\", \"suggestion\": null}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V002\", \"message\": \"Collaborative phrase: 'Let's break this down'\", \"line\": 1, \"column\": 1, \"end_line\": null, \"end_column\": 22, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                1,
+                1,
+                22
+              ],
+              "wanted": true,
+              "unchanged_ids": [
+                "G009",
+                "V002"
+              ],
+              "candidate_prompt": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "claims-academic",
+      "profile": "academic",
+      "rules": "V016",
+      "action": "select",
+      "pattern": null,
+      "retain_reason": "Unbounded product claims merit evidence. The cat anecdote is an intentional idiom. Preserve profile scope and consider explicit selection for product reviews.",
+      "positives": 1,
+      "controls": 2,
+      "counts": {
+        "unchanged": {
+          "prompts": 0,
+          "missed_positives": 1,
+          "extra_prompts": 0
+        },
+        "candidate": {
+          "prompts": 2,
+          "missed_positives": 0,
+          "extra_prompts": 1
+        }
+      },
+      "cases": [
+        {
+          "source": "It never fails.\n",
+          "sha256": "a63b22acf7f677783d0456fc7df990e0d50bd79549f341cd8dc98f01ccf3cc07",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "academic",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "selected": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "academic",
+              "--filename",
+              "case.md",
+              "--select",
+              "V016",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V016\", \"message\": \"Absolute reliability claim: 'never fails'\", \"line\": 1, \"column\": 4, \"end_line\": 1, \"end_column\": 15, \"severity\": \"info\", \"confidence\": \"medium\", \"suggestion\": \"State the tested scope and observed result\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                4,
+                1,
+                15
+              ],
+              "wanted": true,
+              "unchanged_ids": [],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "My alarm never fails to wake the cat.\n",
+          "sha256": "c5edcaa90311c293f682a754fa29d6bf5b30f8bb6072761db2ce63cf4768dbe3",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "academic",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "selected": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "academic",
+              "--filename",
+              "case.md",
+              "--select",
+              "V016",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V016\", \"message\": \"Absolute reliability claim: 'never fails'\", \"line\": 1, \"column\": 10, \"end_line\": 1, \"end_column\": 21, \"severity\": \"info\", \"confidence\": \"medium\", \"suggestion\": \"State the tested scope and observed result\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                10,
+                1,
+                21
+              ],
+              "wanted": false,
+              "unchanged_ids": [],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "Avoid saying it never fails.\n",
+          "sha256": "c6c7cc76a071f5fe83d5debba0f20c0af1cee82e699366cd23ab8e83d4fcfe78",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "academic",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "selected": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "academic",
+              "--filename",
+              "case.md",
+              "--select",
+              "V016",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                17,
+                1,
+                28
+              ],
+              "wanted": false,
+              "unchanged_ids": [],
+              "candidate_prompt": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "claims-business",
+      "profile": "business",
+      "rules": "V016",
+      "action": "select",
+      "pattern": null,
+      "retain_reason": "Unbounded product claims merit evidence. The cat anecdote is an intentional idiom. Preserve profile scope and consider explicit selection for product reviews.",
+      "positives": 1,
+      "controls": 2,
+      "counts": {
+        "unchanged": {
+          "prompts": 0,
+          "missed_positives": 1,
+          "extra_prompts": 0
+        },
+        "candidate": {
+          "prompts": 2,
+          "missed_positives": 0,
+          "extra_prompts": 1
+        }
+      },
+      "cases": [
+        {
+          "source": "It never fails.\n",
+          "sha256": "a63b22acf7f677783d0456fc7df990e0d50bd79549f341cd8dc98f01ccf3cc07",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "business",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "selected": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "business",
+              "--filename",
+              "case.md",
+              "--select",
+              "V016",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V016\", \"message\": \"Absolute reliability claim: 'never fails'\", \"line\": 1, \"column\": 4, \"end_line\": 1, \"end_column\": 15, \"severity\": \"info\", \"confidence\": \"medium\", \"suggestion\": \"State the tested scope and observed result\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                4,
+                1,
+                15
+              ],
+              "wanted": true,
+              "unchanged_ids": [],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "My alarm never fails to wake the cat.\n",
+          "sha256": "c5edcaa90311c293f682a754fa29d6bf5b30f8bb6072761db2ce63cf4768dbe3",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "business",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "selected": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "business",
+              "--filename",
+              "case.md",
+              "--select",
+              "V016",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V016\", \"message\": \"Absolute reliability claim: 'never fails'\", \"line\": 1, \"column\": 10, \"end_line\": 1, \"end_column\": 21, \"severity\": \"info\", \"confidence\": \"medium\", \"suggestion\": \"State the tested scope and observed result\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                10,
+                1,
+                21
+              ],
+              "wanted": false,
+              "unchanged_ids": [],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "Avoid saying it never fails.\n",
+          "sha256": "c6c7cc76a071f5fe83d5debba0f20c0af1cee82e699366cd23ab8e83d4fcfe78",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "business",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "selected": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "business",
+              "--filename",
+              "case.md",
+              "--select",
+              "V016",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                17,
+                1,
+                28
+              ],
+              "wanted": false,
+              "unchanged_ids": [],
+              "candidate_prompt": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "claims-general",
+      "profile": "general",
+      "rules": "V016",
+      "action": "select",
+      "pattern": null,
+      "retain_reason": "Unbounded product claims merit evidence. The cat anecdote is an intentional idiom. Preserve profile scope and consider explicit selection for product reviews.",
+      "positives": 1,
+      "controls": 2,
+      "counts": {
+        "unchanged": {
+          "prompts": 0,
+          "missed_positives": 1,
+          "extra_prompts": 0
+        },
+        "candidate": {
+          "prompts": 2,
+          "missed_positives": 0,
+          "extra_prompts": 1
+        }
+      },
+      "cases": [
+        {
+          "source": "It never fails.\n",
+          "sha256": "a63b22acf7f677783d0456fc7df990e0d50bd79549f341cd8dc98f01ccf3cc07",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "selected": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "--select",
+              "V016",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V016\", \"message\": \"Absolute reliability claim: 'never fails'\", \"line\": 1, \"column\": 4, \"end_line\": 1, \"end_column\": 15, \"severity\": \"info\", \"confidence\": \"medium\", \"suggestion\": \"State the tested scope and observed result\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                4,
+                1,
+                15
+              ],
+              "wanted": true,
+              "unchanged_ids": [],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "My alarm never fails to wake the cat.\n",
+          "sha256": "c5edcaa90311c293f682a754fa29d6bf5b30f8bb6072761db2ce63cf4768dbe3",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "selected": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "--select",
+              "V016",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V016\", \"message\": \"Absolute reliability claim: 'never fails'\", \"line\": 1, \"column\": 10, \"end_line\": 1, \"end_column\": 21, \"severity\": \"info\", \"confidence\": \"medium\", \"suggestion\": \"State the tested scope and observed result\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                10,
+                1,
+                21
+              ],
+              "wanted": false,
+              "unchanged_ids": [],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "Avoid saying it never fails.\n",
+          "sha256": "c6c7cc76a071f5fe83d5debba0f20c0af1cee82e699366cd23ab8e83d4fcfe78",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "selected": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "general",
+              "--filename",
+              "case.md",
+              "--select",
+              "V016",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                17,
+                1,
+                28
+              ],
+              "wanted": false,
+              "unchanged_ids": [],
+              "candidate_prompt": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "claims-journalism",
+      "profile": "journalism",
+      "rules": "V016",
+      "action": "select",
+      "pattern": null,
+      "retain_reason": "Unbounded product claims merit evidence. The cat anecdote is an intentional idiom. Preserve profile scope and consider explicit selection for product reviews.",
+      "positives": 1,
+      "controls": 2,
+      "counts": {
+        "unchanged": {
+          "prompts": 0,
+          "missed_positives": 1,
+          "extra_prompts": 0
+        },
+        "candidate": {
+          "prompts": 2,
+          "missed_positives": 0,
+          "extra_prompts": 1
+        }
+      },
+      "cases": [
+        {
+          "source": "It never fails.\n",
+          "sha256": "a63b22acf7f677783d0456fc7df990e0d50bd79549f341cd8dc98f01ccf3cc07",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "journalism",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "selected": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "journalism",
+              "--filename",
+              "case.md",
+              "--select",
+              "V016",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V016\", \"message\": \"Absolute reliability claim: 'never fails'\", \"line\": 1, \"column\": 4, \"end_line\": 1, \"end_column\": 15, \"severity\": \"info\", \"confidence\": \"medium\", \"suggestion\": \"State the tested scope and observed result\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                4,
+                1,
+                15
+              ],
+              "wanted": true,
+              "unchanged_ids": [],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "My alarm never fails to wake the cat.\n",
+          "sha256": "c5edcaa90311c293f682a754fa29d6bf5b30f8bb6072761db2ce63cf4768dbe3",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "journalism",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "selected": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "journalism",
+              "--filename",
+              "case.md",
+              "--select",
+              "V016",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V016\", \"message\": \"Absolute reliability claim: 'never fails'\", \"line\": 1, \"column\": 10, \"end_line\": 1, \"end_column\": 21, \"severity\": \"info\", \"confidence\": \"medium\", \"suggestion\": \"State the tested scope and observed result\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                10,
+                1,
+                21
+              ],
+              "wanted": false,
+              "unchanged_ids": [],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "Avoid saying it never fails.\n",
+          "sha256": "c6c7cc76a071f5fe83d5debba0f20c0af1cee82e699366cd23ab8e83d4fcfe78",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "journalism",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "selected": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "journalism",
+              "--filename",
+              "case.md",
+              "--select",
+              "V016",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                17,
+                1,
+                28
+              ],
+              "wanted": false,
+              "unchanged_ids": [],
+              "candidate_prompt": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "claims-technical-docs",
+      "profile": "technical-docs",
+      "rules": "V016",
+      "action": "select",
+      "pattern": null,
+      "retain_reason": "Unbounded product claims merit evidence. The cat anecdote is an intentional idiom. Preserve profile scope and consider explicit selection for product reviews.",
+      "positives": 1,
+      "controls": 2,
+      "counts": {
+        "unchanged": {
+          "prompts": 2,
+          "missed_positives": 0,
+          "extra_prompts": 1
+        },
+        "candidate": {
+          "prompts": 2,
+          "missed_positives": 0,
+          "extra_prompts": 1
+        }
+      },
+      "cases": [
+        {
+          "source": "It never fails.\n",
+          "sha256": "a63b22acf7f677783d0456fc7df990e0d50bd79549f341cd8dc98f01ccf3cc07",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "technical-docs",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V016\", \"message\": \"Absolute reliability claim: 'never fails'\", \"line\": 1, \"column\": 4, \"end_line\": 1, \"end_column\": 15, \"severity\": \"info\", \"confidence\": \"medium\", \"suggestion\": \"State the tested scope and observed result\"}\n"
+          },
+          "selected": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "technical-docs",
+              "--filename",
+              "case.md",
+              "--select",
+              "V016",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V016\", \"message\": \"Absolute reliability claim: 'never fails'\", \"line\": 1, \"column\": 4, \"end_line\": 1, \"end_column\": 15, \"severity\": \"info\", \"confidence\": \"medium\", \"suggestion\": \"State the tested scope and observed result\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                4,
+                1,
+                15
+              ],
+              "wanted": true,
+              "unchanged_ids": [
+                "V016"
+              ],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "My alarm never fails to wake the cat.\n",
+          "sha256": "c5edcaa90311c293f682a754fa29d6bf5b30f8bb6072761db2ce63cf4768dbe3",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "technical-docs",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V016\", \"message\": \"Absolute reliability claim: 'never fails'\", \"line\": 1, \"column\": 10, \"end_line\": 1, \"end_column\": 21, \"severity\": \"info\", \"confidence\": \"medium\", \"suggestion\": \"State the tested scope and observed result\"}\n"
+          },
+          "selected": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "technical-docs",
+              "--filename",
+              "case.md",
+              "--select",
+              "V016",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"case.md\", \"rule_id\": \"V016\", \"message\": \"Absolute reliability claim: 'never fails'\", \"line\": 1, \"column\": 10, \"end_line\": 1, \"end_column\": 21, \"severity\": \"info\", \"confidence\": \"medium\", \"suggestion\": \"State the tested scope and observed result\"}\n"
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                10,
+                1,
+                21
+              ],
+              "wanted": false,
+              "unchanged_ids": [
+                "V016"
+              ],
+              "candidate_prompt": true
+            }
+          ]
+        },
+        {
+          "source": "Avoid saying it never fails.\n",
+          "sha256": "c6c7cc76a071f5fe83d5debba0f20c0af1cee82e699366cd23ab8e83d4fcfe78",
+          "unchanged": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "technical-docs",
+              "--filename",
+              "case.md",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "selected": {
+            "command": [
+              "python",
+              "-B",
+              "-m",
+              "proseprobe",
+              "check",
+              "--config",
+              ".proseprobe.toml",
+              "--format",
+              "jsonl",
+              "--profile",
+              "technical-docs",
+              "--filename",
+              "case.md",
+              "--select",
+              "V016",
+              "-"
+            ],
+            "exit": 0,
+            "raw_jsonl": ""
+          },
+          "decisions": [
+            {
+              "span": [
+                1,
+                17,
+                1,
+                28
+              ],
+              "wanted": false,
+              "unchanged_ids": [],
+              "candidate_prompt": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
