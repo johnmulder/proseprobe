@@ -859,11 +859,24 @@ def test_invalid_config_containers_and_encoding(
         assert explicit.value.path == config_file
 
 
-@pytest.mark.parametrize("pattern", ["/docs/*.md", "", " "])
+@pytest.mark.parametrize(
+    "pattern", ["/docs/*.md", "", " ", "**.md", "docs/a**b", r"\u0000"]
+)
 def test_include_patterns_require_relative_nonblank_globs(
     tmp_path: Path, pattern: str
 ) -> None:
     path = tmp_path / "config.toml"
     path.write_text(f'include = ["{pattern}"]')
     with pytest.raises(ConfigError, match="include"):
+        load_config(path)
+
+
+@pytest.mark.parametrize("key", ["allowed", "additional", "allowed_phrases"])
+@pytest.mark.parametrize("blank", ["", "  "])
+def test_blank_vocabulary_cannot_match_every_position(
+    tmp_path: Path, key: str, blank: str
+) -> None:
+    path = tmp_path / "config.toml"
+    path.write_text(f'[vocabulary]\n{key} = ["{blank}"]')
+    with pytest.raises(ConfigError, match=f"vocabulary.{key}"):
         load_config(path)

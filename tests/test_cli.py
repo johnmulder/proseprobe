@@ -3087,6 +3087,9 @@ def test_invalid_utf8_and_config_exit_codes(
         b'[tool]\nproseprobe = "general"',
         b"\xff",
         b'[tool.proseprobe]\ninclude = ["/docs/*.md"]',
+        b'[tool.proseprobe]\ninclude = ["**.md"]',
+        b'[tool.proseprobe]\ninclude = ["\\u0000"]',
+        b'[tool.proseprobe]\nproject_root = "\\u0000"',
     ):
         project.write_bytes(content)
         result = run_cli("check", ".", *options)
@@ -3249,3 +3252,44 @@ def test_parallel_policy_matches_serial_with_suppressions_and_baseline(
         ("a.md", 2, "V001", "error"),
         ("c.py", 1, "V001", "error"),
     ]
+
+
+def test_inaccessible_glob_match_is_reported_and_retried(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    draft = tmp_path / "a.md"
+    draft.write_text("Delve.")
+    blocked = tmp_path / "b.md"
+    blocked.write_text("Delve.")
+    real_stat = Path.stat
+    attempts = []
+
+    def stat(path: Path, **kwargs: bool) -> os.stat_result:
+        if path == blocked and not attempts:
+            raise PermissionError("denied")
+        return real_stat(path, **kwargs)
+
+    def stop_after_retry(interval: float) -> None:
+        attempts.append(interval)
+        if len(attempts) == 2:
+            raise KeyboardInterrupt
+
+    monkeypatch.setattr(Path, "stat", stat)
+    monkeypatch.setattr("proseprobe.cli.time.sleep", stop_after_retry)
+    options = (str(tmp_path), "--select", "V001")
+    scan = run_cli("check", *options, "--format", "jsonl")
+    assert scan.exit_code == 3
+    assert not scan.stdout
+    assert "b.md" in scan.stderr
+    watch = run_cli("watch", *options, "--no-clear")
+    assert "b.md" in watch.stderr
+    assert watch.stdout.count("Checking 2 changed file(s)") == 1
+    assert "No issues found!" not in watch.stdout
+
+
+def test_dangling_glob_match_is_a_read_error(tmp_path: Path) -> None:
+    (tmp_path / "draft.md").symlink_to(tmp_path / "missing")
+    result = run_cli("check", str(tmp_path), "--format", "json")
+    assert result.exit_code == 3
+    assert not result.stdout
+    assert "draft.md" in result.stderr

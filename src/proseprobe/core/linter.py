@@ -3,6 +3,7 @@
 import fnmatch
 import hashlib
 import os
+import stat
 import subprocess
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
@@ -90,11 +91,16 @@ class FileDiscovery:
         ignored = self._gitignored(
             [file for file in files if file not in explicit_files], roots
         )
-        return [
-            file
-            for file in files
-            if file not in ignored and (file in explicit_files or file.is_file())
-        ]
+        matches = []
+        for file in files:
+            if file in ignored:
+                continue
+            try:
+                if file in explicit_files or stat.S_ISREG(file.stat().st_mode):
+                    matches.append(file)
+            except OSError as exc:
+                raise LintReadError(file, str(exc)) from exc
+        return matches
 
     def _is_excluded(self, file: Path, roots: list[Path]) -> bool:
         """Check if a file should be excluded."""

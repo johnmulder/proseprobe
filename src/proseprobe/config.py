@@ -248,6 +248,16 @@ def validate_project_context(config: Config) -> None:
             raise ConfigError(
                 source, f"include requires a nonblank relative pattern, got {pattern!r}"
             )
+        if "\0" in pattern or any(
+            "**" in part and part != "**" for part in Path(pattern).parts
+        ):
+            raise ConfigError(
+                source,
+                f"invalid include pattern {pattern!r}: avoid NUL and use ** as a whole path component",
+            )
+    for key in sorted(_VOCABULARY_KEYS):
+        if any(not item.strip() for item in getattr(config.vocabulary, key)):
+            raise ConfigError(source, f"vocabulary.{key} entries must be nonblank")
     if not isinstance(config.local_links, bool):
         raise ConfigError(source, "local_links must be a boolean")
     try:
@@ -275,7 +285,7 @@ def validate_project_context(config: Config) -> None:
             raise ConfigError(
                 source, "project_root must identify an existing directory"
             )
-    except (OSError, RuntimeError) as exc:
+    except (OSError, RuntimeError, ValueError) as exc:
         raise ConfigError(source, f"project_root cannot be resolved: {exc}") from exc
     config.project_root = str(root)
 

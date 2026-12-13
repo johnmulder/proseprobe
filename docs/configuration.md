@@ -139,7 +139,9 @@ exclude = ["venv/**", ".venv/**", "node_modules/**", ".git/**"]
 ```
 
 `include` requires nonblank glob patterns relative to the scan root.
-It controls files discovered from directory arguments. An explicitly
+Use `**` as a whole path component, as in `docs/**/*.md`. A pattern
+containing a NUL character is invalid.
+The setting controls files discovered from directory arguments. An explicitly
 named file bypasses `include` and `.gitignore`, but still respects `exclude`.
 If a directory matches a file pattern, discovery skips the directory itself
 and still considers matching files inside it.
@@ -203,6 +205,8 @@ allowed = ["crucial", "comprehensive"]
 # Exact phrases V001 should skip (case-insensitive substring match)
 allowed_phrases = ["All notable changes", "Critical issue"]
 ```
+
+Vocabulary entries must contain at least one non-whitespace character.
 
 ### Confidence Filtering
 

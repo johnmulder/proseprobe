@@ -496,21 +496,23 @@ def _changed_files(
     file_stamps: dict[Path, tuple[int, int]],
 ) -> list[Path]:
     """Return discovered files changed since the previous watch iteration."""
-    changed: list[Path] = []
+    changes: dict[Path, tuple[int, int]] = {}
     discovered = linter.discover_files(paths)
     for departed in file_stamps.keys() - set(discovered):
         del file_stamps[departed]
     for file in discovered:
         try:
             stat = file.stat()
-        except OSError:
+        except FileNotFoundError:
             file_stamps.pop(file, None)
             continue
+        except OSError as exc:
+            raise LintReadError(file, str(exc)) from exc
         stamp = (stat.st_mtime_ns, stat.st_size)
         if file_stamps.get(file) != stamp:
-            file_stamps[file] = stamp
-            changed.append(file)
-    return changed
+            changes[file] = stamp
+    file_stamps.update(changes)
+    return list(changes)
 
 
 def _watch_interval(value: str) -> float:
@@ -545,7 +547,11 @@ def _cmd_watch(args: argparse.Namespace) -> int:
 
     try:
         while True:
-            changed_files = _changed_files(linter, paths, file_stamps)
+            try:
+                changed_files = _changed_files(linter, paths, file_stamps)
+            except LintReadError as exc:
+                print(f"Could not read file: {exc}", file=sys.stderr)
+                changed_files = []
             if changed_files:
                 if not args.quiet and not args.no_clear:
                     clear_screen()
