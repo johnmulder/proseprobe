@@ -173,6 +173,8 @@ class TestQuoteInconsistency:
             ('They\u2019re "ready" and “waiting”.', "test.md", "“"),
             ("# They\u2019re 'ready' and “waiting”.", "test.py", "“"),
             ("> “Yes” or 'no thanks'?", "test.md", "“"),
+            ("They wrote 'Wait!', then “go.”", "test.md", "“"),
+            ("# “Yes.” She said 'No!'.", "test.py", "“"),
             ("Use 'one\nword' or “two”.", "test.md", "“"),
             ("He said \u2018we're ready\u2019 and 'yes'.", "test.md", "\u2018"),
         ],

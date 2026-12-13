@@ -181,7 +181,7 @@ class QuoteInconsistencyRule(Rule):
     # An isolated single mark is ambiguous (workers' notes, '90s). Require
     # a pair of delimiters, allowing contractions and line wraps inside it.
     _MARK = re.compile(
-        r"""["“”]|(?P<opening>(?<!\w)['\u2018](?=\S))|(?P<closing>(?<=\S)['\u2019](?!\w))"""
+        r"""["“”]|(?P<closing>(?<=\S)['\u2019](?!\w))|(?P<opening>(?<!\w)['\u2018](?=\S))"""
     )
 
     def _quotation_marks(

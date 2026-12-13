@@ -2748,6 +2748,7 @@ def test_vocabulary_choices_must_fit_the_matched_span(phrase: str) -> None:
             "guide.md",
             "collection",
         ),
+        ("Dynamic Press hired a dynamic team.", "guide.md", "changing"),
         ("Use dynamic **dispatch** on a dynamic team.", "guide.md", "changing"),
         ("The dynamic range surprised the dynamic team.", "guide.md", "changing"),
         (
@@ -2990,3 +2991,26 @@ def test_literal_context_uses_source_mapping(content: str, filename: str) -> Non
         assert len(issues) == 1
     else:
         assert issues == []
+
+
+@pytest.mark.parametrize(
+    ("rule", "source", "expected"),
+    [
+        (AIVocabularyRule(), "An innovative idea.", None),
+        (AIVocabularyRule(), "A vibrant mural.", None),
+        (AIVocabularyRule(), "A robust method.", "strong"),
+        (AIVocabularyRule(), "An innovative idea and innovative work.", None),
+        (RedundantModifierRule(), "It was an unexpected surprise.", None),
+        (NeedlessIntensifierRule(), "A very unique opportunity.", "unique"),
+        (WordyPhraseRule(), "We will have the ability to retry.", None),
+        (WordyPhraseRule(), "We need to have the ability to retry.", None),
+        (WordyPhraseRule(), "We have the ability to retry.", "can"),
+    ],
+)
+def test_replacements_respect_article_and_auxiliary(
+    rule: Rule, source: str, expected: str | None
+) -> None:
+    first, *rest = rule.check(source, "guide.md")
+    assert first.suggestion == expected
+    if rest:
+        assert rest[0].suggestion == "new"

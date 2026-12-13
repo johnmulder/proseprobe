@@ -186,8 +186,14 @@ whole sentence. V001 keeps the prompt but omits a literal suggestion for
 `dynamic range`, `dynamic **dispatch**`, `filter bandwidth` and phrases such
 as `unrolled the tapestry`. V001 and the fixed phrase tables also withhold
 replacements inside recognized pairs of quotation marks within one prose block.
-Unpaired marks, nested quotes and quotations spanning paragraphs can fool this
-check.
+A plural possessive inside single quotes can look like the closing mark.
+Nested and multi-paragraph quotations also need a source check.
+
+V001 withholds a suggestion at the start of a possible two-word name such
+as `Dynamic Press`. A headline can have the same capitalization. Literal
+suggestions also have limited checks for a conflicting article or auxiliary
+verb. For example, substituting `can` in `will have the ability to` would
+leave two modal verbs.
 
 Ordinary blockquotes remain linted. Preserve an exact quotation with an explicit
 line-scoped suppression when its wording must remain unchanged. Inflected

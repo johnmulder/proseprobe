@@ -161,6 +161,28 @@ def _quoted_word_positions(content: str, filename: str) -> set[tuple[int, int]]:
     return positions
 
 
+def _incompatible_prefix(prefix: str, suggestion: str) -> bool:
+    """Avoid leaving an incompatible article or a second modal verb."""
+    if suggestion == "can" and re.search(
+        r"\b(?:can|could|may|might|must|shall|should|will|would|to|do|does|did)\s+$",
+        prefix,
+        re.IGNORECASE,
+    ):
+        return True
+    article = re.search(r"\b(an?)\s+$", prefix, re.IGNORECASE)
+    if not article:
+        return False
+    # These table entries start with a consonant sound despite the initial u.
+    return any(
+        (article.group(1).lower() == "an")
+        != (
+            choice[0] in "aeiou"
+            and not choice.startswith(("use", "using", "unique", "unanimous"))
+        )
+        for choice in suggestion.split(", ")
+    )
+
+
 def _has_literal_suffix(
     sentence: ProseSentence,
     source: str,
@@ -217,10 +239,14 @@ def _replacement_phrase_issues(
                     continue
                 start_line, start_column = sentence.source_position(match.start())
                 suggestion: str | None = replacement
-                if (start_line, start_column) in quoted or (
-                    phrase.endswith((" analysis", " explanation"))
-                    and _has_literal_suffix(
-                        sentence, source, filename, match.end(), _OF_COMPLEMENT
+                if (
+                    (start_line, start_column) in quoted
+                    or _incompatible_prefix(sentence.text[: match.start()], replacement)
+                    or (
+                        phrase.endswith((" analysis", " explanation"))
+                        and _has_literal_suffix(
+                            sentence, source, filename, match.end(), _OF_COMPLEMENT
+                        )
                     )
                 ):
                     suggestion = None
@@ -472,6 +498,8 @@ class AIVocabularyRule(Rule):
                             and matched_word not in {word, word.replace("ize", "ise")}
                         )
                         or position in unsupported_suggestions
+                        or _NAMED_SOURCE.match(line, match.start())
+                        or _incompatible_prefix(line[: match.start()], suggestion)
                         or any(
                             candidate.search(suggestion)
                             for _, candidate in self._patterns
