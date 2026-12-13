@@ -207,6 +207,13 @@ class MarkdownParser:
             r"^\s*export\s+(?:default|const|let|var|function|class|\{)\b"
         )
 
+        def literal_closer(line: str) -> re.Pattern[str] | None:
+            if line.lstrip().startswith("<!--"):
+                return re.compile(r"-->")
+            if raw := raw_re.match(line):
+                return re.compile(rf"</{raw.group(1)}>", re.IGNORECASE)
+            return None
+
         index = len(masks.excluded)
         while index < len(self._lines):
             line, prefix = self._strip_blockquote_prefix(self._lines[index])
@@ -223,12 +230,11 @@ class MarkdownParser:
                 continue
 
             is_mdx = False
-            if line.lstrip().startswith("<!--"):
-                if not prefix:
+            html_container = False
+            closing = literal_closer(line)
+            if closing is not None:
+                if not prefix and line.lstrip().startswith("<!--"):
                     masks.comments.append(start)
-                closing = re.compile(r"-->")
-            elif raw := raw_re.match(line):
-                closing = re.compile(rf"</{raw.group(1)}>", re.IGNORECASE)
             elif tag_match := tag_re.fullmatch(line):
                 tag = tag_match.group(1)
                 is_mdx = tag.lower() not in self._html_block_tags
@@ -242,6 +248,7 @@ class MarkdownParser:
                 closing = re.compile(
                     rf"^\s*</{re.escape(tag)}>\s*$", 0 if is_mdx else re.IGNORECASE
                 )
+                html_container = not is_mdx
             elif import_re.match(line) or export_re.match(line):
                 masks.mdx.add(start)
                 masks.excluded.add(start)
@@ -249,13 +256,23 @@ class MarkdownParser:
             else:
                 continue
 
-            while not closing.search(line) and index < len(self._lines):
+            # A comment or raw element can contain a literal outer closing tag.
+            # Within that element only its own end marker is significant.
+            nested: re.Pattern[str] | None = None
+            while index < len(self._lines):
+                if nested is not None:
+                    if nested.search(line):
+                        nested = None
+                elif closing.search(line):
+                    break
                 line = self._lines[index]
                 if prefix:
                     line, quote = self._strip_blockquote_prefix(line)
                     if not quote:
                         break
                 index += 1
+                if html_container and nested is None:
+                    nested = literal_closer(line)
             masks.excluded.update(range(start, index + 1))
             if is_mdx:
                 masks.mdx.update(range(start, index + 1))

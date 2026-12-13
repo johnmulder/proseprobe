@@ -1198,6 +1198,19 @@ def test_raw_html_close_remains_authoritative_after_comment_like_text(tag: str) 
     assert MarkdownParser(source).get_prose_lines() == [(4, "Visible.")]
 
 
+@pytest.mark.parametrize(
+    ("opener", "closer"), [("<!--", "-->"), ("<script>", "</script>")]
+)
+@pytest.mark.parametrize("inside", ["Delve.", "```"])
+def test_outer_html_close_inside_literal_content_is_ignored(
+    opener: str, closer: str, inside: str
+) -> None:
+    source = f"<div>\n{opener}\n</div>\n{inside}\n{closer}\n</div>\nVisible."
+    parser = MarkdownParser(source)
+    assert parser.get_code_block_records() == []
+    assert parser.get_prose_lines() == [(7, "Visible.")]
+
+
 @pytest.mark.parametrize("filename", ["guide.md", "guide.mdx"])
 @pytest.mark.parametrize("fence", ["```", "~~~"])
 @pytest.mark.parametrize("tag", ["<Widget>", "<Widget/>"])
