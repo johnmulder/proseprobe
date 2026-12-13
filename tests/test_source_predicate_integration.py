@@ -11,6 +11,7 @@ import pytest
 from proseprobe import __version__
 from proseprobe.config import load_config
 from proseprobe.core.policy import filter_by_confidence, prepare_scan
+from proseprobe.rules import get_all_rules
 from proseprobe.rules.base import Confidence, Issue, Severity
 from tests.test_cli import run_cli
 
@@ -297,6 +298,75 @@ def test_vocabulary_requires_source_backed_words(
     config_path: Path, filename: str, source: str
 ) -> None:
     assert_scan(config_path, source, "V001", [], filename=filename)
+
+
+@pytest.mark.parametrize(
+    ("rule_id", "source"),
+    [
+        ("V007", "Automation `x` paradox. Innovation trap."),
+        ("S001", "Speed, `x` size, and cost. " + "Red, blue, and green. " * 3),
+        ("S007", "Use examples from `x` basic to advanced."),
+        (
+            "S018",
+            "Smith `x` (1999) argues this. Jones (2000) states that. Lee (2001) claims it.",
+        ),
+        ("G011", "The `x` implementation of X. " + "The evaluation of Y. " * 2),
+        ("G012", "It `x` is suggested that X. " + "It was noted that Y. " * 4),
+        ("G015", "In `x` today's rapidly evolving digital landscape, we wait."),
+        ("G015", "In the modern world `x`, we wait."),
+        ("T013", "You MUST `x` NOT DELETE local state."),
+        ("M006", "Lorem `x` ipsum."),
+        ("M006", "YOUR `x` CONTENT HERE."),
+        ("M006", "[insert `x` details here]"),
+    ],
+)
+def test_masked_text_does_not_supply_a_phrase_or_reach_a_threshold(
+    rule_id: str, source: str
+) -> None:
+    rule = next(rule for rule in get_all_rules() if rule.id == rule_id)
+    assert rule.check(source.replace(" `x`", ""), "case.md")
+    assert rule.check(source, "case.md") == []
+
+
+def test_uppercase_runs_survive_on_both_sides_of_masked_code() -> None:
+    source = "MUST NOT DELETE `ALWAYS WRITE HERE` ALWAYS STOP NOW."
+    rule = next(rule for rule in get_all_rules() if rule.id == "T013")
+    hits = rule.check(source, "case.md")
+    assert [source[i.column - 1 : i.end_column - 1] for i in hits] == [
+        "MUST NOT DELETE",
+        "ALWAYS STOP NOW",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("rule_id", "first", "second"),
+    [
+        ("S002", "Not only", "people but also desks."),
+        ("S003", "Despite its", "popularity, the app faces challenges."),
+        ("S006", "We are highlighting", "its virtues and underscoring the gains."),
+        ("S008", "Not", "this. Not that. Just those."),
+        ("S009", "The", "result? More time."),
+        ("S021", "Driving strategic alignment", "across the organization."),
+        ("G003", "Here, leveraging", "modern techniques, enhancing performance."),
+        ("G010", "Supporters say", "it is fine, critics say it is bad."),
+    ],
+)
+def test_line_patterns_cannot_join_docstring_and_trailing_comment(
+    rule_id: str, first: str, second: str
+) -> None:
+    rule = next(rule for rule in get_all_rules() if rule.id == rule_id)
+    assert rule.check(f'"""{first} {second}"""', "case.py")
+    assert rule.check(f'"""{first}"""; x = 1  # {second}', "case.py") == []
+
+
+def test_same_line_independent_python_hits_keep_original_coordinates() -> None:
+    source = '"""The cost? More time."""; x = 1  # The benefit? More freedom.'
+    rule = next(rule for rule in get_all_rules() if rule.id == "S009")
+    hits = rule.check(source, "case.py")
+    assert [source[i.column - 1 : i.end_column - 1] for i in hits] == [
+        "The cost? More time.",
+        "The benefit? More freedom.",
+    ]
 
 
 def test_comparison_target_only_bounds_its_attached_claim(config_path: Path) -> None:

@@ -28,6 +28,7 @@ from proseprobe.parsers.markdown import is_example_line
 from proseprobe.parsers.prose import (
     ProseSentence,
     iter_prose_sentences,
+    matches_source_line,
 )
 from proseprobe.rules._phrases import (
     _FINITE_CLAUSE,
@@ -380,9 +381,7 @@ class AIVocabularyRule(Rule):
         unsupported_suggestions = self._unsupported_suggestion_positions(
             content, filename
         )
-        source_lines = content.split("\n")
         for line_num, line in self.iter_lines(content, filename):
-            source_line = source_lines[line_num - 1]
             line_lower = line.lower()
 
             # Skip entire line if it contains an allowed phrase
@@ -391,8 +390,7 @@ class AIVocabularyRule(Rule):
 
             for word, pattern in self._patterns:
                 for match in pattern.finditer(line):
-                    # Masked code can look like whitespace between words.
-                    if match.group() != source_line[match.start() : match.end()]:
+                    if not matches_source_line(content, line_num, match):
                         continue
                     if (
                         line_num,
@@ -708,6 +706,8 @@ class InventedConceptLabelsRule(Rule):
 
         for line_num, line in self.iter_lines(content, filename):
             for match in self._pattern.finditer(line):
+                if not matches_source_line(content, line_num, match):
+                    continue
                 head = match.group(1).casefold()
                 if (
                     head == "s"

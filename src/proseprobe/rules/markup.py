@@ -24,7 +24,7 @@ from proseprobe.parsers.markdown import (
 from proseprobe.parsers.markdown import (
     _get_cached_parser as _get_cached_markdown_parser,
 )
-from proseprobe.parsers.prose import iter_prose_sentences
+from proseprobe.parsers.prose import iter_prose_sentences, matches_source_line
 from proseprobe.parsers.python import _get_cached_parser as _get_cached_python_parser
 from proseprobe.rules.base import Confidence, Issue, Rule, Severity
 
@@ -563,6 +563,11 @@ class TemplateResidueRule(Rule):
             line_issues: list[Issue] = []
             for pattern, kind, confidence in self._patterns:
                 for match in pattern.finditer(line):
+                    # Planning markers cover the whole line, including list prefixes.
+                    if kind != "planning marker" and not matches_source_line(
+                        content, line_num, match
+                    ):
+                        continue
                     start, end = match.span()
                     if any(
                         start < seen_end and seen_start < end

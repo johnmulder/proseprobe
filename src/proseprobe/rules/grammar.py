@@ -25,8 +25,10 @@ from proseprobe.data.phrases import (
 from proseprobe.parsers.markdown import is_example_line, is_markdown_file
 from proseprobe.parsers.prose import (
     ProseSentence,
+    iter_prose_block_lines,
     iter_prose_scopes,
     iter_prose_sentences,
+    matches_source_line,
 )
 from proseprobe.rules._phrases import (
     _FINITE_CLAUSE,
@@ -267,7 +269,7 @@ class ParticipleChainsRule(Rule):
     def check(self, content: str, filename: str) -> list[Issue]:
         """Check for participle chains."""
         issues: list[Issue] = []
-        for line_num, line in self.iter_lines(content, filename):
+        for line_num, line in iter_prose_block_lines(content, filename):
             match = self._pattern.search(line)
             if match:
                 words = [match.group("first"), match.group("second")]
@@ -434,7 +436,7 @@ class FalseBalanceRule(Rule):
     def check(self, content: str, filename: str) -> list[Issue]:
         """Check for false-balance framing."""
         issues: list[Issue] = []
-        for line_num, line in self.iter_lines(content, filename):
+        for line_num, line in iter_prose_block_lines(content, filename):
             for pattern in FALSE_BALANCE_PHRASES:
                 match = re.search(pattern, line, re.IGNORECASE)
                 if match:
@@ -474,7 +476,8 @@ class NominalizationOverloadRule(Rule):
             for line_num, line in block.lines:
                 for pattern in NOMINALIZATION_PATTERNS:
                     for match in re.finditer(pattern, line, re.IGNORECASE):
-                        matches.append((line_num, match))
+                        if matches_source_line(content, line_num, match):
+                            matches.append((line_num, match))
             if len(matches) >= self.threshold:
                 for line_num, match in matches:
                     issues.append(
@@ -513,7 +516,8 @@ class PassiveVoiceOveruseRule(Rule):
             for line_num, line in block.lines:
                 for pattern in PASSIVE_VOICE_PATTERNS:
                     for match in re.finditer(pattern, line, re.IGNORECASE):
-                        matches.append((line_num, match))
+                        if matches_source_line(content, line_num, match):
+                            matches.append((line_num, match))
             if len(matches) >= self.threshold:
                 for line_num, match in matches:
                     issues.append(
@@ -642,8 +646,11 @@ class GenericSceneSettingOpenerRule(Rule):
         if sentence is None:
             return []
 
+        source = sentence.source_text(content)
         for pattern in self._patterns:
-            match = pattern.match(sentence.text)
+            match = next(
+                iter_prose_regex_matches(sentence, source, filename, pattern), None
+            )
             if match is None:
                 continue
             line, column = sentence.source_position(match.start())

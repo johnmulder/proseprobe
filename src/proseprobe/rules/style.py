@@ -518,7 +518,10 @@ class AllCapsEmphasisRule(Rule):
                 content, filename, sentence.start_line
             ):
                 continue
-            for match in self._RUN.finditer(sentence.text):
+            # Match literal runs first so an intervening mask cannot join two runs.
+            for match in self._RUN.finditer(sentence.source_text(content)):
+                if match.group() != sentence.text[match.start() : match.end()]:
+                    continue
                 if self._EMPHASIS_CUES.isdisjoint(self._WORD.findall(match.group())):
                     continue
                 line, column = sentence.source_position(match.start())
