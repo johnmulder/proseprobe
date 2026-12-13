@@ -143,6 +143,9 @@ block by hand. The examples and guidance below remain hand-maintained.
 
 Detects overused and clichéd words that weaken writing.
 
+V001 matches whole words. A multiword expression cannot cross inline
+code, a link destination or a gap between Python prose regions.
+
 Built-in technical exceptions preserve only the matched word in recognized
 constructions: statistical significance, named `fundamental theorem` forms, typed or
 hash-table keys, and implementation in a recognized language or of a protocol

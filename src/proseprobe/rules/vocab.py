@@ -368,7 +368,7 @@ class AIVocabularyRule(Rule):
         self._patterns: list[tuple[str, re.Pattern[str]]] = []
         for word in sorted(self._vocabulary - self._allowed):
             if word in self._WORD_PATTERNS:
-                pattern = rf"\b{self._WORD_PATTERNS[word]}\b"
+                pattern = rf"\b(?:{self._WORD_PATTERNS[word]})\b"
             else:
                 pattern = rf"\b{re.escape(word)}\b"
             self._patterns.append((word, re.compile(pattern, re.IGNORECASE)))
@@ -380,7 +380,9 @@ class AIVocabularyRule(Rule):
         unsupported_suggestions = self._unsupported_suggestion_positions(
             content, filename
         )
+        source_lines = content.split("\n")
         for line_num, line in self.iter_lines(content, filename):
+            source_line = source_lines[line_num - 1]
             line_lower = line.lower()
 
             # Skip entire line if it contains an allowed phrase
@@ -389,6 +391,9 @@ class AIVocabularyRule(Rule):
 
             for word, pattern in self._patterns:
                 for match in pattern.finditer(line):
+                    # Masked code can look like whitespace between words.
+                    if match.group() != source_line[match.start() : match.end()]:
+                        continue
                     if (
                         line_num,
                         match.start() + 1,

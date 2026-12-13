@@ -279,6 +279,26 @@ def test_masked_predicates_and_supported_bounds_remain_clean(
     assert_scan(config_path, source, selected, [])
 
 
+@pytest.mark.parametrize(
+    ("filename", "source"),
+    [
+        ("case.md", "To interrogate `device_id` the underlying driver must be loaded."),
+        ("case.md", "We [socialize](target.md) the plan."),
+        ("case.md", "Resituating situatedness."),
+        (
+            "case.py",
+            '"""Select a device to interrogate"""; port = 0  # The underlying channel.',
+        ),
+        ("case.py", '"""We architected"""; x = 1  # The application.'),
+        ("case.py", '"""They socialize"""; x = 1  # The plan.'),
+    ],
+)
+def test_vocabulary_requires_source_backed_words(
+    config_path: Path, filename: str, source: str
+) -> None:
+    assert_scan(config_path, source, "V001", [], filename=filename)
+
+
 def test_comparison_target_only_bounds_its_attached_claim(config_path: Path) -> None:
     assert_scan(
         config_path,

@@ -259,6 +259,41 @@ class TestAIVocabularyRule:
         assert issues[0].suggestion is None
 
     @pytest.mark.parametrize(
+        "phrase",
+        [
+            "interrogate the assumptions",
+            "socialise the proposal",
+            "architected the library",
+        ],
+    )
+    def test_vocabulary_matches_only_contiguous_prose(
+        self, rule: AIVocabularyRule, phrase: str
+    ) -> None:
+        interrupted = phrase.replace(" ", " `name` ", 1)
+        source = f"Équipe: {interrupted}. [{phrase}](target.md)."
+        [issue] = rule.check(source, "guide.md")
+        start = source.index("[") + 1
+        assert (issue.line, issue.column, issue.end_column) == (
+            1,
+            start + 1,
+            start + len(phrase) + 1,
+        )
+
+    def test_situate_requires_both_word_boundaries(
+        self, rule: AIVocabularyRule
+    ) -> None:
+        source = (
+            "Resituating situatedness. Forms: situate, situates, situated, situating."
+        )
+        matches = rule.check(source, "guide.md")
+        assert [source[i.column - 1 : i.end_column - 1] for i in matches] == [
+            "situate",
+            "situates",
+            "situated",
+            "situating",
+        ]
+
+    @pytest.mark.parametrize(
         "content",
         [
             "The implementation uses robust regression to limit outlier effects.",
