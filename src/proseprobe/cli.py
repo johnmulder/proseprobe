@@ -7,6 +7,7 @@ import json
 import sys
 import time
 from pathlib import Path
+from threading import TIMEOUT_MAX
 from typing import TYPE_CHECKING
 
 from proseprobe import __version__
@@ -137,7 +138,9 @@ def _scan_paths(
 ) -> LintResults:
     """Scan paths and apply all non-baseline filters."""
     verify = args.command == "baseline" or bool(args.baseline or args.generate_baseline)
-    lint_results = linter.check(paths, verify_sources=verify)
+    # Watch has already discovered the batch against the original scan roots.
+    scan = linter.check_discovered if args.command == "watch" else linter.check
+    lint_results = scan(paths, verify_sources=verify)
     results = _filter_by_confidence(lint_results.issues_by_file, args, config)
     return LintResults(
         results,
@@ -484,12 +487,21 @@ def _changed_files(
         try:
             stat = file.stat()
         except OSError:
+            file_stamps.pop(file, None)
             continue
         stamp = (stat.st_mtime_ns, stat.st_size)
         if file_stamps.get(file) != stamp:
             file_stamps[file] = stamp
             changed.append(file)
     return changed
+
+
+def _watch_interval(value: str) -> float:
+    """Reject intervals that spin or cannot be represented by the platform."""
+    seconds = float(value)
+    if not 0 < seconds <= TIMEOUT_MAX:
+        raise argparse.ArgumentTypeError(f"expected seconds in (0, {TIMEOUT_MAX}]")
+    return seconds
 
 
 def _cmd_watch(args: argparse.Namespace) -> int:
@@ -530,10 +542,16 @@ def _cmd_watch(args: argparse.Namespace) -> int:
                     baseline_results = _apply_baseline(
                         lint_results, args, baseline, workspace
                     )
-                except ConfigError as exc:
-                    print(f"Configuration error: {exc}", file=sys.stderr)
-                except LintReadError as exc:
-                    print(f"Could not read file: {exc}", file=sys.stderr)
+                except (ConfigError, LintReadError) as exc:
+                    # Only successful batches can retain their observed stamps.
+                    for file in changed_files:
+                        del file_stamps[file]
+                    label = (
+                        "Configuration error"
+                        if isinstance(exc, ConfigError)
+                        else "Could not read file"
+                    )
+                    print(f"{label}: {exc}", file=sys.stderr)
                 else:
                     if baseline_results is not None:
                         _output_results(baseline_results, args, rules=active_rules)
@@ -724,7 +742,11 @@ def _build_parser() -> argparse.ArgumentParser:
     p_watch.add_argument("paths", nargs="+", help="Files or directories to watch")
     _add_scan_options(p_watch)
     p_watch.add_argument(
-        "--interval", "-n", type=float, default=2.0, help="Check interval in seconds"
+        "--interval",
+        "-n",
+        type=_watch_interval,
+        default=2.0,
+        help="Positive check interval in seconds",
     )
     p_watch.add_argument(
         "--no-clear",

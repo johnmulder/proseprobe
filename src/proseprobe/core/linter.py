@@ -313,7 +313,14 @@ class Linter:
         Returns:
             Results containing issues by file and the number of files checked.
         """
-        files = self.discover_files(paths)
+        return self.check_discovered(
+            self.discover_files(paths), verify_sources=verify_sources
+        )
+
+    def check_discovered(
+        self, files: list[Path], *, verify_sources: bool = False
+    ) -> LintResults:
+        """Scan a batch from discover_files without changing its scan roots."""
         if not files:
             return LintResults({}, files_checked=0)
 

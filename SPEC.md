@@ -173,7 +173,7 @@ canonical defaults and does not load project configuration.
 
 `watch` supports the shared `--profile`, `--select`, `--ignore`, `--config`,
 `--severity`, `--min-confidence`, `--hide-low`, `--baseline`, `--quiet`, and
-`--verbose` options from `check`. It also accepts `--interval` (seconds, default
+`--verbose` options from `check`. It also accepts `--interval` (positive seconds, default
 `2.0`) and `--no-clear`. Watch is text-only; `--format`,
 `--generate-baseline`, and `--show-config` remain check-only.
 

@@ -1975,6 +1975,111 @@ class TestWatchCommand:
         assert len(findings) == 1
         assert "V001 [high] [warning] Overused word: 'delve'" in findings[0]
 
+    def test_watch_keeps_original_root_for_anchored_excludes(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.chdir(tmp_path)
+        Path(".proseprobe.toml").write_text('exclude=["/draft.md"]\nselect=["V001"]\n')
+        Path("draft.md").write_text("Delve.")
+        nested = Path("docs/draft.md")
+        nested.parent.mkdir()
+        nested.write_text("Delve.")
+        self._stop_after_first_iteration(monkeypatch)
+
+        checked = run_cli("check", ".")
+        watched = run_cli("watch", ".", "--no-clear", "--interval", "0.15")
+
+        assert checked.exit_code == 1
+        assert watched.stderr == ""
+        assert self._finding_lines(watched.stdout, nested) == self._finding_lines(
+            checked.stdout, nested
+        )
+        assert watched.stdout.count("V001") == 1
+
+    @pytest.mark.parametrize(
+        ("bad_input", "error"),
+        [
+            (b"<!-- proseprobe-ignore-next-line XXXX -->", "Configuration error"),
+            (b"\xff", "Could not read file"),
+        ],
+    )
+    def test_watch_retries_entire_failed_batch_until_success(
+        self,
+        tmp_path: Path,
+        monkeypatch: pytest.MonkeyPatch,
+        bad_input: bytes,
+        error: str,
+    ) -> None:
+        draft = tmp_path / "draft.md"
+        draft.write_text("Delve.")
+        bad = tmp_path / "bad.md"
+        bad.write_bytes(bad_input)
+        intervals = []
+
+        def repair_then_stop(interval: float) -> None:
+            intervals.append(interval)
+            if len(intervals) == 2:
+                bad.write_text("Plain.")
+            if len(intervals) == 4:
+                raise KeyboardInterrupt
+
+        monkeypatch.setattr("proseprobe.cli.time.sleep", repair_then_stop)
+        watched = run_cli(
+            "watch",
+            str(tmp_path),
+            "--no-clear",
+            "--select",
+            "V001",
+            "--interval",
+            "0.15",
+        )
+
+        assert intervals == [0.15] * 4
+        assert watched.stderr.count(error) == 2
+        assert "No issues found!" not in watched.stdout
+        assert len(self._finding_lines(watched.stdout, draft)) == 1
+        assert watched.stdout.count("Checking 2 changed file(s)") == 3
+
+    def test_watch_retries_transient_baseline_read_error_without_new_stamp(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        draft = tmp_path / "draft.md"
+        draft.write_text("Delve.")
+        base = tmp_path / "base.json"
+        base.write_text('{"version":2,"entries":[]}')
+        read = Path.read_text
+        reads = 0
+
+        def fail_second_read(path: Path, *args, **kwargs):
+            nonlocal reads
+            if path == draft:
+                reads += 1
+                if reads == 2:
+                    raise PermissionError("transient failure")
+            return read(path, *args, **kwargs)
+
+        monkeypatch.setattr(Path, "read_text", fail_second_read)
+        with patch(
+            "proseprobe.cli.time.sleep", side_effect=[None, None, KeyboardInterrupt]
+        ):
+            watched = run_cli(
+                "watch", str(draft), "--no-clear", "--baseline", str(base)
+            )
+
+        assert watched.stderr.count("Could not read file") == 1
+        assert len(self._finding_lines(watched.stdout, draft)) == 1
+        assert reads == 4
+
+    @pytest.mark.parametrize("interval", ["0", "-1", "nan", "inf", "1e300"])
+    def test_watch_rejects_unusable_interval_before_loop(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, interval: str
+    ) -> None:
+        self._stop_after_first_iteration(monkeypatch)
+        result = run_cli("watch", str(tmp_path), "--interval", interval)
+        assert result.exit_code == 2
+        assert "--interval" in result.stderr
+        assert result.stdout == ""
+
     def test_watch_and_check_share_scan_filters(
         self, tmp_path: Path, monkeypatch: object
     ) -> None:

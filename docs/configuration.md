@@ -356,8 +356,10 @@ All scan commands use the resulting policy in this order:
 Independent config overlays—global and per-file ignores, per-rule severity,
 file patterns, vocabulary, and thresholds—remain active under a CLI profile.
 
-This order makes one watch iteration report the same ordered findings as
-`check` when given the same paths and shared options.
+The first watch iteration uses the same scan roots and filters as `check`.
+Later iterations report only changed files. If a read or suppression error
+interrupts a batch, watch retries the entire batch on the next poll, even
+when only the file that caused the error changes.
 
 ## Baseline Lifecycle
 
@@ -439,7 +441,7 @@ version 2 file and retains its existing overwrite behavior.
 | `--format` | `-f` | rules, explain | Metadata output format: text, json |
 | `--filename` | | check | Required virtual path and file type for standard input `-` |
 | `--generate-baseline` | | check | Generate baseline file from current issues |
-| `--interval` | `-n` | watch | Check interval in seconds |
+| `--interval` | `-n` | watch | Positive seconds within the platform timeout range |
 | `--no-clear` | | watch | Do not clear the screen between checks |
 
 Watch is text-only because its output is a continuous stream. For `check`,
