@@ -180,6 +180,15 @@ including when the surrounding subject is technical. A vocabulary match alone
 does not require an edit: preserve wording whose meaning or precision would be
 lost by the suggested alternative.
 
+At the start of a sentence, a capitalized match gets a capitalized suggestion.
+A comma between alternatives separates choices. Check each choice against the
+whole sentence. V001 keeps the prompt but omits a literal suggestion for
+`dynamic range`, `dynamic **dispatch**`, `filter bandwidth` and phrases such
+as `unrolled the tapestry`. V001 and the fixed phrase tables also withhold
+replacements inside recognized pairs of quotation marks within one prose block.
+Unpaired marks, nested quotes and quotations spanning paragraphs can fool this
+check.
+
 Ordinary blockquotes remain linted. Preserve an exact quotation with an explicit
 line-scoped suppression when its wording must remain unchanged. Inflected
 forms with an unsupported literal base-form replacement retain their finding
@@ -459,7 +468,9 @@ combinations; no separate grammar rule emits a duplicate finding.
 - "give consideration to" → "consider"
 
 Common present, past, and continuous inflections receive matching replacement
-forms. Decision compounds such as `decision tree`, `decision table`, and
+forms. When `of` follows `analysis` or `explanation`, V011 keeps the
+finding but withholds the suggestion. A direct substitution would leave a
+stray preposition. Decision compounds such as `decision tree`, `decision table`, and
 `decision boundary` are excluded.
 
 **Example (bad):**

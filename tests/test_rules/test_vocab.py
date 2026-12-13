@@ -2647,6 +2647,125 @@ def test_masked_hypothetical_word_cannot_exempt_superlative() -> None:
     )
 
 
+@pytest.mark.parametrize(
+    ("rule", "source", "filename", "expected"),
+    [
+        (AIVocabularyRule(), "First. Utilize the cache.", "guide.md", "Use"),
+        (AIVocabularyRule(), "# Utilize the cache.", "guide.py", "Use"),
+        (AIVocabularyRule(), '"""Implement the change."""', "guide.py", "Carry out"),
+        (AIVocabularyRule(), "We\nUTILIZE the cache.", "guide.md", "use"),
+        (WordyPhraseRule(), "> In order\n> to retry, wait.", "guide.md", "To"),
+        (RedundantPairRule(), "Each and every step.", "guide.md", "Each"),
+        (VerboseVerbPhraseRule(), "Make a decision now.", "guide.md", "Decide"),
+        (RedundantModifierRule(), "Basic fundamentals.", "guide.md", "Fundamentals"),
+        (NeedlessIntensifierRule(), "Very unique.", "guide.md", "Unique"),
+    ],
+)
+def test_replacements_keep_sentence_initial_capitalization(
+    rule: Rule, source: str, filename: str, expected: str
+) -> None:
+    [issue] = rule.check(source, filename)
+    assert issue.suggestion == expected
+    if issue.rule_id == "V001":
+        assert issue.message.endswith(f"→ consider '{expected}'")
+
+
+@pytest.mark.parametrize(
+    ("rule", "source", "replacement"),
+    [
+        (AIVocabularyRule(), 'He said "a robust plan" for a robust team.', "strong"),
+        (AIVocabularyRule(), "“Wait. A robust plan.” A robust team.", "strong"),
+        (WordyPhraseRule(), "“Wait. In order\nto win.” We run in order to win.", "to"),
+        (
+            AIVocabularyRule(),
+            "It's \u2018a robust plan\u2019 for a robust team.",
+            "strong",
+        ),
+        (
+            AIVocabularyRule(),
+            "It's 'our team's robust plan' for a robust team.",
+            "strong",
+        ),
+        (WordyPhraseRule(), "Read “in order to” in order to edit.", "to"),
+    ],
+)
+def test_quoted_advice_is_withheld_only_inside_the_quote(
+    rule: Rule, source: str, replacement: str
+) -> None:
+    quoted, ordinary = rule.check(source, "guide.md")
+    assert quoted.suggestion is None
+    assert "→ consider" not in quoted.message
+    assert ordinary.suggestion == replacement
+
+
+@pytest.mark.parametrize(
+    ("source", "filename"),
+    [
+        ("We conduct an analysis of the results.", "guide.md"),
+        ("# They provided an explanation\n# of the change.", "guide.py"),
+        ("> Conducting an analysis\n> of the sample takes time.", "guide.md"),
+    ],
+)
+def test_verb_replacement_would_leave_a_stray_preposition(
+    source: str, filename: str
+) -> None:
+    [issue] = VerboseVerbPhraseRule().check(source, filename)
+    assert issue.suggestion is None
+    assert issue.end_column is not None
+    assert source.splitlines()[0][issue.column - 1 : issue.end_column - 1].endswith(
+        ("analysis", "explanation")
+    )
+
+
+def test_decision_compound_exemption_precedes_casing_and_quotation() -> None:
+    source = 'Make a decision tree. Read "make a decision matrix".'
+    assert VerboseVerbPhraseRule().check(source, "guide.md") == []
+
+
+@pytest.mark.parametrize(
+    "phrase",
+    [
+        "socialize the plan",
+        "architected the library",
+        "interrogate the assumption",
+        "ideated",
+    ],
+)
+def test_vocabulary_choices_must_fit_the_matched_span(phrase: str) -> None:
+    source = f"They {phrase}."
+    [issue] = AIVocabularyRule().check(source, "guide.md")
+    assert issue.end_column is not None
+    assert source[issue.column - 1 : issue.end_column - 1] == phrase
+    assert issue.suggestion is None
+    assert "→ consider" not in issue.message
+
+
+@pytest.mark.parametrize(
+    ("source", "filename", "replacement"),
+    [
+        (
+            "We unrolled the tapestry beside a tapestry of ideas.",
+            "guide.md",
+            "collection",
+        ),
+        ("Use dynamic **dispatch** on a dynamic team.", "guide.md", "changing"),
+        ("The dynamic range surprised the dynamic team.", "guide.md", "changing"),
+        (
+            "# Check filter\n# bandwidth and our bandwidth for meetings.",
+            "guide.py",
+            "capacity, time",
+        ),
+    ],
+)
+def test_literal_vocabulary_keeps_review_without_misleading_advice(
+    source: str, filename: str, replacement: str
+) -> None:
+    literal, ordinary = AIVocabularyRule().check(source, filename)
+    assert literal.suggestion is None
+    assert "→ consider" not in literal.message
+    assert ordinary.suggestion == replacement
+
+
 def test_decision_compound_exemption_needs_literal_source() -> None:
     source = "We make a decision `unrelated` tree."
     [issue] = VerboseVerbPhraseRule().check(source, "guide.md")

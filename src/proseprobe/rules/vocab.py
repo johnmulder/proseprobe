@@ -27,6 +27,7 @@ from proseprobe.data.vocabulary import (
 from proseprobe.parsers.markdown import is_example_line
 from proseprobe.parsers.prose import (
     ProseSentence,
+    iter_prose_blocks,
     iter_prose_sentences,
     matches_source_line,
 )
@@ -133,6 +134,51 @@ def _has_quantity_evidence(
     )
 
 
+_QUOTATION = re.compile(
+    r'"[^"]+"|“[^“”]+”'
+    r"|(?<!\w)'(?:[^']|(?<=\w)'(?=\w))+'(?!\w)"
+    r"|\u2018(?:[^\u2018\u2019]|(?<=\w)\u2019(?=\w))+\u2019"
+)
+_DECISION_COMPOUND = re.compile(
+    r"\s+(?:boundary|matrix|model|rule|table|tree)\b", re.IGNORECASE
+)
+_OF_COMPLEMENT = re.compile(r"\s+of\b", re.IGNORECASE)
+
+
+def _quoted_word_positions(content: str, filename: str) -> set[tuple[int, int]]:
+    """Map words in paired quotations to source lines, even across sentences."""
+    positions: set[tuple[int, int]] = set()
+    for block in iter_prose_blocks(content, filename):
+        text = "\n".join(line for _, line in block.lines)
+        line_index = line_start = 0
+        for quote in _QUOTATION.finditer(text):
+            for word in re.finditer(r"\b\w", quote.group()):
+                offset = quote.start() + word.start()
+                while offset >= line_start + len(block.lines[line_index][1]):
+                    line_start += len(block.lines[line_index][1]) + 1
+                    line_index += 1
+                positions.add((block.lines[line_index][0], offset - line_start + 1))
+    return positions
+
+
+def _has_literal_suffix(
+    sentence: ProseSentence,
+    source: str,
+    filename: str,
+    offset: int,
+    pattern: re.Pattern[str],
+) -> bool:
+    """Check the following prose without bridging masked source."""
+    suffix = pattern.match(sentence.text, offset)
+    return (
+        suffix is not None
+        and pattern.fullmatch(
+            original_prose_slice(sentence, source, filename, offset, suffix.end())
+        )
+        is not None
+    )
+
+
 def _replacement_phrase_issues(
     rule: Rule,
     content: str,
@@ -141,9 +187,9 @@ def _replacement_phrase_issues(
 ) -> list[Issue]:
     """Return exact prose findings for a fixed replacement table."""
     issues: list[Issue] = []
-    lines = content.split("\n")
     patterns = [
         (
+            phrase,
             re.compile(
                 r"\b" + r"\s+".join(re.escape(word) for word in phrase.split()) + r"\b",
                 re.IGNORECASE,
@@ -152,25 +198,35 @@ def _replacement_phrase_issues(
         )
         for phrase, replacement in replacements.items()
     ]
+    quoted = _quoted_word_positions(content, filename)
     for sentence in iter_prose_sentences(content, filename):
         if sentence.context == "heading":
             continue
-        for pattern, replacement in patterns:
+        source = sentence.source_text(content)
+        for phrase, pattern, replacement in patterns:
             for match in pattern.finditer(sentence.text):
-                start_line, start_column = sentence.source_position(match.start())
-                end_line, end_column = sentence.source_position(match.end())
-                pieces = lines[start_line - 1 : end_line]
-                pieces[-1] = pieces[-1][: end_column - 1]
-                pieces[0] = pieces[0][start_column - 1 :]
-                for index in range(1, len(pieces)):
-                    if filename.lower().endswith(".py"):
-                        pieces[index] = re.sub(r"^[ \t]*#[ \t]?", "", pieces[index])
-                    elif sentence.context == "blockquote":
-                        pieces[index] = re.sub(
-                            r"^(?: {0,3}>[ \t]?)+", "", pieces[index]
-                        )
-                if pattern.fullmatch("\n".join(pieces)) is None:
+                original = original_prose_slice(
+                    sentence, source, filename, *match.span()
+                )
+                if pattern.fullmatch(original) is None:
                     continue
+                # Exclude compounds before adjusting or withholding any advice.
+                if phrase.endswith(" decision") and _has_literal_suffix(
+                    sentence, source, filename, match.end(), _DECISION_COMPOUND
+                ):
+                    continue
+                start_line, start_column = sentence.source_position(match.start())
+                suggestion: str | None = replacement
+                if (start_line, start_column) in quoted or (
+                    phrase.endswith((" analysis", " explanation"))
+                    and _has_literal_suffix(
+                        sentence, source, filename, match.end(), _OF_COMPLEMENT
+                    )
+                ):
+                    suggestion = None
+                elif match.start() == 0 and match.group()[0].isupper():
+                    suggestion = replacement.capitalize()
+                end_line, end_column = sentence.source_position(match.end())
                 issues.append(
                     Issue(
                         rule_id=rule.id,
@@ -181,7 +237,7 @@ def _replacement_phrase_issues(
                         end_column=end_column,
                         severity=rule.severity,
                         confidence=rule.default_confidence,
-                        suggestion=replacement,
+                        suggestion=suggestion,
                     )
                 )
 
@@ -273,8 +329,14 @@ class AIVocabularyRule(Rule):
         r"\bkey\b", re.IGNORECASE | re.ASCII
     )
 
-    _DELVE_INTO: ClassVar[re.Pattern[str]] = re.compile(
-        r"\b(?P<term>delve)\s+into\b", re.IGNORECASE
+    _REVIEW_ONLY_PATTERNS: ClassVar[tuple[re.Pattern[str], ...]] = tuple(
+        re.compile(pattern, re.IGNORECASE)
+        for pattern in (
+            r"\b(?P<term>delve)\s+into\b",
+            r"\b(?P<term>dynamic)\s+(?:range\b|(?P<bold>\*\*|__)dispatch(?P=bold))",
+            r"\bfilter\s+(?P<term>bandwidth)\b",
+            r"\bunroll(?:s|ed|ing)?\s+(?:a|the)\s+(?P<term>tapestry)\b",
+        )
     )
 
     _DEFINED_TERM_PATTERNS: ClassVar[tuple[re.Pattern[str], ...]] = tuple(
@@ -294,17 +356,16 @@ class AIVocabularyRule(Rule):
     @classmethod
     def _unsupported_suggestion_positions(
         cls, content: str, filename: str
-    ) -> set[tuple[int, int, int]]:
-        """Find the source-backed complement that a literal replacement breaks."""
-        positions: set[tuple[int, int, int]] = set()
+    ) -> set[tuple[int, int]]:
+        """Keep quoted words and incompatible literal uses available for review."""
+        positions = _quoted_word_positions(content, filename)
         for sentence in iter_prose_sentences(content, filename):
-            for match in iter_prose_regex_matches(
-                sentence, sentence.source_text(content), filename, cls._DELVE_INTO
-            ):
-                start, end = match.span("term")
-                line, column = sentence.source_position(start)
-                _, end_column = sentence.source_position(end)
-                positions.add((line, column, end_column))
+            source = sentence.source_text(content)
+            for pattern in cls._REVIEW_ONLY_PATTERNS:
+                for match in iter_prose_regex_matches(
+                    sentence, source, filename, pattern
+                ):
+                    positions.add(sentence.source_position(match.start("term")))
         return positions
 
     @classmethod
@@ -381,6 +442,10 @@ class AIVocabularyRule(Rule):
         unsupported_suggestions = self._unsupported_suggestion_positions(
             content, filename
         )
+        sentence_starts = {
+            (sentence.start_line, sentence.start_column)
+            for sentence in iter_prose_sentences(content, filename)
+        }
         for line_num, line in self.iter_lines(content, filename):
             line_lower = line.lower()
 
@@ -400,14 +465,13 @@ class AIVocabularyRule(Rule):
                         continue
                     suggestion = VOCABULARY_SUGGESTIONS.get(word)
                     matched_word = match.group().lower()
+                    position = (line_num, match.start() + 1)
                     if suggestion is not None and (
                         (
                             word in self._WORD_PATTERNS
-                            and "," not in suggestion
                             and matched_word not in {word, word.replace("ize", "ise")}
                         )
-                        or (line_num, match.start() + 1, match.end() + 1)
-                        in unsupported_suggestions
+                        or position in unsupported_suggestions
                         or any(
                             candidate.search(suggestion)
                             for _, candidate in self._patterns
@@ -416,6 +480,8 @@ class AIVocabularyRule(Rule):
                         suggestion = None
                     message = f"Overused word: '{matched_word}'"
                     if suggestion:
+                        if position in sentence_starts and match.group()[0].isupper():
+                            suggestion = suggestion.capitalize()
                         message += f" → consider '{suggestion}'"
 
                     confidence = self._word_confidence(word)
@@ -830,53 +896,11 @@ class VerboseVerbPhraseRule(Rule):
     applies_to: ClassVar[set[str]] = {"markdown", "python"}
     content_scope = "prose"
 
-    _DECISION_REPLACEMENTS: ClassVar[frozenset[str]] = frozenset(
-        {"decide", "decided", "decides", "deciding"}
-    )
-    _DECISION_COMPOUND: ClassVar[re.Pattern[str]] = re.compile(
-        r"\s+(?:boundary|matrix|model|rule|table|tree)\b", re.IGNORECASE
-    )
-
     def check(self, content: str, filename: str) -> list[Issue]:
         """Check prose for verbose verb phrases."""
-        issues = _replacement_phrase_issues(
+        return _replacement_phrase_issues(
             self, content, filename, VERBOSE_VERB_PHRASE_REPLACEMENTS
         )
-        retained: list[Issue] = []
-        sentences = iter_prose_sentences(content, filename)
-        for issue in issues:
-            compound = False
-            if issue.suggestion in self._DECISION_REPLACEMENTS:
-                endpoint = (issue.end_line or issue.line, issue.end_column or 1)
-                for sentence in sentences:
-                    if not (
-                        (sentence.start_line, sentence.start_column)
-                        <= (issue.line, issue.column)
-                        <= endpoint
-                        <= (sentence.end_line, sentence.end_column)
-                    ):
-                        continue
-                    index = sentence.source_lines.index(endpoint[0])
-                    parts = sentence.text.split("\n")
-                    offset = sum(len(part) + 1 for part in parts[:index])
-                    offset += endpoint[1] - (sentence.start_column if index == 0 else 1)
-                    suffix = self._DECISION_COMPOUND.match(sentence.text[offset:])
-                    if suffix is not None:
-                        compound = bool(
-                            self._DECISION_COMPOUND.fullmatch(
-                                original_prose_slice(
-                                    sentence,
-                                    sentence.source_text(content),
-                                    filename,
-                                    offset,
-                                    offset + suffix.end(),
-                                )
-                            )
-                        )
-                    break
-            if not compound:
-                retained.append(issue)
-        return retained
 
 
 class RedundantModifierRule(Rule):
