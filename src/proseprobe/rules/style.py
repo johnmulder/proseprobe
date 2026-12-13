@@ -1,6 +1,7 @@
 """Style detection rules (T001-T010, T012-T016)."""
 
 import re
+from collections.abc import Iterator
 from itertools import groupby
 from typing import ClassVar
 
@@ -177,34 +178,53 @@ class QuoteInconsistencyRule(Rule):
     applies_to: ClassVar[set[str]] = {"markdown", "python"}
     content_scope = "prose"
 
+    # An isolated single mark is ambiguous (workers' notes, '90s). Require
+    # a pair of delimiters, allowing contractions and line wraps inside it.
+    _MARK = re.compile(
+        r"""["“”]|(?P<opening>(?<!\w)['\u2018](?=\S))|(?P<closing>(?<=\S)['\u2019](?!\w))"""
+    )
+
+    def _quotation_marks(
+        self, content: str, filename: str
+    ) -> Iterator[tuple[str, int, int]]:
+        for block in iter_prose_blocks(content, filename):
+            opening = None
+            for line_num, line in block.lines:
+                for match in self._MARK.finditer(line):
+                    mark = (match.group(), line_num, match.start() + 1)
+                    if match.lastgroup == "opening":
+                        opening = mark
+                        continue
+                    if match.lastgroup == "closing":
+                        if opening is None:
+                            continue
+                        yield opening
+                        opening = None
+                    yield mark
+
     def check(self, content: str, filename: str) -> list[Issue]:
-        """Check for quote inconsistency."""
-        issues: list[Issue] = []
-        lines = self.iter_lines(content, filename)
-        masked_content = "\n".join(line for _, line in lines)
+        """Report the first curly quotation mark when both styles occur."""
+        straight = False
+        curly: tuple[int, int] | None = None
+        for mark, row, col in self._quotation_marks(content, filename):
+            if mark in {"'", '"'}:
+                straight = True
+            elif curly is None or (row, col) < curly:
+                curly = (row, col)
 
-        has_straight = '"' in masked_content or "'" in masked_content
-        # Check for curly quotes using explicit Unicode
-        curly_quotes = "\u201c\u201d\u2018\u2019"  # ""''
-        has_curly = any(c in masked_content for c in curly_quotes)
-
-        if has_straight and has_curly:
-            # Find first curly quote to report
-            for line_num, line in lines:
-                for match in re.finditer(r"[\u201c\u201d\u2018\u2019]", line):
-                    issues.append(
-                        Issue(
-                            rule_id=self.id,
-                            message="Mixed quote styles (curly and straight)",
-                            line=line_num,
-                            column=match.start() + 1,
-                            end_column=match.end() + 1,
-                            severity=self.severity,
-                        )
-                    )
-                    return issues  # Only report once
-
-        return issues
+        if not straight or curly is None:
+            return []
+        row, col = curly
+        return [
+            Issue(
+                rule_id=self.id,
+                message="Mixed quote styles (curly and straight)",
+                line=row,
+                column=col,
+                end_column=col + 1,
+                severity=self.severity,
+            )
+        ]
 
 
 class EmojiInProseRule(Rule):

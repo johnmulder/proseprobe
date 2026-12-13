@@ -142,6 +142,50 @@ class TestEmDashOveruse:
 class TestQuoteInconsistency:
     """Tests for T004: Quote Inconsistency."""
 
+    @pytest.mark.parametrize(
+        ("source", "filename"),
+        [
+            ("It's “fine.”", "test.md"),
+            ('It\u2019s "fine."', "test.md"),
+            ("The conservator's notes read “keep it.”", "test.md"),
+            ('The authors\u2019 note says "keep it."', "test.md"),
+            ("> The editors' note says “keep it.”", "test.md"),
+            ("In the '90s, we called it “logging in.”", "test.md"),
+            ("In the '90s, we met.\n\nThe editors' note reads “hello.”", "test.md"),
+            ('\u2019Twas a "quiet" night.', "test.md"),
+            ('# The café\u2019s sign reads "open".', "test.py"),
+            ('"""It\'s “ready.”"""', "test.py"),
+        ],
+    )
+    def test_apostrophes_are_not_quotation_delimiters(
+        self, source: str, filename: str
+    ) -> None:
+        assert QuoteInconsistencyRule().check(source, filename) == []
+
+    @pytest.mark.parametrize(
+        ("source", "filename", "target"),
+        [
+            (
+                "The team\u2019s 'drafts' and \u2018notes\u2019 differ.",
+                "test.md",
+                "\u2018",
+            ),
+            ('They\u2019re "ready" and “waiting”.', "test.md", "“"),
+            ("# They\u2019re 'ready' and “waiting”.", "test.py", "“"),
+            ("> “Yes” or 'no thanks'?", "test.md", "“"),
+            ("Use 'one\nword' or “two”.", "test.md", "“"),
+            ("He said \u2018we're ready\u2019 and 'yes'.", "test.md", "\u2018"),
+        ],
+    )
+    def test_first_curly_quote_excludes_apostrophes(
+        self, source: str, filename: str, target: str
+    ) -> None:
+        [issue] = QuoteInconsistencyRule().check(source, filename)
+        before = source[: source.index(target)]
+        column = len(before.rsplit("\n", 1)[-1]) + 1
+        assert issue.line == before.count("\n") + 1
+        assert (issue.column, issue.end_column) == (column, column + 1)
+
     def test_ignores_consistent_terms_and_ui_labels(self) -> None:
         source = 'Select "Save" to enable the "legacy" mode.'
 

@@ -1232,7 +1232,11 @@ The solution, which took months to develop, was finally ready and worked.
 
 ### T004: Quote Inconsistency
 
-Detects mixed curly and straight quote styles.
+Detects mixed curly and straight quote styles. T004 reports the first curly
+quotation mark once per document. It counts double quotes and pairs of single
+quotes within a prose block, including across soft line breaks. It skips
+apostrophes inside words. An elision and a possessive in the same paragraph
+can still look like a pair of single quotes.
 
 **Example (bad):**
 ```markdown
