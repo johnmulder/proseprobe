@@ -161,6 +161,19 @@ class ConfigError(ValueError):
         self.message = message
 
 
+def _read_config_table(path: Path) -> dict[str, Any] | None:
+    """Return None only for a pyproject without a ProseProbe section."""
+    try:
+        with open(path, "rb") as stream:
+            data = tomllib.load(stream)
+        tool = _require_mapping(data.get("tool", {}), "tool")
+        if "proseprobe" in tool:
+            return _require_mapping(tool["proseprobe"], "tool.proseprobe")
+        return None if path.name == "pyproject.toml" else data
+    except (OSError, ValueError) as exc:
+        raise ConfigError(path, str(exc)) from exc
+
+
 def find_config_file(start_dir: Path | None = None) -> Path | None:
     """Find configuration file.
 
@@ -182,14 +195,8 @@ def find_config_file(start_dir: Path | None = None) -> Path | None:
 
     # 2) Current directory pyproject.toml [tool.proseprobe]
     pyproject = current / "pyproject.toml"
-    if pyproject.exists():
-        try:
-            with open(pyproject, "rb") as f:
-                data = tomllib.load(f)
-        except (OSError, tomllib.TOMLDecodeError) as exc:
-            raise ConfigError(pyproject, str(exc)) from exc
-        if "tool" in data and "proseprobe" in data["tool"]:
-            return pyproject
+    if pyproject.exists() and _read_config_table(pyproject) is not None:
+        return pyproject
 
     # 3) Parent directories .proseprobe.toml (up to git root)
     parent = current
@@ -222,19 +229,7 @@ def load_config(config_path: Path | None = None) -> Config:
     if config_path is None:
         return Config()
 
-    try:
-        with open(config_path, "rb") as f:
-            data = tomllib.load(f)
-    except OSError as exc:
-        raise ConfigError(config_path, str(exc)) from exc
-    except tomllib.TOMLDecodeError as exc:
-        raise ConfigError(config_path, str(exc)) from exc
-
-    # Handle pyproject.toml structure
-    if config_path.name == "pyproject.toml":
-        data = data.get("tool", {}).get("proseprobe", {})
-    else:
-        data = data.get("tool", {}).get("proseprobe", data)
+    data = _read_config_table(config_path) or {}
 
     try:
         config = _parse_config(data)
@@ -246,8 +241,13 @@ def load_config(config_path: Path | None = None) -> Config:
 
 
 def validate_project_context(config: Config) -> None:
-    """Validate explicit local-link context without deriving a root from cwd."""
+    """Validate discovery patterns and explicit local-link context."""
     source = config.source_path or Path("<configuration>")
+    for pattern in config.include:
+        if not pattern.strip() or Path(pattern).anchor:
+            raise ConfigError(
+                source, f"include requires a nonblank relative pattern, got {pattern!r}"
+            )
     if not isinstance(config.local_links, bool):
         raise ConfigError(source, "local_links must be a boolean")
     try:

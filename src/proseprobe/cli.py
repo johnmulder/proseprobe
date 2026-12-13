@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import sys
 import time
@@ -193,6 +194,17 @@ def _output_results(
     return 1 if _has_failing_issue(lint_results.issues_by_file) else 0
 
 
+def _read_stdin() -> str:
+    """Read strict UTF-8 with the same newline handling as file input."""
+    if isinstance(sys.stdin, io.TextIOWrapper):
+        text: str = sys.stdin.buffer.read().decode("utf-8")
+    else:
+        # Embedded callers may supply a text-only stream.
+        text = sys.stdin.read()
+        text.encode("utf-8")  # Reject surrogate escapes for invalid input bytes.
+    return text.replace("\r\n", "\n").replace("\r", "\n")
+
+
 def _cmd_check(args: argparse.Namespace) -> int:
     """Check files for prose and documentation problems."""
     stdin_requested = "-" in args.paths
@@ -259,7 +271,7 @@ def _cmd_check(args: argparse.Namespace) -> int:
 
     try:
         if stdin_requested:
-            content = sys.stdin.read()
+            content = _read_stdin()
             lint_results = _scan_content(
                 linter, content, Path(args.filename), args, config
             )

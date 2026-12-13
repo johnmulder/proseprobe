@@ -138,7 +138,8 @@ include = ["*.md", "*.mdx", "*.markdown", "*.py"]
 exclude = ["venv/**", ".venv/**", "node_modules/**", ".git/**"]
 ```
 
-`include` controls files discovered from directory arguments. An explicitly
+`include` requires nonblank glob patterns relative to the scan root.
+It controls files discovered from directory arguments. An explicitly
 named file bypasses `include` and `.gitignore`, but still respects `exclude`.
 If a directory matches a file pattern, discovery skips the directory itself
 and still considers matching files inside it.
@@ -454,6 +455,11 @@ recreated files are reconsidered. Changes that preserve both stamp fields and
 occur without an observed deletion remain outside this polling contract.
 
 ## Standard Input
+
+Both files and standard input use strict UTF-8 decoding. An invalid byte in
+the document produces exit 3. Invalid UTF-8 or a malformed table in a
+configuration file produces exit 2. Both errors go to stderr before any
+structured result is written.
 
 Lint one generated document without creating a temporary file:
 

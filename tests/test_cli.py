@@ -3043,3 +3043,77 @@ def test_baseline_rejects_source_drift_and_reread_errors(
     assert "Traceback" not in result.stderr
     assert result.stdout == ""
     assert base.read_bytes() == original
+
+
+@pytest.mark.parametrize("output_format", ["text", "json", "jsonl", "sarif"])
+def test_invalid_utf8_and_config_exit_codes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, output_format: str
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    project = tmp_path / "pyproject.toml"
+    project.write_text("[tool.proseprobe]\n")
+    file = tmp_path / "a.md"
+    file.write_bytes(b"\xff")
+    options = ("--format", output_format)
+    stdin_result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "proseprobe",
+            "check",
+            "-",
+            "--filename",
+            "a.md",
+            *options,
+        ],
+        input=b"\xff",
+        capture_output=True,
+        env={**os.environ, "PYTHONIOENCODING": "utf-8:surrogateescape"},
+        check=False,
+    )
+    assert stdin_result.returncode == 3
+    assert stdin_result.stdout == b""
+    assert b"standard input" in stdin_result.stderr
+    assert b"utf-8" in stdin_result.stderr
+    assert b"Traceback" not in stdin_result.stderr
+
+    file_error = run_cli("check", "a.md", *options)
+    assert file_error.exit_code == 3
+    assert file_error.stdout == ""
+    assert "a.md" in file_error.stderr
+    assert "utf-8" in file_error.stderr
+
+    for content in (
+        b'[tool]\nproseprobe = "general"',
+        b"\xff",
+        b'[tool.proseprobe]\ninclude = ["/docs/*.md"]',
+    ):
+        project.write_bytes(content)
+        result = run_cli("check", ".", *options)
+        assert result.exit_code == 2
+        assert result.stdout == ""
+        assert "Configuration error" in result.stderr
+        assert "pyproject.toml" in result.stderr
+        assert "Traceback" not in result.stderr
+
+
+def test_stdin_uses_utf8_and_file_newlines_independent_of_text_stream_encoding(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / ".proseprobe.toml").write_text("")
+    source = "Café\r\né Delve.\rDelve.".encode()
+    (tmp_path / "a.md").write_bytes(source)
+    options = ("--select", "V001", "--format", "jsonl")
+    expected = run_cli("check", "a.md", *options)
+    assert expected.exit_code == 1
+    with (
+        io.TextIOWrapper(io.BytesIO(source), encoding="latin-1", newline="") as stream,
+        patch.object(sys, "stdin", stream),
+    ):
+        result = run_cli("check", "-", "--filename", "a.md", *options)
+    assert result == expected
+    assert (
+        run_cli("check", "-", "--filename", "a.md", *options, stdin=source.decode())
+        == expected
+    )
