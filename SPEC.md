@@ -181,8 +181,8 @@ canonical defaults and does not load project configuration.
 `watch` supports the shared `--profile`, `--select`, `--ignore`, `--config`,
 `--severity`, `--min-confidence`, `--hide-low`, `--baseline`, `--quiet`, and
 `--verbose` options from `check`. It also accepts `--interval` (positive seconds, default
-`2.0`) and `--no-clear`. Watch is text-only; `--format`,
-`--generate-baseline`, and `--show-config` remain check-only.
+`2.0`) and `--no-clear`. Watch produces text output and rejects `--format`,
+`--filename`, `--generate-baseline` and `--show-config`.
 Watch requires at least one path. It scans the discovered
 files on the first poll and changed files on later polls. A read failure or
 invalid suppression triggers a retry of the whole failed batch at the next
@@ -211,6 +211,11 @@ multiline identities remain readable but become stale rather than hiding changed
 continuations. Input order does not affect workspace selection: a shared Git root wins,
 otherwise the common scan root is used. Writes are atomic and deterministically
 ordered.
+
+The CLI verifies source text on a baseline reread. An unreadable file or
+a mismatch stops the operation with exit code 3 and leaves the existing
+baseline intact. Run `baseline summary` to inspect stale entries without
+accepting new ones.
 
 Version 1 files remain readable for one compatibility cycle. A write migrates
 currently matched hashes to version 2 and reports unmatched opaque hashes as
