@@ -497,3 +497,24 @@ def test_ci_enforces_coverage_threshold() -> None:
     workflow = (ROOT / ".github" / "workflows" / "ci.yml").read_text()
 
     assert "make coverage-analyze" in workflow
+
+
+def test_codecov_authentication_is_isolated_from_tests() -> None:
+    """Only the trusted report uploader may request a GitHub identity token."""
+    workflow = (ROOT / ".github" / "workflows" / "ci.yml").read_text()
+    tests, remaining = workflow.split("\n  codecov:\n", 1)
+    uploader = re.split(r"\n  [\w-]+:\n", remaining, maxsplit=1)[0]
+
+    assert workflow.count("id-token: write") == 1
+    assert "id-token: write" in uploader
+    assert "github.event.pull_request.head.repo.full_name == github.repository" in tests
+    assert "if: &trusted-coverage" in tests
+    assert "if: *trusted-coverage" in uploader
+    assert "needs: test" in uploader
+    assert "run:" not in uploader
+    artifact = "name: coverage-${{ matrix.python-version }}"
+    assert artifact in tests
+    assert artifact in uploader
+    assert "use_oidc: true" in uploader
+    assert "files: ./coverage-report/coverage.xml" in uploader
+    assert "disable_search: true" in uploader

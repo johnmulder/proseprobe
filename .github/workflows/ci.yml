@@ -10,7 +10,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
-      matrix:
+      matrix: &python-versions
         python-version: ['3.11', '3.12', '3.13']
 
     steps:
@@ -35,10 +35,54 @@ jobs:
       - name: Run tests with coverage threshold
         run: make coverage-analyze
 
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v4
+      - name: Save coverage for the authenticated upload
+        if: &trusted-coverage >-
+          github.actor != 'dependabot[bot]' &&
+          (github.event_name == 'push' ||
+           (github.event.pull_request.head.repo.full_name == github.repository &&
+            github.event.pull_request.user.login != 'dependabot[bot]'))
+        uses: actions/upload-artifact@v7
         with:
-          file: ./coverage.xml
+          name: coverage-${{ matrix.python-version }}
+          path: coverage.xml
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Upload public fork coverage without credentials
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          files: ./coverage.xml
+          disable_search: true
+          fail_ci_if_error: false
+
+  # Only the uploader needs OIDC. Keep dependency installation and tests outside it.
+  codecov:
+    needs: test
+    if: *trusted-coverage
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      matrix: *python-versions
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: coverage-${{ matrix.python-version }}
+          path: coverage-report
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          use_oidc: true
+          name: python-${{ matrix.python-version }}
+          files: ./coverage-report/coverage.xml
+          disable_search: true
           fail_ci_if_error: false
 
   lint-docs:
