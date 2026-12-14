@@ -1,0 +1,693 @@
+{
+  "revision": "a6cec0634952815ef770e0c857c16dedfc54832e",
+  "python": "3.13.18",
+  "platform": "macOS arm64",
+  "import_path": "src/proseprobe/__init__.py",
+  "branch": "codex/proseprobe-correctness",
+  "initial_tracked_changes": [],
+  "initial_untracked": [
+    "EVALUATION_HANDOFF.md",
+    "quality/reviews/2026-12-13-evaluation/README.md",
+    "quality/reviews/2026-12-13-evaluation/checks.json",
+    "quality/reviews/2026-12-13-evaluation/implementation-plan.md",
+    "quality/reviews/2026-12-13-evaluation/pilot.json"
+  ],
+  "historical_sha256": {
+    "README.md": "1b87b76285de1c3d9e2d38dda33144828ba54d47e38dcbde75bf21cd579533f6",
+    "checks.json": "4dcf39f41c3a151bc073d63d90f5445dbb381f704d459f704a22c67fea6f3523",
+    "implementation-plan.md": "d69eaaf027625375f1fd2aa83bb378f034ce4bd77e0869161d68e798ad5aaa47",
+    "pilot.json": "7dd038a0e1aa7da5e4a90a5cb6ff1bff8ce7efa0cef44102e69bb00944f35d81"
+  },
+  "tests_passed": 4036,
+  "matched_replay": {
+    "stdin": 29,
+    "exception_positions": 80,
+    "pilot_scans": 50
+  },
+  "startup_ms": 52.1,
+  "memory_10000_mib": 24.7,
+  "benchmark": [
+    "================================================================================",
+    "Benchmark                       UTF-8 KiB    Median ms  Files   Issues        KiB/s    files/s",
+    "--------------------------------------------------------------------------------",
+    "markdown_1kb                          0.7         4.45      1       15        162.8      224.6",
+    "  direct-rule stress; parser cache: warm; selected rules: 102",
+    "  range 4.42-4.51 ms; 5 samples; SHA-256 ad3feaed0fa02db3253d4cb6a591ab484be217f2ef1a0d67f21d1d815b433b76",
+    "markdown_10kb                         9.4        51.28      1      255        183.7       19.5",
+    "  direct-rule stress; parser cache: warm; selected rules: 102",
+    "  range 49.83-52.34 ms; 5 samples; SHA-256 b2e259c6c14b8a6a9c6e26baaafcf59f41d23283e943edd199138a772907852f",
+    "markdown_50kb                        50.0       265.65      1     1375        188.2        3.8",
+    "  direct-rule stress; parser cache: warm; selected rules: 102",
+    "  range 261.23-269.65 ms; 5 samples; SHA-256 b7ded0fdbeb2e690e0c3f07b012db7ad2c82cfd06ac23a683255522b41b69543",
+    "markdown_100kb                      100.0       536.73      1     2755        186.3        1.9",
+    "  direct-rule stress; parser cache: warm; selected rules: 102",
+    "  range 532.85-547.75 ms; 5 samples; SHA-256 4aebb5fb9cb73530a71a1340558b204bad51661c13ad82e4ce498b579f7ee461",
+    "python_1kb                            0.8         4.14      1       10        191.9      241.7",
+    "  direct-rule stress; parser cache: warm; selected rules: 102",
+    "  range 4.08-4.22 ms; 5 samples; SHA-256 db2fba5c9bb5e67b1dc911bd0b2bb030aa02d7b8b90aa6e9e12046ae2aa7b286",
+    "python_10kb                           9.5        44.64      1      197        213.4       22.4",
+    "  direct-rule stress; parser cache: warm; selected rules: 102",
+    "  range 44.55-44.95 ms; 5 samples; SHA-256 b92b4d3efd62ea2f94aabadc54559a7745d9027bc5ed2ac0761fdfc2c98fa24f",
+    "python_50kb                          49.2       242.73      1     1047        202.8        4.1",
+    "  direct-rule stress; parser cache: warm; selected rules: 102",
+    "  range 241.33-246.39 ms; 5 samples; SHA-256 b15c58b246b98693347268524ff4d004c245044ea7836d77e57e8378695a9369",
+    "empty_file                            0.0         0.28      1        0          0.0     3596.0",
+    "  direct-rule stress; parser cache: warm; selected rules: 102",
+    "  range 0.28-0.29 ms; 5 samples; SHA-256 82c327adebbd994601ac647de4326595e115add1551c832df74ed0fe25690b09",
+    "single_line                           0.0         0.58      1        0         22.0     1736.2",
+    "  direct-rule stress; parser cache: warm; selected rules: 102",
+    "  range 0.56-0.59 ms; 5 samples; SHA-256 85e692903a3e138c0de53110a77c10d502026739b2b20661fb8f6a5240d72aee",
+    "distinct-small/memory/warm            9.4        37.88     44        2        247.4     1161.5",
+    "  in-memory production scan; parser cache: warm; selected rules: 79",
+    "  range 37.65-38.04 ms; 5 samples; SHA-256 22a5eea02901d049014c78027026c5153988e59d1c404e7429e682b85a55498c",
+    "distinct-small/directory/warm         9.4        58.36     44        2        160.6      754.0",
+    "  directory discovery/read/production scan; parser cache: warm; selected rules: 79",
+    "  range 57.25-62.15 ms; 5 samples; SHA-256 22a5eea02901d049014c78027026c5153988e59d1c404e7429e682b85a55498c",
+    "distinct-small/memory/cleared         9.4        42.30     44        2        221.6     1040.2",
+    "  in-memory production scan; parser cache: cleared; selected rules: 79",
+    "  range 41.68-42.70 ms; 5 samples; SHA-256 22a5eea02901d049014c78027026c5153988e59d1c404e7429e682b85a55498c",
+    "distinct-small/directory/cleared        9.4        62.21     44        2        150.7      707.2",
+    "  directory discovery/read/production scan; parser cache: cleared; selected rules: 79",
+    "  range 59.96-64.21 ms; 5 samples; SHA-256 22a5eea02901d049014c78027026c5153988e59d1c404e7429e682b85a55498c",
+    "distinct-small/CLI                    9.4       141.16     44        2         66.4      311.7",
+    "  cold subprocess CLI with JSON serialization; parser cache: new process; selected rules: 79",
+    "  range 139.21-143.40 ms; 5 samples; SHA-256 22a5eea02901d049014c78027026c5153988e59d1c404e7429e682b85a55498c",
+    "repeated-small/memory/warm            9.3        39.46     44        2        234.8     1115.2",
+    "  in-memory production scan; parser cache: warm; selected rules: 79",
+    "  range 38.28-39.92 ms; 5 samples; SHA-256 83fe45e7f6b3965d3310c8fe023dd60c4c8065fe056b195ab447e69372201e1b",
+    "repeated-small/directory/warm         9.3        55.15     44        2        168.0      797.8",
+    "  directory discovery/read/production scan; parser cache: warm; selected rules: 79",
+    "  range 53.97-56.68 ms; 5 samples; SHA-256 83fe45e7f6b3965d3310c8fe023dd60c4c8065fe056b195ab447e69372201e1b",
+    "repeated-small/memory/cleared         9.3        41.55     44        2        223.0     1058.9",
+    "  in-memory production scan; parser cache: cleared; selected rules: 79",
+    "  range 40.96-42.18 ms; 5 samples; SHA-256 83fe45e7f6b3965d3310c8fe023dd60c4c8065fe056b195ab447e69372201e1b",
+    "repeated-small/directory/cleared        9.3        58.39     44        2        158.7      753.5",
+    "  directory discovery/read/production scan; parser cache: cleared; selected rules: 79",
+    "  range 57.87-60.43 ms; 5 samples; SHA-256 83fe45e7f6b3965d3310c8fe023dd60c4c8065fe056b195ab447e69372201e1b",
+    "repeated-small/CLI                    9.3       137.94     44        2         67.2      319.0",
+    "  cold subprocess CLI with JSON serialization; parser cache: new process; selected rules: 79",
+    "  range 136.89-147.41 ms; 5 samples; SHA-256 83fe45e7f6b3965d3310c8fe023dd60c4c8065fe056b195ab447e69372201e1b",
+    "reviewed-corpus/memory/warm          44.8       265.26     71      188        169.0      267.7",
+    "  in-memory production scan; parser cache: warm; selected rules: 79",
+    "  range 264.00-275.78 ms; 5 samples; SHA-256 cf7d7e7cf095d7730e4a7be1802cbe7de65080f0178e0e7b8643097f859d8f25",
+    "reviewed-corpus/directory/warm       44.8       269.74     71      188        166.2      263.2",
+    "  directory discovery/read/production scan; parser cache: warm; selected rules: 79",
+    "  range 266.14-284.59 ms; 5 samples; SHA-256 cf7d7e7cf095d7730e4a7be1802cbe7de65080f0178e0e7b8643097f859d8f25",
+    "reviewed-corpus/memory/cleared       44.8       275.25     71      188        162.8      258.0",
+    "  in-memory production scan; parser cache: cleared; selected rules: 79",
+    "  range 263.22-280.08 ms; 5 samples; SHA-256 cf7d7e7cf095d7730e4a7be1802cbe7de65080f0178e0e7b8643097f859d8f25",
+    "reviewed-corpus/directory/cleared       44.8       285.81     71      188        156.8      248.4",
+    "  directory discovery/read/production scan; parser cache: cleared; selected rules: 79",
+    "  range 277.28-287.91 ms; 5 samples; SHA-256 cf7d7e7cf095d7730e4a7be1802cbe7de65080f0178e0e7b8643097f859d8f25",
+    "reviewed-corpus/CLI                  44.8       371.68     71      188        120.6      191.0",
+    "  cold subprocess CLI with JSON serialization; parser cache: new process; selected rules: 79",
+    "  range 367.31-387.79 ms; 5 samples; SHA-256 cf7d7e7cf095d7730e4a7be1802cbe7de65080f0178e0e7b8643097f859d8f25",
+    "================================================================================",
+    "Environment: {\"implementation\": \"CPython\", \"logical_cpus\": 16, \"platform\": \"macOS-27.2.1-arm64-arm-64bit-Mach-O\", \"proseprobe\": \"0.1.0\", \"python\": \"3.13.18\"}",
+    "Preparation is excluded; parser-cache clearing does not clear filesystem caches."
+  ],
+  "checks": [
+    [
+      "make startup-check benchmark memory-check",
+      0,
+      85.5
+    ],
+    [
+      "make check",
+      0,
+      30.6
+    ],
+    [
+      "make rule-quality-regression",
+      0,
+      0.9
+    ],
+    [
+      "make rule-quality",
+      0,
+      0.6
+    ],
+    [
+      "make doc-audit spec-verify dogfood",
+      0,
+      1.9
+    ],
+    [
+      ".venv/bin/python -m benchmarks.rule_quality --mode all-rules --format json",
+      0,
+      2.3
+    ],
+    [
+      ".venv/bin/python -m benchmarks.rule_quality --mode production --format json",
+      0,
+      0.7
+    ],
+    [
+      ".venv/bin/python -m benchmarks.rule_quality --profile general --format json",
+      0,
+      1.9
+    ],
+    [
+      ".venv/bin/python -m benchmarks.rule_quality --profile technical-docs --format json",
+      0,
+      2.1
+    ]
+  ],
+  "policies": {
+    "all-rules": {
+      "totals": {
+        "false_negatives": 0,
+        "false_positives": 6,
+        "negatives_passed": 452,
+        "negatives_total": 458,
+        "true_positives": 366
+      },
+      "excluded_expected": 2,
+      "excluded_negatives": 2,
+      "span_accuracy_denominator": 64,
+      "policy": {
+        "exclude": [
+          "venv/**",
+          ".venv/**",
+          "node_modules/**",
+          ".git/**"
+        ],
+        "ignore": [],
+        "include": [
+          "*.md",
+          "*.mdx",
+          "*.markdown",
+          "*.py"
+        ],
+        "local_link_exclude": [],
+        "local_links": false,
+        "markdown_anchor_style": "github",
+        "min_confidence": "low",
+        "per_file_ignores": [],
+        "profile": null,
+        "project_root": null,
+        "select": [
+          "V",
+          "S",
+          "T",
+          "G",
+          "C",
+          "M"
+        ],
+        "severity": "info",
+        "severity_overrides": {},
+        "source_path": null,
+        "thresholds": {
+          "anaphora_abuse": 3,
+          "bold_overuse": 3,
+          "citation_name_drop": 3,
+          "em_dash_overuse": 5,
+          "gerund_fragment_litany": 3,
+          "historical_analogy_stacking": 3,
+          "inline_header_lists": 3,
+          "invented_concept_labels": 2,
+          "nominalization_overload": 3,
+          "passive_voice_overuse": 5,
+          "rule_of_three": 3,
+          "sentence_length_max": 40,
+          "short_punchy_fragments": 3,
+          "wall_of_text_sentences": 6
+        },
+        "vocabulary": {
+          "additional": [],
+          "allowed": [],
+          "allowed_phrases": [
+            "All notable changes",
+            "Critical issue"
+          ]
+        }
+      },
+      "mismatches": [
+        {
+          "path": "quality/corpus/news-article.md",
+          "rule_id": "V005",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "path": "quality/corpus/news-article.md",
+          "rule_id": "V008",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "path": "quality/corpus/technical-review-heldout.md",
+          "rule_id": "V002",
+          "line": 21,
+          "column": 3
+        },
+        {
+          "path": "quality/corpus/technical-review-quotes.md",
+          "rule_id": "V001",
+          "line": 5,
+          "column": 7
+        },
+        {
+          "path": "quality/corpus/technical-review-quotes.md",
+          "rule_id": "V002",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "path": "quality/corpus/technical-review-quotes.md",
+          "rule_id": "V004",
+          "line": 5,
+          "column": 7
+        }
+      ]
+    },
+    "production": {
+      "totals": {
+        "false_negatives": 0,
+        "false_positives": 4,
+        "negatives_passed": 65,
+        "negatives_total": 69,
+        "true_positives": 106
+      },
+      "excluded_expected": 262,
+      "excluded_negatives": 391,
+      "span_accuracy_denominator": 8,
+      "policy": {
+        "exclude": [
+          "venv/**",
+          ".venv/**",
+          "node_modules/**",
+          ".git/**"
+        ],
+        "ignore": [],
+        "include": [
+          "*.md",
+          "*.mdx",
+          "*.markdown",
+          "*.py"
+        ],
+        "local_link_exclude": [],
+        "local_links": false,
+        "markdown_anchor_style": "off",
+        "min_confidence": "low",
+        "per_file_ignores": [],
+        "profile": null,
+        "project_root": null,
+        "select": [
+          "V",
+          "S",
+          "T",
+          "G",
+          "C",
+          "M"
+        ],
+        "severity": "warning",
+        "severity_overrides": {},
+        "source_path": null,
+        "thresholds": {
+          "anaphora_abuse": 3,
+          "bold_overuse": 3,
+          "citation_name_drop": 3,
+          "em_dash_overuse": 5,
+          "gerund_fragment_litany": 3,
+          "historical_analogy_stacking": 3,
+          "inline_header_lists": 3,
+          "invented_concept_labels": 2,
+          "nominalization_overload": 3,
+          "passive_voice_overuse": 5,
+          "rule_of_three": 3,
+          "sentence_length_max": 40,
+          "short_punchy_fragments": 3,
+          "wall_of_text_sentences": 6
+        },
+        "vocabulary": {
+          "additional": [],
+          "allowed": [],
+          "allowed_phrases": [
+            "All notable changes",
+            "Critical issue"
+          ]
+        }
+      },
+      "mismatches": [
+        {
+          "path": "quality/corpus/technical-review-heldout.md",
+          "rule_id": "V002",
+          "line": 21,
+          "column": 3
+        },
+        {
+          "path": "quality/corpus/technical-review-quotes.md",
+          "rule_id": "V001",
+          "line": 5,
+          "column": 7
+        },
+        {
+          "path": "quality/corpus/technical-review-quotes.md",
+          "rule_id": "V002",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "path": "quality/corpus/technical-review-quotes.md",
+          "rule_id": "V004",
+          "line": 5,
+          "column": 7
+        }
+      ]
+    },
+    "general": {
+      "totals": {
+        "false_negatives": 5,
+        "false_positives": 4,
+        "negatives_passed": 110,
+        "negatives_total": 114,
+        "true_positives": 147
+      },
+      "excluded_expected": 216,
+      "excluded_negatives": 346,
+      "span_accuracy_denominator": 17,
+      "policy": {
+        "exclude": [
+          "venv/**",
+          ".venv/**",
+          "node_modules/**",
+          ".git/**"
+        ],
+        "ignore": [],
+        "include": [
+          "*.md",
+          "*.mdx",
+          "*.markdown",
+          "*.py"
+        ],
+        "local_link_exclude": [],
+        "local_links": false,
+        "markdown_anchor_style": "off",
+        "min_confidence": "medium",
+        "per_file_ignores": [],
+        "profile": "general",
+        "project_root": null,
+        "select": [
+          "G001",
+          "G002",
+          "G003",
+          "G004",
+          "G005",
+          "G006",
+          "G007",
+          "G008",
+          "G009",
+          "G015",
+          "S001",
+          "S002",
+          "S003",
+          "S004",
+          "S005",
+          "S006",
+          "S007",
+          "S008",
+          "S009",
+          "S010",
+          "S011",
+          "S012",
+          "S013",
+          "S014",
+          "S015",
+          "S016",
+          "T001",
+          "T002",
+          "T003",
+          "T004",
+          "T005",
+          "T006",
+          "T007",
+          "V001",
+          "V002",
+          "V003",
+          "V004",
+          "V005",
+          "V006",
+          "V007"
+        ],
+        "severity": "info",
+        "severity_overrides": {},
+        "source_path": null,
+        "thresholds": {
+          "anaphora_abuse": 3,
+          "bold_overuse": 3,
+          "citation_name_drop": 3,
+          "em_dash_overuse": 5,
+          "gerund_fragment_litany": 3,
+          "historical_analogy_stacking": 3,
+          "inline_header_lists": 3,
+          "invented_concept_labels": 2,
+          "nominalization_overload": 3,
+          "passive_voice_overuse": 5,
+          "rule_of_three": 3,
+          "sentence_length_max": 40,
+          "short_punchy_fragments": 3,
+          "wall_of_text_sentences": 6
+        },
+        "vocabulary": {
+          "additional": [],
+          "allowed": [],
+          "allowed_phrases": [
+            "All notable changes",
+            "Critical issue"
+          ]
+        }
+      },
+      "mismatches": [
+        {
+          "path": "quality/corpus/technical-review-heldout.md",
+          "rule_id": "V002",
+          "line": 21,
+          "column": 3
+        },
+        {
+          "path": "quality/corpus/technical-review-quotes.md",
+          "rule_id": "V001",
+          "line": 5,
+          "column": 7
+        },
+        {
+          "path": "quality/corpus/technical-review-quotes.md",
+          "rule_id": "V002",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "path": "quality/corpus/technical-review-quotes.md",
+          "rule_id": "V004",
+          "line": 5,
+          "column": 7
+        },
+        {
+          "path": "quality/corpus/python-docs.py",
+          "rule_id": "V001",
+          "line": 9,
+          "column": 9
+        },
+        {
+          "path": "quality/corpus/wrapped-regex-phrases.md",
+          "rule_id": "V001",
+          "line": 4,
+          "column": 7
+        },
+        {
+          "path": "tests/fixtures/ai_generated/sample1.md",
+          "rule_id": "V001",
+          "line": 5,
+          "column": 4
+        },
+        {
+          "path": "tests/fixtures/all_markdown_rules_fire.md",
+          "rule_id": "V001",
+          "line": 49,
+          "column": 39
+        },
+        {
+          "path": "tests/fixtures/all_markdown_rules_fire.md",
+          "rule_id": "V001",
+          "line": 71,
+          "column": 7
+        }
+      ]
+    },
+    "technical-docs": {
+      "totals": {
+        "false_negatives": 0,
+        "false_positives": 5,
+        "negatives_passed": 347,
+        "negatives_total": 352,
+        "true_positives": 292
+      },
+      "excluded_expected": 76,
+      "excluded_negatives": 108,
+      "span_accuracy_denominator": 41,
+      "policy": {
+        "exclude": [
+          "venv/**",
+          ".venv/**",
+          "node_modules/**",
+          ".git/**"
+        ],
+        "ignore": [],
+        "include": [
+          "*.md",
+          "*.mdx",
+          "*.markdown",
+          "*.py"
+        ],
+        "local_link_exclude": [],
+        "local_links": false,
+        "markdown_anchor_style": "off",
+        "min_confidence": "low",
+        "per_file_ignores": [],
+        "profile": "technical-docs",
+        "project_root": null,
+        "select": [
+          "C001",
+          "C002",
+          "C003",
+          "C004",
+          "C007",
+          "C008",
+          "G001",
+          "G002",
+          "G003",
+          "G004",
+          "G005",
+          "G006",
+          "G007",
+          "G008",
+          "G009",
+          "G015",
+          "G016",
+          "G017",
+          "G019",
+          "G022",
+          "G024",
+          "G025",
+          "G029",
+          "G031",
+          "G037",
+          "M001",
+          "M002",
+          "M003",
+          "M004",
+          "M005",
+          "M006",
+          "M007",
+          "M008",
+          "M009",
+          "M010",
+          "S001",
+          "S002",
+          "S003",
+          "S004",
+          "S005",
+          "S006",
+          "S007",
+          "S008",
+          "S009",
+          "S010",
+          "S011",
+          "S012",
+          "S013",
+          "S014",
+          "S015",
+          "S016",
+          "S022",
+          "S025",
+          "S028",
+          "T001",
+          "T002",
+          "T003",
+          "T004",
+          "T005",
+          "T006",
+          "T007",
+          "T010",
+          "T012",
+          "T014",
+          "T015",
+          "T016",
+          "V001",
+          "V002",
+          "V003",
+          "V004",
+          "V005",
+          "V006",
+          "V007",
+          "V009",
+          "V010",
+          "V011",
+          "V013",
+          "V014",
+          "V016"
+        ],
+        "severity": "info",
+        "severity_overrides": {},
+        "source_path": null,
+        "thresholds": {
+          "anaphora_abuse": 3,
+          "bold_overuse": 3,
+          "citation_name_drop": 3,
+          "em_dash_overuse": 5,
+          "gerund_fragment_litany": 3,
+          "historical_analogy_stacking": 3,
+          "inline_header_lists": 3,
+          "invented_concept_labels": 2,
+          "nominalization_overload": 3,
+          "passive_voice_overuse": 5,
+          "rule_of_three": 3,
+          "sentence_length_max": 40,
+          "short_punchy_fragments": 3,
+          "wall_of_text_sentences": 6
+        },
+        "vocabulary": {
+          "additional": [],
+          "allowed": [],
+          "allowed_phrases": [
+            "All notable changes",
+            "Critical issue"
+          ]
+        }
+      },
+      "mismatches": [
+        {
+          "path": "quality/corpus/news-article.md",
+          "rule_id": "V005",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "path": "quality/corpus/technical-review-heldout.md",
+          "rule_id": "V002",
+          "line": 21,
+          "column": 3
+        },
+        {
+          "path": "quality/corpus/technical-review-quotes.md",
+          "rule_id": "V001",
+          "line": 5,
+          "column": 7
+        },
+        {
+          "path": "quality/corpus/technical-review-quotes.md",
+          "rule_id": "V002",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "path": "quality/corpus/technical-review-quotes.md",
+          "rule_id": "V004",
+          "line": 5,
+          "column": 7
+        }
+      ]
+    }
+  }
+}

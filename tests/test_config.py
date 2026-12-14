@@ -832,3 +832,51 @@ class TestMinConfidenceConfig:
         config_file.write_text('[tool.proseprobe]\nmin_confidence = "medium"\n')
         config = load_config(config_file)
         assert config.min_confidence == "medium"
+
+
+@pytest.mark.parametrize(
+    ("content", "message"),
+    [
+        (b'tool = "wrong"', "tool must be a table"),
+        (b"tool = []", "tool must be a table"),
+        (b'[tool]\nproseprobe = "general"', "tool.proseprobe must be a table"),
+        (b"[tool]\nproseprobe = []", "tool.proseprobe must be a table"),
+        (b"\xff", "utf-8"),
+    ],
+)
+def test_invalid_config_containers_and_encoding(
+    tmp_path: Path, content: bytes, message: str
+) -> None:
+    for filename in ("pyproject.toml", ".proseprobe.toml"):
+        config_file = tmp_path / filename
+        config_file.write_bytes(content)
+        if filename == "pyproject.toml":
+            with pytest.raises(ConfigError, match=message) as discovered:
+                find_config_file(tmp_path)
+            assert discovered.value.path == config_file
+        with pytest.raises(ConfigError, match=message) as explicit:
+            load_config(config_file)
+        assert explicit.value.path == config_file
+
+
+@pytest.mark.parametrize(
+    "pattern", ["/docs/*.md", "", " ", "**.md", "docs/a**b", r"\u0000"]
+)
+def test_include_patterns_require_relative_nonblank_globs(
+    tmp_path: Path, pattern: str
+) -> None:
+    path = tmp_path / "config.toml"
+    path.write_text(f'include = ["{pattern}"]')
+    with pytest.raises(ConfigError, match="include"):
+        load_config(path)
+
+
+@pytest.mark.parametrize("key", ["allowed", "additional", "allowed_phrases"])
+@pytest.mark.parametrize("blank", ["", "  "])
+def test_blank_vocabulary_cannot_match_every_position(
+    tmp_path: Path, key: str, blank: str
+) -> None:
+    path = tmp_path / "config.toml"
+    path.write_text(f'[vocabulary]\n{key} = ["{blank}"]')
+    with pytest.raises(ConfigError, match=f"vocabulary.{key}"):
+        load_config(path)

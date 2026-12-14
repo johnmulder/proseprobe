@@ -126,6 +126,28 @@ remaining intentional or uncertain findings can stay. Warning-count reductions
 are mechanical observations, not evidence of improved writing. Review argument,
 evidence, factual accuracy, and document-wide organization separately.
 
+### A worked decision
+
+Suppose a workshop notice contains these lines.
+
+```text
+The filter bandwidth is 20 Hz. In order to reserve a seat, sign up by Friday.
+We counted 32 attendees. The sign-in sheet lists 29.
+```
+
+Run `proseprobe check --profile technical-docs --format jsonl notice.md` in
+a project without overrides. Keep `bandwidth` despite V001. The unit and
+the filter establish the technical sense. Accept V009’s `To` in place of
+`In order to`. The shorter instruction keeps the deadline and the purpose.
+Ask the organizer whether the head count includes people who did not sign in.
+Keep both numbers until the discrepancy is resolved.
+
+The scan cannot reconcile attendance records. Check code and documentation
+against each other separately, too. For instance, `row.get("label", default)`
+returns an existing empty string. If the docstring promises a fallback for
+empty labels, check which behavior the caller requires before editing either
+the code or the contract.
+
 ## Repair loop
 
 1. Run `check --format jsonl` on the task's files from the project root.

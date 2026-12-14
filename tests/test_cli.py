@@ -1975,6 +1975,111 @@ class TestWatchCommand:
         assert len(findings) == 1
         assert "V001 [high] [warning] Overused word: 'delve'" in findings[0]
 
+    def test_watch_keeps_original_root_for_anchored_excludes(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.chdir(tmp_path)
+        Path(".proseprobe.toml").write_text('exclude=["/draft.md"]\nselect=["V001"]\n')
+        Path("draft.md").write_text("Delve.")
+        nested = Path("docs/draft.md")
+        nested.parent.mkdir()
+        nested.write_text("Delve.")
+        self._stop_after_first_iteration(monkeypatch)
+
+        checked = run_cli("check", ".")
+        watched = run_cli("watch", ".", "--no-clear", "--interval", "0.15")
+
+        assert checked.exit_code == 1
+        assert watched.stderr == ""
+        assert self._finding_lines(watched.stdout, nested) == self._finding_lines(
+            checked.stdout, nested
+        )
+        assert watched.stdout.count("V001") == 1
+
+    @pytest.mark.parametrize(
+        ("bad_input", "error"),
+        [
+            (b"<!-- proseprobe-ignore-next-line XXXX -->", "Configuration error"),
+            (b"\xff", "Could not read file"),
+        ],
+    )
+    def test_watch_retries_entire_failed_batch_until_success(
+        self,
+        tmp_path: Path,
+        monkeypatch: pytest.MonkeyPatch,
+        bad_input: bytes,
+        error: str,
+    ) -> None:
+        draft = tmp_path / "draft.md"
+        draft.write_text("Delve.")
+        bad = tmp_path / "bad.md"
+        bad.write_bytes(bad_input)
+        intervals = []
+
+        def repair_then_stop(interval: float) -> None:
+            intervals.append(interval)
+            if len(intervals) == 2:
+                bad.write_text("Plain.")
+            if len(intervals) == 4:
+                raise KeyboardInterrupt
+
+        monkeypatch.setattr("proseprobe.cli.time.sleep", repair_then_stop)
+        watched = run_cli(
+            "watch",
+            str(tmp_path),
+            "--no-clear",
+            "--select",
+            "V001",
+            "--interval",
+            "0.15",
+        )
+
+        assert intervals == [0.15] * 4
+        assert watched.stderr.count(error) == 2
+        assert "No issues found!" not in watched.stdout
+        assert len(self._finding_lines(watched.stdout, draft)) == 1
+        assert watched.stdout.count("Checking 2 changed file(s)") == 3
+
+    def test_watch_retries_transient_baseline_read_error_without_new_stamp(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        draft = tmp_path / "draft.md"
+        draft.write_text("Delve.")
+        base = tmp_path / "base.json"
+        base.write_text('{"version":2,"entries":[]}')
+        read = Path.read_text
+        reads = 0
+
+        def fail_second_read(path: Path, *args, **kwargs):
+            nonlocal reads
+            if path == draft:
+                reads += 1
+                if reads == 2:
+                    raise PermissionError("transient failure")
+            return read(path, *args, **kwargs)
+
+        monkeypatch.setattr(Path, "read_text", fail_second_read)
+        with patch(
+            "proseprobe.cli.time.sleep", side_effect=[None, None, KeyboardInterrupt]
+        ):
+            watched = run_cli(
+                "watch", str(draft), "--no-clear", "--baseline", str(base)
+            )
+
+        assert watched.stderr.count("Could not read file") == 1
+        assert len(self._finding_lines(watched.stdout, draft)) == 1
+        assert reads == 4
+
+    @pytest.mark.parametrize("interval", ["0", "-1", "nan", "inf", "1e300"])
+    def test_watch_rejects_unusable_interval_before_loop(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, interval: str
+    ) -> None:
+        self._stop_after_first_iteration(monkeypatch)
+        result = run_cli("watch", str(tmp_path), "--interval", interval)
+        assert result.exit_code == 2
+        assert "--interval" in result.stderr
+        assert result.stdout == ""
+
     def test_watch_and_check_share_scan_filters(
         self, tmp_path: Path, monkeypatch: object
     ) -> None:
@@ -2862,3 +2967,329 @@ def test_local_link_baseline_retains_only_reviewed_destination(tmp_path: Path) -
     [record] = [json.loads(line) for line in changed.stdout.splitlines()]
     assert record["rule_id"] == "M012"
     assert "other.md" in record["message"]
+
+
+@pytest.mark.parametrize("newline", ["\n", "\r\n", "\r"])
+def test_baseline_tracks_physical_lines_after_unicode_separator(
+    tmp_path: Path, newline: str
+) -> None:
+    path = tmp_path / "a.md"
+    base = tmp_path / "base.json"
+    args = (
+        str(path),
+        "--profile",
+        "general",
+        "--select",
+        "V001",
+        "--baseline",
+        str(base),
+    )
+    prefix = "one\u2028two" + newline
+    path.write_bytes((prefix + "Delve.").encode())
+    assert run_cli("baseline", "create", *args).exit_code == 0
+    assert json.loads(base.read_text())["entries"][0]["match"] == "delve"
+    path.write_bytes((newline + prefix + "Delve." + newline).encode())
+    assert run_cli("check", *args).exit_code == 0
+    path.write_bytes((prefix + "Meticulous.").encode())
+    result = run_cli("check", *args, "--format", "jsonl")
+    assert result.exit_code == 1
+    assert json.loads(result.stdout)["line"] == 2
+    summary = run_cli("baseline", "summary", *args)
+    assert "Stale: 1" in summary.stdout
+    assert "New: 1" in summary.stdout
+
+
+@pytest.mark.parametrize(
+    "action", ["filter", "generate", "create", "update", "summary", "prune"]
+)
+@pytest.mark.parametrize("replacement", [b"Meticulous.", None, b"\xff", "denied"])
+def test_baseline_rejects_source_drift_and_reread_errors(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    action: str,
+    replacement: bytes | str | None,
+) -> None:
+    path = tmp_path / "draft.md"
+    path.write_text("Delve.")
+    base = tmp_path / "base.json"
+    original = b'{"version":2,"entries":[]}\n'
+    base.write_bytes(original)
+    read = Path.read_text
+    reads = 0
+
+    def change_after_scan(self: Path, *args, **kwargs):
+        nonlocal reads
+        if self == path:
+            reads += 1
+            if reads == 2:
+                if replacement is None:
+                    path.unlink()
+                elif isinstance(replacement, str):
+                    raise PermissionError(replacement)
+                else:
+                    path.write_bytes(replacement)
+        return read(self, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", change_after_scan)
+    commands = {
+        "filter": ("check", "--format", "jsonl"),
+        "generate": ("check", "--generate-baseline"),
+    }
+    result = run_cli(
+        *commands.get(action, ("baseline", action)), str(path), "--baseline", str(base)
+    )
+    assert result.exit_code == 3
+    assert str(path) in result.stderr
+    assert "Traceback" not in result.stderr
+    assert result.stdout == ""
+    assert base.read_bytes() == original
+
+
+@pytest.mark.parametrize("output_format", ["text", "json", "jsonl", "sarif"])
+def test_invalid_utf8_and_config_exit_codes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, output_format: str
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    project = tmp_path / "pyproject.toml"
+    project.write_text("[tool.proseprobe]\n")
+    file = tmp_path / "a.md"
+    file.write_bytes(b"\xff")
+    options = ("--format", output_format)
+    stdin_result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "proseprobe",
+            "check",
+            "-",
+            "--filename",
+            "a.md",
+            *options,
+        ],
+        input=b"\xff",
+        capture_output=True,
+        env={**os.environ, "PYTHONIOENCODING": "utf-8:surrogateescape"},
+        check=False,
+    )
+    assert stdin_result.returncode == 3
+    assert stdin_result.stdout == b""
+    assert b"standard input" in stdin_result.stderr
+    assert b"utf-8" in stdin_result.stderr
+    assert b"Traceback" not in stdin_result.stderr
+
+    file_error = run_cli("check", "a.md", *options)
+    assert file_error.exit_code == 3
+    assert file_error.stdout == ""
+    assert "a.md" in file_error.stderr
+    assert "utf-8" in file_error.stderr
+
+    for content in (
+        b'[tool]\nproseprobe = "general"',
+        b"\xff",
+        b'[tool.proseprobe]\ninclude = ["/docs/*.md"]',
+        b'[tool.proseprobe]\ninclude = ["**.md"]',
+        b'[tool.proseprobe]\ninclude = ["\\u0000"]',
+        b'[tool.proseprobe]\nproject_root = "\\u0000"',
+    ):
+        project.write_bytes(content)
+        result = run_cli("check", ".", *options)
+        assert result.exit_code == 2
+        assert result.stdout == ""
+        assert "Configuration error" in result.stderr
+        assert "pyproject.toml" in result.stderr
+        assert "Traceback" not in result.stderr
+
+
+def test_stdin_uses_utf8_and_file_newlines_independent_of_text_stream_encoding(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / ".proseprobe.toml").write_text("")
+    source = "Café\r\né Delve.\rDelve.".encode()
+    (tmp_path / "a.md").write_bytes(source)
+    options = ("--select", "V001", "--format", "jsonl")
+    expected = run_cli("check", "a.md", *options)
+    assert expected.exit_code == 1
+    with (
+        io.TextIOWrapper(io.BytesIO(source), encoding="latin-1", newline="") as stream,
+        patch.object(sys, "stdin", stream),
+    ):
+        result = run_cli("check", "-", "--filename", "a.md", *options)
+    assert result == expected
+    assert (
+        run_cli("check", "-", "--filename", "a.md", *options, stdin=source.decode())
+        == expected
+    )
+
+
+def test_show_config_lists_default_vocabulary_and_thresholds(tmp_path: Path) -> None:
+    path = tmp_path / "settings.toml"
+    path.write_text("")
+    result = run_cli("check", "--config", str(path), "--show-config", str(tmp_path))
+    assert result.exit_code == 0
+    assert "vocabulary.allowed: []" in result.stdout
+    assert "vocabulary.additional: []" in result.stdout
+    assert (
+        "vocabulary.allowed_phrases: ['all notable changes', 'critical issue']"
+        in result.stdout
+    )
+    for name, value in asdict(Config().thresholds).items():
+        assert f"thresholds.{name}: {value}\n" in result.stdout
+
+
+def test_show_config_reflects_scanned_vocabulary_and_thresholds(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    path = tmp_path / ".proseprobe.toml"
+    path.write_text(
+        'minimum_severity = "error"\nmin_confidence = "high"\n'
+        '[vocabulary]\nallowed = ["DELVE", "delve"]\n'
+        'additional = ["Delve", "Widget", "widget"]\n'
+        'allowed_phrases = ["Special Case"]\n'
+        "[thresholds]\nrule_of_three = 42\n"
+        '[severity]\nv001 = "error"\n'
+        '[[per-file-ignores]]\npattern = "muted.md"\nignore = ["v001"]\n'
+    )
+    draft = tmp_path / "draft.md"
+    triad = "One, two, and three.\n"
+    draft.write_text("Delve. Widget.\nSpecial case widget.\n" + triad * 42)
+    (tmp_path / "muted.md").write_text("Widget.\n")
+    options = (
+        "check",
+        ".",
+        "--profile",
+        "general",
+        "--select",
+        "V001,S001",
+        "--format",
+        "jsonl",
+    )
+    result = run_cli(*options, "--show-config")
+    assert result.exit_code == 0
+    assert f"Config file: {path.resolve()}" in result.stdout
+    assert "Minimum severity: info" in result.stdout
+    assert "Minimum confidence: medium" in result.stdout
+    assert "Severity overrides: {'V001': 'error'}" in result.stdout
+    assert (
+        "Per-file ignores: [{'pattern': 'muted.md', 'ignore': ['V001']}]"
+        in result.stdout
+    )
+    assert "vocabulary.allowed: ['delve']" in result.stdout
+    assert "vocabulary.additional: ['widget']" in result.stdout
+    assert "vocabulary.allowed_phrases: ['special case']" in result.stdout
+    assert "thresholds.rule_of_three: 42" in result.stdout
+
+    scan = run_cli(*options)
+    assert scan.exit_code == 1
+    [issue] = [json.loads(line) for line in scan.stdout.splitlines()]
+    assert issue["severity"] == "error"
+    assert issue["path"] == "draft.md"
+    assert (issue["line"], issue["column"]) == (1, 8)
+    draft.write_text(triad * 43)
+    scan = run_cli(*options)
+    assert scan.exit_code == 0
+    assert [json.loads(line)["rule_id"] for line in scan.stdout.splitlines()] == [
+        "S001"
+    ] * 43
+
+
+@pytest.mark.parametrize(
+    ("name", "prefix"), [("wrapped.md", "> "), ("wrapped.py", "# ")]
+)
+@pytest.mark.parametrize("format_name", ["json", "jsonl", "sarif"])
+def test_wrapped_unicode_region_agrees_on_disk_and_stdin(
+    tmp_path: Path, name: str, prefix: str, format_name: str
+) -> None:
+    path = tmp_path / name
+    source = f"{prefix}Café 🍐 I hope\n{prefix}this helps."
+    path.write_text(source)
+    options = ("--format", format_name, "--select", "V002")
+    disk = run_cli("check", str(path), *options)
+    stream = run_cli("check", "-", "--filename", str(path), *options, stdin=source)
+    assert disk == stream
+    assert disk.exit_code == 1
+    payload = json.loads(disk.stdout)
+    if format_name == "sarif":
+        [result] = payload["runs"][0]["results"]
+        region = result["locations"][0]["physicalLocation"]["region"]
+        actual = tuple(
+            region[k] for k in ("startLine", "startColumn", "endLine", "endColumn")
+        )
+    else:
+        record = payload if format_name == "jsonl" else payload["files"][0]["issues"][0]
+        actual = tuple(record[k] for k in ("line", "column", "end_line", "end_column"))
+    assert actual == (1, source.index("I hope") + 1, 2, len(prefix + "this helps") + 1)
+
+
+def test_parallel_policy_matches_serial_with_suppressions_and_baseline(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / ".proseprobe.toml").write_text(
+        'profile="general"\nminimum_severity="error"\nmin_confidence="high"\n'
+        '[severity]\nV001="error"\nV002="error"\n'
+    )
+    Path("a.md").write_text("Delve.\n")
+    Path("b.md").write_text(
+        "<!-- proseprobe-ignore-next-line V001 -->\nDelve.\nI hope this helps.\n"
+    )
+    base = ("--baseline", "base.json")
+    assert run_cli("baseline", "create", ".", *base).exit_code == 0
+    Path("a.md").write_text("Delve.\nMeticulous.\n")
+    Path("c.py").write_text("# Delve.\n")
+    options = ("--format", "jsonl", *base)
+    paths = ("a.md", "b.md", "c.py")
+    serial = [run_cli("check", path, *options) for path in paths]
+    directory = run_cli("check", ".", *options)
+    reverse = run_cli("check", *reversed(paths), *options)
+    assert directory == reverse
+    assert directory.exit_code == 1
+    assert [result.exit_code for result in serial] == [1, 0, 1]
+    assert directory.stdout == "".join(result.stdout for result in serial)
+    records = [json.loads(line) for line in directory.stdout.splitlines()]
+    assert [(r["path"], r["line"], r["rule_id"], r["severity"]) for r in records] == [
+        ("a.md", 2, "V001", "error"),
+        ("c.py", 1, "V001", "error"),
+    ]
+
+
+def test_inaccessible_glob_match_is_reported_and_retried(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    draft = tmp_path / "a.md"
+    draft.write_text("Delve.")
+    blocked = tmp_path / "b.md"
+    blocked.write_text("Delve.")
+    real_stat = Path.stat
+    attempts = []
+
+    def stat(path: Path, **kwargs: bool) -> os.stat_result:
+        if path == blocked and not attempts:
+            raise PermissionError("denied")
+        return real_stat(path, **kwargs)
+
+    def stop_after_retry(interval: float) -> None:
+        attempts.append(interval)
+        if len(attempts) == 2:
+            raise KeyboardInterrupt
+
+    monkeypatch.setattr(Path, "stat", stat)
+    monkeypatch.setattr("proseprobe.cli.time.sleep", stop_after_retry)
+    options = (str(tmp_path), "--select", "V001")
+    scan = run_cli("check", *options, "--format", "jsonl")
+    assert scan.exit_code == 3
+    assert not scan.stdout
+    assert "b.md" in scan.stderr
+    watch = run_cli("watch", *options, "--no-clear")
+    assert "b.md" in watch.stderr
+    assert watch.stdout.count("Checking 2 changed file(s)") == 1
+    assert "No issues found!" not in watch.stdout
+
+
+def test_dangling_glob_match_is_a_read_error(tmp_path: Path) -> None:
+    (tmp_path / "draft.md").symlink_to(tmp_path / "missing")
+    result = run_cli("check", str(tmp_path), "--format", "json")
+    assert result.exit_code == 3
+    assert not result.stdout
+    assert "draft.md" in result.stderr

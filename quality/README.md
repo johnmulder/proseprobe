@@ -35,6 +35,11 @@ existing examples remain the single source for those cases.
 
 ## Annotation rules
 
+Scoring uses the same UTF-8 and physical line coordinates as file scans.
+CRLF and CR map to LF for scanning. U+2028, U+2029 and form feed remain
+characters within a line. Hashes still bind the original bytes. Review
+contexts and native adapters retain their own input restrictions.
+
 - `expected` entries match findings by exact path, rule ID, line, and column.
 - `negative_cases` identify lines on which a named rule must not fire.
 - Any emitted finding without an expectation is a false positive.

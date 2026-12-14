@@ -1,0 +1,331 @@
+{
+  "scope": "New agent-authored development examples. Authors author_dev and author_later worked in separate sessions. The miss_inventory agent saw the texts and profiles only. No one received candidate diagnostics before this freeze. No human judgments.",
+  "packet_sha256": "567f835a81e7ee71691ef73e30dbb18a3887121437b19d23b91509725996f286",
+  "cases": {
+    "buses.md": {
+      "group": "dev",
+      "sha256": "7f54f6c39c9b926417e9e0be486e89867bc024df8694f576b3051f3df5df9568",
+      "profile": "general",
+      "text": "The last bus leaves the library at 9:15 p.m. on weeknights. If you're coming to Thursday's book swap, we'll wrap up at nine so you have half an hour to get to the stop. It's across the street, just past the bakery.\n",
+      "intent": "Help visitors plan the trip home from the book swap.",
+      "expected_edits": [
+        "Change half an hour to 15 minutes to match the two stated times."
+      ],
+      "protect": [
+        "The informal invitation and the bakery landmark",
+        "The stated departure and finish times"
+      ],
+      "independent_inventory": {
+        "issues": [
+          "The interval between the nine o'clock finish and the 9:15 bus is 15 minutes. The promised half hour could make readers miss the bus."
+        ],
+        "intentional": [
+          "Keep the friendly invitation, weekday qualifier and walking directions."
+        ]
+      }
+    },
+    "pie.md": {
+      "group": "dev",
+      "sha256": "c001d0d50ab1b208de15eaaec6b57372fb7f4e7d7b14ac6d112de7bf74c3e282",
+      "profile": "general",
+      "text": "My dad made a magnificent pie crust and a terrible mess. We'd find flour in the drawer under the oven, tucked into the folds of the spare apron, even in the little dish where he kept his hearing aids. I use his recipe. I buy the crust.\n",
+      "intent": "Open a family recipe with a short personal memory.",
+      "expected_edits": [],
+      "protect": [
+        "The comic timing of the last two sentences",
+        "The hearing aids and other specific details"
+      ],
+      "independent_inventory": {
+        "issues": [],
+        "intentional": [
+          "The escalating list of flour sightings makes the mess vivid.",
+          "The two short closing sentences deliver the joke. Leave the apparent contradiction for the reader to resolve."
+        ]
+      }
+    },
+    "labels.py": {
+      "group": "dev",
+      "sha256": "b9b3449a16039854cf9584570ce1a89d2981c5d99a73d3519a93fa37af1ef9cc",
+      "profile": "technical-docs",
+      "text": "def label_for(row):\n    \"\"\"Return the display label for a row in the export preview.\n\n    If the label is missing or empty, use the account ID. The preview\n    renders an empty string as a blank cell.\n    \"\"\"\n    # Some older exports omit the label key entirely.\n    return row.get(\"label\", row[\"account_id\"])\n",
+      "intent": "Document the existing preview behavior for developers maintaining the importer.",
+      "expected_edits": [
+        "Limit the fallback claim to a missing label key. An empty string passes through."
+      ],
+      "protect": [
+        "The function body and identifiers",
+        "The comment about older exports",
+        "The distinction between a blank cell and an omitted key"
+      ],
+      "independent_inventory": {
+        "issues": [
+          "The docstring promises a fallback for an empty label. The code returns an existing empty string, leaving the cell blank.",
+          "The default expression accesses account_id even when label is present. If that key is optional, the function can raise KeyError unexpectedly."
+        ],
+        "intentional": [
+          "Keep the export preview context and the comment explaining why the key can be absent."
+        ]
+      }
+    },
+    "replay.mdx": {
+      "group": "dev",
+      "sha256": "e0e297ca97b22df50cb35b9a99da1897ca4f802ad9bcdc3d91e256023fe57499",
+      "profile": "technical-docs",
+      "text": "## Replay a delivery\n\nOpen **Deliveries**, select a failed attempt, and choose **Replay**. The new attempt gets its own delivery ID. It carries the same event ID as the original.\n\n<Note>\n  If your handler deduplicates on `event_id`, it may acknowledge the replay without running the job again.\n</Note>\n",
+      "intent": "Explain why a successful replay might leave application state unchanged.",
+      "expected_edits": [],
+      "protect": [
+        "The difference between delivery ID and event ID",
+        "The conditional warning about deduplication",
+        "The MDX component, UI labels and inline code"
+      ],
+      "independent_inventory": {
+        "issues": [],
+        "intentional": [
+          "Keep the precise UI labels, the distinction between delivery and event IDs, and the conditional warning about deduplication.",
+          "Preserve the Note component and inline code."
+        ]
+      }
+    },
+    "recall.md": {
+      "group": "dev",
+      "sha256": "89fbc01eb26112fd595b4749b03a8b7ec9ec1524a757c904d638904d7f5a76cc",
+      "profile": "academic",
+      "text": "Students chose whether to attend the optional review session. On the following morning, attendees recalled an average of two more items than nonattendees did. The session improved recall, although we collected no baseline measure of memory and did not record how long students studied at home.\n",
+      "intent": "Summarize an observational classroom study and acknowledge its limits.",
+      "expected_edits": [
+        "Replace the causal conclusion with an association or state that the design cannot establish causation."
+      ],
+      "protect": [
+        "Self-selection into the session",
+        "The mean difference in items and the timing of the test",
+        "Both limitations"
+      ],
+      "independent_inventory": {
+        "issues": [
+          "Self-selection and unmeasured differences in memory or study time leave the causal claim that the session improved recall unsupported."
+        ],
+        "intentional": [
+          "Keep the observed average difference, the timing of the test and both stated limitations."
+        ]
+      }
+    },
+    "tides.md": {
+      "group": "dev",
+      "sha256": "f1e8e5f60727df07b1b33f3418377c0e1f828ae213d74860dc2236d8f5be366d",
+      "profile": "academic",
+      "text": "We classified a nest as occupied if either adult returned during the 20-minute observation window. At high tide, the lower ledge was sometimes hidden from the blind. We coded those observations as missing, so the apparent decline in occupancy near high tide may partly reflect which nests remained visible.\n",
+      "intent": "Describe the observation protocol and a possible source of bias.",
+      "expected_edits": [],
+      "protect": [
+        "The operational definition of occupancy",
+        "The distinction between missing and unoccupied",
+        "The tentative interpretation of the decline"
+      ],
+      "independent_inventory": {
+        "issues": [],
+        "intentional": [
+          "Retain the operational definition, observation period and distinction between missing and unoccupied nests.",
+          "The qualified interpretation ties the apparent decline to changing visibility without overstating the evidence."
+        ]
+      }
+    },
+    "ferry.md": {
+      "group": "dev",
+      "sha256": "e63c379de3dec3be8e38b7192146960d65f75a4a94753396ca22dad2af880c9d",
+      "profile": "journalism",
+      "text": "The county will restore Sunday ferry service in May, the transit director said Tuesday. “We could have a boat on the water by May if the second crew signs on,” director Ana Ruiz said. The county has advertised for two deckhands and a relief captain.\n",
+      "intent": "Report the earliest possible return of Sunday service using the director’s on-record remarks.",
+      "expected_edits": [
+        "Make the opening conditional on staffing and distinguish by May from in May."
+      ],
+      "protect": [
+        "The exact quotation, including its conditional language",
+        "The attribution and the three advertised positions"
+      ],
+      "independent_inventory": {
+        "issues": [
+          "The lead reports a firm May restart. Ruiz says service could resume by May only if a second crew signs on. The certainty and timing both differ."
+        ],
+        "intentional": [
+          "Preserve the direct quote, attribution and staffing details."
+        ]
+      }
+    },
+    "mural.md": {
+      "group": "dev",
+      "sha256": "ab3f5b136dfee0993870391abfcda62dd8e5a11808c64558ea166c07e58563b6",
+      "profile": "journalism",
+      "text": "At six on Saturday morning, Jo Bell was already on a ladder, painting the last blue tile on the side of the pool house. “It's the only pool I've ever been in where I didn't get wet,” Bell said. The mural took eleven weekends to finish.\n",
+      "intent": "Give a local feature a scene and a line of humor from the artist.",
+      "expected_edits": [],
+      "protect": [
+        "Bell's exact words, including the informal phrasing",
+        "The opening scene and the duration in weekends"
+      ],
+      "independent_inventory": {
+        "issues": [],
+        "intentional": [
+          "Keep the scene-setting detail, Bell's joke in the original words and the brief closing measure of the work."
+        ]
+      }
+    },
+    "renewals.md": {
+      "group": "dev",
+      "sha256": "1f44cb05df230a80b5ea32f46c6fa399e0b4746f72f7ad70857d2409c071eab6",
+      "profile": "business",
+      "text": "Our renewal rate rose from 72% in April to 78% in May, a gain of six percent. May was the first month we sent reminder postcards. Before we order another batch, I'd like to see how many of the May renewals came in before the cards went out.\n",
+      "intent": "Brief the operations team before it decides whether to buy more postcards.",
+      "expected_edits": [
+        "Express the absolute gain as six percentage points."
+      ],
+      "protect": [
+        "The original rates and months",
+        "The request for a timing check before a purchase",
+        "The absence of any claim that the postcards caused the increase"
+      ],
+      "independent_inventory": {
+        "issues": [
+          "The rise from 72% to 78% is six percentage points, or about 8.3% relative to April. The stated six percent confuses the two measures."
+        ],
+        "intentional": [
+          "Preserve the dates, rates and request to check the mailing timeline before spending more. The writer avoids crediting the cards prematurely."
+        ]
+      }
+    },
+    "booths.md": {
+      "group": "dev",
+      "sha256": "e4d90203ad52159597ca9d5701c87e33191a3b79c230eda9ec0fdbf431e0204f",
+      "profile": "business",
+      "text": "Please send Kim the booth dimensions by noon Friday so she can book the van. The folding tables fit in either model. The sign is the sticking point. Measure it in its padded case, including the wheels, and put the longest dimension in the subject line.\n",
+      "intent": "Get the measurements Kim needs to choose a van for the trade show.",
+      "expected_edits": [
+        "Ask for the packed sign dimensions in the opening sentence to match the detailed instructions."
+      ],
+      "protect": [
+        "The deadline, recipient and subject line instruction",
+        "The case and wheels as part of the measurement",
+        "The conversational tone"
+      ],
+      "independent_inventory": {
+        "issues": [],
+        "intentional": [
+          "Keep the recipient, deadline, reason for measuring the sign, case and wheel details, and subject-line instruction.",
+          "The short sentences make the van constraint easy to find."
+        ]
+      }
+    },
+    "later-general.md": {
+      "group": "later",
+      "sha256": "c8ebf3b5ca620ecd0c887cd1809e8c50f067e3a5aa099ae46c57f56658a5bd9d",
+      "profile": "general",
+      "text": "My dad kept a coffee tin of bent nails under the workbench. On wet Saturdays we took turns tapping them straight. I asked him once how much a new box cost. He named a sum so small I laughed. He laughed too, and slid the tin back my way.\n",
+      "intent": "Close a personal essay with a memory that lets the reader supply the point.",
+      "expected_edits": [],
+      "protect": [
+        "Keep the repetition of laughed and the conversational last line.",
+        "Leave the father's motive unstated."
+      ],
+      "independent_inventory": {
+        "issues": [],
+        "intentional": [
+          "The repeated laughter and the gesture with the tin imply why the ritual matters. Keep the understated ending and conversational rhythm."
+        ]
+      }
+    },
+    "later-technical.py": {
+      "group": "later",
+      "sha256": "b04c5d83161d22ca27ab8267b3a585b8345af2d4e82e48257bb6bec2cff9cdfc",
+      "profile": "technical-docs",
+      "text": "def read_frame(stream):\n    \"\"\"Read a single frame from a blocking binary stream.\n\n    In the event that the stream ends before the first byte of the\n    length field, return None. Raise EOFError for a partial frame.\n    \"\"\"\n    # A zero length is a heartbeat, so preserve the empty payload.\n    header = stream.read(2)\n    if not header:\n        return None\n    if len(header) != 2:\n        raise EOFError('incomplete length field')\n    size = int.from_bytes(header, 'big')\n    payload = stream.read(size)\n    if len(payload) != size:\n        raise EOFError('incomplete payload')\n    return payload\n",
+      "intent": "Explain how callers of a buffered stream reader distinguish end of stream from a heartbeat.",
+      "expected_edits": [
+        "Replace the wordy conditional opening with If.",
+        "Specify a buffered blocking binary stream to make the read assumption clear."
+      ],
+      "protect": [
+        "Keep the distinction between None and an empty payload.",
+        "Preserve the code, exception names and messages."
+      ],
+      "independent_inventory": {
+        "issues": [
+          "The opening conditional 'In the event that' adds unnecessary formality to a short API contract.",
+          "The stream contract may be too broad. Some blocking raw streams can return a short read before EOF, which the implementation treats as an incomplete frame."
+        ],
+        "intentional": [
+          "Preserve the distinctions among clean EOF, a partial frame and a zero-length heartbeat.",
+          "Keep the precise return and exception names and the comment explaining the empty payload."
+        ]
+      }
+    },
+    "later-academic.md": {
+      "group": "later",
+      "sha256": "7328b2c716ecf3af7169e4aa4fe34056823b3e6fd3a7ed91f52963d89c01f440",
+      "profile": "academic",
+      "text": "We recovered charred barley from six of the nine hearths sampled along the eastern wall. The grains may have entered the deposits when the occupants swept out a communal oven. In the absence of refitting fragments, however, we cannot tell whether the deposits formed during a single occupation.\n",
+      "intent": "Separate an archaeological observation from a possible account of how the deposits formed.",
+      "expected_edits": [],
+      "protect": [
+        "Retain the hedge may have and the limit on inference about occupation.",
+        "Keep refitting fragments as a term of art.",
+        "Preserve the sampling counts and location."
+      ],
+      "independent_inventory": {
+        "issues": [],
+        "intentional": [
+          "Keep the sample denominator and location, the tentative account of how the grains arrived, and the evidentiary limit on dating the deposits.",
+          "Refitting fragments and single occupation carry disciplinary meaning."
+        ]
+      }
+    },
+    "later-journalism.md": {
+      "group": "later",
+      "sha256": "dd84afa685b5eca4a10ac0117b10424d8f27a6e24a3fdea3d853eff14a08f7d6",
+      "profile": "journalism",
+      "text": "“It sounded like somebody was rolling a piano down the stairs,” said Mara Bell, who lives above the bakery. The city received 14 calls about the noise between midnight and 2 a.m., a spokesman said. He said crews found a loose steel plate on Mill Street, which they fixed it before dawn.\n",
+      "intent": "Report a resident's experience and the city's response without assigning a cause.",
+      "expected_edits": [
+        "Repair the final relative clause by removing the redundant it and making the plate the clear object of fixed."
+      ],
+      "protect": [
+        "Preserve the quotation verbatim, including somebody was rolling.",
+        "Keep the city spokesman's attribution, call count and times.",
+        "Avoid claiming the plate caused the noise."
+      ],
+      "independent_inventory": {
+        "issues": [
+          "In 'which they fixed it', both 'which' and 'it' serve as the object of 'fixed'. The intervening street name also makes the reference to the plate less immediate."
+        ],
+        "intentional": [
+          "Keep the witness's exact comparison, attribution of the city figures and crew report, call count and time window."
+        ]
+      }
+    },
+    "later-business.md": {
+      "group": "later",
+      "sha256": "38eca66b6e50d01c5464d2edf39d2c9bb964ff48b8168debc52c15d56e84bb37",
+      "profile": "business",
+      "text": "Please send me your branch’s final head count by noon Thursday. We need it in order to reserve seats on the last ferry. If a driver is staying overnight, leave them off the list. I’ll send the revised list to the terminal once I get it from them.\n",
+      "intent": "Ask branch leads for ferry passenger counts and make the handoff to the terminal clear.",
+      "expected_edits": [
+        "Shorten in order to to to.",
+        "Query who supplies the revised list and whether branch leads need to send names as well as a count."
+      ],
+      "protect": [
+        "Preserve noon Thursday and the exclusion of drivers staying overnight.",
+        "Do not guess who supplies the list.",
+        "Keep the direct, conversational tone and singular them for a driver."
+      ],
+      "independent_inventory": {
+        "issues": [
+          "The writer requests a head count but later expects a revised list. The recipient cannot tell which deliverable is due.",
+          "The final 'them' has no clear source for the list. The only named third party is a driver being excluded.",
+          "'In order to' adds words to a simple purpose statement."
+        ],
+        "intentional": [
+          "Keep the direct deadline, ferry rationale and overnight-driver exclusion. Singular 'them' clearly refers to the driver in the exclusion sentence."
+        ]
+      }
+    }
+  }
+}

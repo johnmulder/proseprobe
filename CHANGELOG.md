@@ -7,13 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 0.1.0 - Unreleased
 
-### Changed
-
-- V001 preserves additional explicit literal and technical constructions and
-  omits six potentially meaning-changing synonym suggestions.
-- Agent integration guidance now defines an advisory review with intentional
-  and uncertain dispositions, paragraph-level edit reasons, and a stopping rule.
-
 ### Added
 
 - Experimental C010 explicit return-documentation conflicts and opt-in M012
@@ -64,6 +57,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- V001 preserves additional explicit literal and technical constructions and
+  omits six potentially meaning-changing synonym suggestions.
+- Agent integration guidance now defines an advisory review with intentional
+  and uncertain dispositions, paragraph-level edit reasons, and a stopping rule.
+
 - Limited C004 executable placeholders to a finite set of complete literal
   messages; specific rejection instructions no longer qualify. Bare comment
   markers now highlight the marker token without comment syntax or punctuation.
@@ -104,6 +102,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Expanded rule metadata, help output, and effective-configuration reporting.
 
 ### Fixed
+
+- Markdown fences and raw HTML no longer hide later prose through nested
+  syntax. Phrase checks respect masked code and real word boundaries.
+- Baselines and evaluation use scanner line boundaries. File changes or read
+  failures during baseline comparison stop the scan before a write.
+- Directory discovery skips matching folders and reports unreadable files.
+  Watch retries failed batches and keeps the original exclusion roots.
+- Malformed configuration and invalid UTF-8 input now return the documented
+  exit codes. Configuration display includes vocabulary and thresholds.
+- Mixed quote detection skips internal apostrophes. Vocabulary suggestions
+  preserve sentence-initial capitals and omit unsafe substitutions in recognized
+  contexts, including some quotations and technical terms.
 
 - Preserved V001 technical `key` occurrences in supported duplicate and record
   phrases, `key path`, and complete ASCII long-option names. Generic or ambiguous

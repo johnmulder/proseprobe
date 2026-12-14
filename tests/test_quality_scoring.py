@@ -55,11 +55,13 @@ def test_full_diagnostic_hash_is_order_independent_and_suggestion_bound() -> Non
     )
 
 
-def _bound_manifest(root: Path, *, reviewed: bool = True) -> Path:
+def _bound_manifest(
+    root: Path, *, reviewed: bool = True, text: str = "delve café\n"
+) -> Path:
     from benchmarks.evaluation_identity import rule_contract_snapshot
 
     source = root / "doc.md"
-    source.write_bytes("delve café\n".encode())
+    source.write_bytes(text.encode())
     binding = {
         "source_id": "fixture-1",
         "sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
@@ -649,6 +651,37 @@ def test_quality_report_records_runtime_identity_and_schema(
     assert report["schema_version"] == 3
     assert report["runtime"]["git"]["head"] == report["revision"]
     assert len(report["runtime"]["source_sha256"]) == 64
+
+
+@pytest.mark.parametrize("newline", ["\n", "\r\n", "\r"])
+@pytest.mark.parametrize("separator", [" ", "\u2028", "\u2029", "\f"])
+def test_bound_spans_follow_scanner_lines(
+    tmp_path: Path, newline: str, separator: str
+) -> None:
+    from benchmarks.quality_scoring import count_prose_words
+
+    source = f"one{separator}two{newline}Delve.{newline}"
+    manifest = _bound_manifest(tmp_path, text=source)
+    data = json.loads(manifest.read_text())
+    entry = data["files"]["doc.md"]
+    entry["reviewed_rules"] = []
+    entry["regions"] = [
+        {
+            "rules": ["V001"],
+            "status": "reviewed",
+            "line": 2,
+            "column": 1,
+            "end_column": 6,
+        }
+    ]
+    entry["expected"] = [{"rule_id": "V001", "line": 2, "column": 1, "end_column": 6}]
+    manifest.write_text(json.dumps(data))
+
+    annotations = load_annotations(manifest, tmp_path, {"V001"})
+    assert dict(annotations.verified_sources)["doc.md"] == source.encode()
+    [actual] = collect_findings(annotations, tmp_path)
+    assert (actual.line, actual.column, actual.end_column) == (2, 1, 6)
+    assert count_prose_words(annotations, tmp_path, {"V001"})["markdown"] == 1
 
 
 def test_expected_and_actual_endpoints_survive_collection(tmp_path: Path) -> None:

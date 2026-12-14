@@ -22,6 +22,8 @@ from benchmarks.quality_scoring import (
     _positive_int,
     _sha256,
     _text,
+    scanner_text,
+    source_lines,
 )
 from proseprobe.config import Config
 from proseprobe.core.linter import Linter
@@ -267,7 +269,7 @@ def load_gate_record(
             raise AnnotationError(
                 f"{context}: false positives require a full source span and no expected label"
             )
-        lines = (root / row["path"]).read_bytes().decode("utf-8").splitlines()
+        lines = source_lines(scanner_text((root / row["path"]).read_bytes()))
         location = {"line": row["line"], "column": row["column"]} | {
             key: row[key] for key in ("end_line", "end_column") if row[key] is not None
         }
@@ -324,7 +326,7 @@ def require_complete_review(
             continue
         relative = path.resolve().relative_to(root.resolve()).as_posix()
         source_bytes = verified[relative] if relative in verified else path.read_bytes()
-        lines = source_bytes.decode("utf-8").splitlines()
+        lines = source_lines(scanner_text(source_bytes))
         end = (len(lines), len(lines[-1]) + 1) if lines else (1, 1)
         for rule in rules:
             if not linter._rule_enabled(rule, path):

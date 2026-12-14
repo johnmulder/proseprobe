@@ -824,3 +824,24 @@ def test_literal_vocabulary_advice_obeys_the_effective_scan_policy(
         [finding] = linter.check_content(unsupported, path)
         assert finding.rule_id == "V001"
         assert finding.suggestion is None
+
+
+@pytest.mark.parametrize("content", [b"Delve.", b"\xff"])
+def test_directory_named_like_markdown_never_obscures_child(
+    tmp_path: Path, content: bytes
+) -> None:
+    from proseprobe.core.linter import LintReadError
+
+    child = tmp_path / "docs.md" / "a.md"
+    child.parent.mkdir()
+    child.write_bytes(content)
+    linter = Linter(Config())
+    linter.register_rule(AIVocabularyRule())
+    if content == b"\xff":
+        with pytest.raises(LintReadError) as exc:
+            linter.check([tmp_path])
+        assert exc.value.path == child
+    else:
+        result = linter.check([tmp_path])
+        assert result.files_checked == 1
+        assert list(result.issues_by_file) == [child]

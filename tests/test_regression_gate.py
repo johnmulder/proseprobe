@@ -21,11 +21,11 @@ from benchmarks.rule_quality import prepare_evaluation_scan
 from proseprobe.config import Config
 
 
-def _inputs(root: Path):
+def _inputs(root: Path, text: str = "delve\nplain\n"):
     from benchmarks.regression_gate import policy_identity
 
     source = root / "doc.md"
-    source.write_text("delve\nplain\n")
+    source.write_bytes(text.encode())
     manifest = root / "annotations.json"
     manifest.write_text(
         json.dumps(
@@ -81,12 +81,15 @@ def _inputs(root: Path):
     return annotations, config, linter, rules, manifest, path, record
 
 
+@pytest.mark.parametrize("text", ["delve\nplain\n", "delve\u2028x\r\nplain"])
 def test_known_mismatch_record_is_validated_against_sources_policy_and_contracts(
-    tmp_path: Path,
+    tmp_path: Path, text: str
 ) -> None:
     from benchmarks.regression_gate import load_gate_record
 
-    annotations, config, _linter, rules, manifest, path, record = _inputs(tmp_path)
+    annotations, config, _linter, rules, manifest, path, record = _inputs(
+        tmp_path, text
+    )
     assert (
         load_gate_record(
             path, annotations, manifest, tmp_path, "production", config, rules
@@ -257,11 +260,16 @@ def test_bound_gate_coverage_excludes_disabled_rules_and_accepts_clean_complete_
     require_complete_review(bound, tmp_path, linter, rules, "source-bound-v3")
 
 
-def test_complete_explicit_region_can_supply_strict_coverage(tmp_path: Path) -> None:
+@pytest.mark.parametrize("text", ["delve\nplain\n", "delve\u2029x\rplain\r"])
+def test_complete_explicit_region_can_supply_strict_coverage(
+    tmp_path: Path, text: str
+) -> None:
     from benchmarks.quality_scoring import ReviewScope, SourceSpan
     from benchmarks.regression_gate import require_complete_review
 
-    annotations, _config, linter, rules, _manifest, _path, _record = _inputs(tmp_path)
+    annotations, _config, linter, rules, _manifest, _path, _record = _inputs(
+        tmp_path, text
+    )
     bound = replace(
         annotations,
         source_binding="sha256-utf8",

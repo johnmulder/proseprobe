@@ -41,6 +41,7 @@ from benchmarks.quality_scoring import (
     metric_summary,
     prose_context,
     reviewed_coverage,
+    scanner_text,
     score_breakdowns,
     score_findings,
     total_metrics,
@@ -317,7 +318,7 @@ def collect_findings(
                     source_path=native_root.resolve() / native_path,
                 )
             else:
-                issues = linter.check_content(source_bytes.decode("utf-8"), path)
+                issues = linter.check_content(scanner_text(source_bytes), path)
             if issues:
                 issues_by_file[path] = issues
     else:
@@ -330,7 +331,7 @@ def collect_findings(
     for path, issues in results.items():
         relative_path = path.resolve().relative_to(resolved_root).as_posix()
         source = (
-            verified[relative_path].decode("utf-8")
+            scanner_text(verified[relative_path])
             if verified
             else path.read_text(encoding="utf-8")
         )

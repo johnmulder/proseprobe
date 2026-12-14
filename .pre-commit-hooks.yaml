@@ -3,7 +3,7 @@
 #
 # repos:
 #   - repo: https://github.com/johnmulder/proseprobe
-#     rev: v0.1.0
+#     rev: a6cec0634952815ef770e0c857c16dedfc54832e  # Pinned commit from main
 #     hooks:
 #       - id: proseprobe
 #

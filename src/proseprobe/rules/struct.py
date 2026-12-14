@@ -30,11 +30,16 @@ from proseprobe.parsers.markdown import (
 )
 from proseprobe.parsers.prose import (
     ProseSentence,
+    iter_prose_block_lines,
     iter_prose_blocks,
     iter_prose_scopes,
     iter_prose_sentences,
+    matches_source_line,
 )
-from proseprobe.rules._phrases import longest_literal_phrase_issues
+from proseprobe.rules._phrases import (
+    iter_prose_regex_matches,
+    longest_literal_phrase_issues,
+)
 from proseprobe.rules.base import Confidence, Issue, Rule, Severity
 
 
@@ -66,6 +71,8 @@ class RuleOfThreeRule(Rule):
             for line_num, line in block.lines:
                 for pattern in RULE_OF_THREE_PATTERNS:
                     for match in re.finditer(pattern, line, re.IGNORECASE):
+                        if not matches_source_line(content, line_num, match):
+                            continue
                         triads_found.append(
                             (
                                 line_num,
@@ -104,7 +111,7 @@ class NegativeParallelismRule(Rule):
     def check(self, content: str, filename: str) -> list[Issue]:
         """Check for negative parallelism."""
         issues: list[Issue] = []
-        for line_num, line in self.iter_lines(content, filename):
+        for line_num, line in iter_prose_block_lines(content, filename):
             for pattern in NEGATIVE_PARALLELISM_PATTERNS:
                 match = re.search(pattern, line, re.IGNORECASE)
                 if match:
@@ -135,7 +142,7 @@ class ChallengeConclusionsRule(Rule):
     def check(self, content: str, filename: str) -> list[Issue]:
         """Check for challenge conclusions."""
         issues: list[Issue] = []
-        for line_num, line in self.iter_lines(content, filename):
+        for line_num, line in iter_prose_block_lines(content, filename):
             for pattern in CHALLENGE_CONCLUSION_PATTERNS:
                 match = re.search(pattern, line, re.IGNORECASE)
                 if match:
@@ -259,10 +266,11 @@ class SuperficialAnalysisRule(Rule):
     def check(self, content: str, filename: str) -> list[Issue]:
         """Check for superficial analysis patterns."""
         issues: list[Issue] = []
-        for line_num, line in self.iter_lines(content, filename):
+        for line_num, line in iter_prose_block_lines(content, filename):
             for pattern in PARTICIPLE_CHAIN_PATTERNS:
-                match = re.search(pattern, line, re.IGNORECASE)
-                if match:
+                for match in re.finditer(pattern, line, re.IGNORECASE):
+                    if not matches_source_line(content, line_num, match):
+                        continue
                     issues.append(
                         Issue(
                             rule_id=self.id,
@@ -273,6 +281,7 @@ class SuperficialAnalysisRule(Rule):
                             severity=self.severity,
                         )
                     )
+                    break
 
         return issues
 
@@ -310,6 +319,8 @@ class FalseRangesRule(Rule):
         for line_num, line in self.iter_lines(content, filename):
             for pattern in self._patterns:
                 for match in re.finditer(pattern, line, re.IGNORECASE):
+                    if not matches_source_line(content, line_num, match):
+                        continue
                     word1 = match.group(1).lower()
                     word2 = match.group(2).lower()
 
@@ -353,7 +364,7 @@ class DramaticCountdownRule(Rule):
     def check(self, content: str, filename: str) -> list[Issue]:
         """Check for dramatic countdown patterns."""
         issues: list[Issue] = []
-        for line_num, line in self.iter_lines(content, filename):
+        for line_num, line in iter_prose_block_lines(content, filename):
             match = self._pattern.search(line)
             if match:
                 issues.append(
@@ -387,7 +398,7 @@ class RhetoricalSelfAnswerRule(Rule):
     def check(self, content: str, filename: str) -> list[Issue]:
         """Check for rhetorical self-answers."""
         issues: list[Issue] = []
-        for line_num, line in self.iter_lines(content, filename):
+        for line_num, line in iter_prose_block_lines(content, filename):
             for match in self._pattern.finditer(line):
                 answer = match.group(2)
                 # Only flag if the answer is short (< 8 words) — fragment
@@ -916,6 +927,7 @@ class CitationNameDroppingRule(Rule):
     description = "Detects 3+ consecutive 'Author (Year) verb' sentences"
     severity = Severity.INFO
     config_key = "thresholds.citation_name_drop"
+    _OPENER = re.compile("^" + CITATION_NAME_DROP_PATTERN)
     applies_to: ClassVar[set[str]] = {"markdown", "python"}
     content_scope = "prose"
 
@@ -948,7 +960,12 @@ class CitationNameDroppingRule(Rule):
         for _scope, group in groupby(records, key=lambda sentence: sentence.scope_id):
             run: list[ProseSentence] = []
             for sentence in group:
-                if re.match(CITATION_NAME_DROP_PATTERN, sentence.text):
+                if next(
+                    iter_prose_regex_matches(
+                        sentence, sentence.source_text(content), filename, self._OPENER
+                    ),
+                    None,
+                ):
                     run.append(sentence)
                     continue
                 flush(run)
@@ -1079,7 +1096,7 @@ class SlideDeckFragmentRule(Rule):
     def check(self, content: str, filename: str) -> list[Issue]:
         """Check for verbless, buzzword-heavy slide-deck fragments."""
         issues: list[Issue] = []
-        for line_num, line in self.iter_lines(content, filename):
+        for line_num, line in iter_prose_block_lines(content, filename):
             stripped = line.strip()
             start = len(line) - len(line.lstrip())
             end = len(line.rstrip())

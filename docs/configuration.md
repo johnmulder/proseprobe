@@ -118,6 +118,7 @@ findings or select M011 with an appropriate severity override. A severity
 override alone cannot enable a renderer that remains off.
 
 ```toml
+[tool.proseprobe]
 markdown_anchor_style = "github"
 minimum_severity = "info"
 select = ["M011"]
@@ -138,8 +139,13 @@ include = ["*.md", "*.mdx", "*.markdown", "*.py"]
 exclude = ["venv/**", ".venv/**", "node_modules/**", ".git/**"]
 ```
 
-`include` controls files discovered from directory arguments. An explicitly
+`include` requires nonblank glob patterns relative to the scan root.
+Use `**` as a whole path component, as in `docs/**/*.md`. A pattern
+containing a NUL character is invalid.
+The setting controls files discovered from directory arguments. An explicitly
 named file bypasses `include` and `.gitignore`, but still respects `exclude`.
+If a directory matches a file pattern, discovery skips the directory itself
+and still considers matching files inside it.
 
 `exclude` matches path components. `*`, `?`, and bracket expressions stay within
 one component; `**` matches zero or more components. A trailing `/` excludes a
@@ -177,7 +183,7 @@ Per-rule severity overrides use a nested table:
 # Per-rule severity overrides
 [tool.proseprobe.severity]
 V001 = "error"      # Upgrade to error
-S002 = "info"       # Downgrade to info
+S003 = "info"       # Downgrade to info
 ```
 
 Override keys must be full rule IDs. The legacy scalar form
@@ -201,7 +207,13 @@ allowed = ["crucial", "comprehensive"]
 allowed_phrases = ["All notable changes", "Critical issue"]
 ```
 
+Vocabulary entries must contain at least one non-whitespace character.
+
 ### Confidence Filtering
+
+Confidence is a rule-specific heuristic for review. A high-confidence
+pattern can still be intentional, especially in a quotation. Verify the
+source before editing quoted language.
 
 ```toml
 [tool.proseprobe]
@@ -285,8 +297,11 @@ Only documented keys are accepted in the proseprobe configuration table and its
 nested vocabulary, threshold, and per-file-ignore tables. Rule IDs and category
 prefixes are normalized to uppercase; repeated references are collapsed.
 Unknown profiles, keys, or rule references stop scan commands with exit code 2.
-`--show-config` prints the effective normalized policy and the explicit or
-auto-discovered source path, or `default` when no file was loaded.
+`--show-config` prints the effective policy, including vocabulary and
+thresholds, and the explicit or discovered source path. It shows
+`default` when no file was loaded. Vocabulary lists use lowercase and
+omit duplicates. Allowed words take precedence over additional words.
+Baseline selection is separate. Pass `--baseline PATH` on the scan itself.
 
 ## Example Configuration
 
@@ -332,11 +347,13 @@ ignore = ["C001", "C002", "C003"]
 
 ## CLI Precedence
 
-CLI arguments override config file settings:
+The example configuration ignores `T001` and sets a warning threshold.
+`--select T001` overrides the global ignore. Add `--severity info` to see
+the rule's informational findings. A file containing
+`## Getting Started With The Project` produces a finding at column 4.
 
 ```bash
-# Config says ignore T001, but CLI enables it
-proseprobe check --select T001 .
+proseprobe check --select T001 --severity info .
 ```
 
 All scan commands use the resulting policy in this order:
@@ -354,8 +371,10 @@ All scan commands use the resulting policy in this order:
 Independent config overlays—global and per-file ignores, per-rule severity,
 file patterns, vocabulary, and thresholds—remain active under a CLI profile.
 
-This order makes one watch iteration report the same ordered findings as
-`check` when given the same paths and shared options.
+The first watch iteration uses the same scan roots and filters as `check`.
+Later iterations report only changed files. If a read or suppression error
+interrupts a batch, watch retries the entire batch on the next poll, even
+when only the file that caused the error changes.
 
 ## Baseline Lifecycle
 
@@ -384,8 +403,16 @@ severity, inline suppression, and confidence filters before comparing entries.
 All successful maintenance actions return 0 and print active, stale, new, and
 final entry counts.
 
+If a file with findings changes or becomes unreadable between the scan and
+the baseline comparison, the command reports the path and exits with code 3.
+The previous baseline stays intact. Rerun once the file is stable.
+
 Version 2 stores deterministic entries containing a repository-relative path,
 rule ID, normalized matched source, and a hash of limited same-line context.
+Baseline coordinates follow file scans. CRLF and CR become LF, while U+2028,
+U+2029 and form feed stay within a physical line. Earlier entries for files
+with these characters may point at the wrong text. Inspect stale and new
+counts with `baseline summary` before deciding whether to change a baseline.
 Concrete multiline findings include their complete matched source in the hash,
 so a changed continuation cannot match an accepted first token alone. Earlier
 first-token identities for multiline findings remain readable but become stale;
@@ -429,7 +456,7 @@ version 2 file and retains its existing overwrite behavior.
 | `--format` | `-f` | rules, explain | Metadata output format: text, json |
 | `--filename` | | check | Required virtual path and file type for standard input `-` |
 | `--generate-baseline` | | check | Generate baseline file from current issues |
-| `--interval` | `-n` | watch | Check interval in seconds |
+| `--interval` | `-n` | watch | Positive seconds within the platform timeout range |
 | `--no-clear` | | watch | Do not clear the screen between checks |
 
 Watch is text-only because its output is a continuous stream. For `check`,
@@ -442,6 +469,11 @@ recreated files are reconsidered. Changes that preserve both stamp fields and
 occur without an observed deletion remain outside this polling contract.
 
 ## Standard Input
+
+Both files and standard input use strict UTF-8 decoding. An invalid byte in
+the document produces exit 3. Invalid UTF-8 or a malformed table in a
+configuration file produces exit 2. Both errors go to stderr before any
+structured result is written.
 
 Lint one generated document without creating a temporary file:
 
@@ -456,11 +488,17 @@ current working directory.
 
 ## Output Formats
 
+These examples use the [README sample guide](../README.md#example-output)
+with no project configuration.
+
 ### Text (default)
 
+Run `proseprobe check --select T001,V001 --severity info docs/guide.md`.
+Text reports omit the medium-confidence label.
+
 ```
-docs/guide.md:15:5: V001 [high] [warning] Overused word: 'delve' → consider 'explore'
-docs/guide.md:23:1: S001 [info] Triadic pattern (rule of three): 'fast, safe, and clear'
+docs/guide.md:1:4: T001 [info] Title case heading (consider sentence case)
+docs/guide.md:3:5: V001 [high] [warning] Overused word: 'delve' → consider 'explore'
 
 Found 2 issue(s) (0 error, 1 warning, 1 info) in 1 file(s)
 Confidence: 1 high, 1 medium, 0 low
@@ -469,7 +507,7 @@ Confidence: 1 high, 1 medium, 0 low
 ### JSON
 
 ```bash
-proseprobe check --format json . > report.json
+proseprobe check --select V001 --format json docs/guide.md > report.json
 ```
 
 ```json
@@ -483,7 +521,7 @@ proseprobe check --format json . > report.json
         {
           "rule_id": "V001",
           "message": "Overused word: 'delve' → consider 'explore'",
-          "line": 15,
+          "line": 3,
           "column": 5,
           "end_line": null,
           "end_column": 10,
@@ -516,13 +554,13 @@ contract changes.
 Use JSON Lines for line-oriented subprocess and agent integrations:
 
 ```bash
-proseprobe check --format jsonl . > diagnostics.jsonl
+proseprobe check --select V001 --format jsonl docs/guide.md > diagnostics.jsonl
 ```
 
 Each line is one complete diagnostic object:
 
 ```json
-{"schema_version":1,"version":"0.1.0","path":"docs/guide.md","rule_id":"V001","message":"Overused word: 'delve' → consider 'explore'","line":15,"column":5,"end_line":null,"end_column":10,"severity":"warning","confidence":"high","suggestion":"explore"}
+{"schema_version":1,"version":"0.1.0","path":"docs/guide.md","rule_id":"V001","message":"Overused word: 'delve' → consider 'explore'","line":3,"column":5,"end_line":null,"end_column":10,"severity":"warning","confidence":"high","suggestion":"explore"}
 ```
 
 Records use the same `schema_version`, package `version`, diagnostic fields,
@@ -582,12 +620,15 @@ version changes only for incompatible contract changes.
 
 ## Exit Codes
 
+These codes apply to `check`. A warning hidden by `--quiet` still counts.
+Watch continues after failed batches and exits with 0 on Ctrl+C.
+
 | Code | Meaning |
 |------|---------|
 | `0` | No warning or error findings; info findings may still be reported |
-| `1` | Warning or error findings reported |
+| `1` | At least one warning or error after filtering |
 | `2` | Configuration or usage error |
-| `3` | An input file could not be read |
+| `3` | Document read or UTF-8 decoding failure, or source changed during baseline comparison |
 
 ## Pre-commit Integration
 
@@ -595,7 +636,7 @@ version changes only for incompatible contract changes.
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/johnmulder/proseprobe
-    rev: master  # Replace with a release tag when one is available.
+    rev: a6cec0634952815ef770e0c857c16dedfc54832e  # Pinned commit from main
     hooks:
       - id: proseprobe
         args: [--select, "V001,V002,M002,M003"]
@@ -621,7 +662,7 @@ jobs:
           python-version: '3.12'
       - run: >-
           python -m pip install
-          "proseprobe @ git+https://github.com/johnmulder/proseprobe.git"
+          "proseprobe @ git+https://github.com/johnmulder/proseprobe.git@a6cec0634952815ef770e0c857c16dedfc54832e"
       - run: proseprobe check --format sarif docs/ > results.sarif || test $? -eq 1
       - uses: github/codeql-action/upload-sarif@v4
         with:

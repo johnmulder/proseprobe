@@ -143,6 +143,9 @@ block by hand. The examples and guidance below remain hand-maintained.
 
 Detects overused and clichéd words that weaken writing.
 
+V001 matches whole words. A multiword expression cannot cross inline
+code, a link destination or a gap between Python prose regions.
+
 Built-in technical exceptions preserve only the matched word in recognized
 constructions: statistical significance, named `fundamental theorem` forms, typed or
 hash-table keys, and implementation in a recognized language or of a protocol
@@ -176,6 +179,21 @@ Generic uses of `implement` and `demonstrate` still receive review prompts,
 including when the surrounding subject is technical. A vocabulary match alone
 does not require an edit: preserve wording whose meaning or precision would be
 lost by the suggested alternative.
+
+At the start of a sentence, a capitalized match gets a capitalized suggestion.
+A comma between alternatives separates choices. Check each choice against the
+whole sentence. V001 keeps the prompt but omits a literal suggestion for
+`dynamic range`, `dynamic **dispatch**`, `filter bandwidth` and phrases such
+as `unrolled the tapestry`. V001 and the fixed phrase tables also withhold
+replacements inside recognized pairs of quotation marks within one prose block.
+A plural possessive inside single quotes can look like the closing mark.
+Nested and multi-paragraph quotations also need a source check.
+
+V001 withholds a suggestion at the start of a possible two-word name such
+as `Dynamic Press`. A headline can have the same capitalization. Literal
+suggestions also have limited checks for a conflicting article or auxiliary
+verb. For example, substituting `can` in `will have the ability to` would
+leave two modal verbs.
 
 Ordinary blockquotes remain linted. Preserve an exact quotation with an explicit
 line-scoped suppression when its wording must remain unchanged. Inflected
@@ -456,7 +474,9 @@ combinations; no separate grammar rule emits a duplicate finding.
 - "give consideration to" → "consider"
 
 Common present, past, and continuous inflections receive matching replacement
-forms. Decision compounds such as `decision tree`, `decision table`, and
+forms. When `of` follows `analysis` or `explanation`, V011 keeps the
+finding but withholds the suggestion. A direct substitution would leave a
+stray preposition. Decision compounds such as `decision tree`, `decision table`, and
 `decision boundary` are excluded.
 
 **Example (bad):**
@@ -1229,7 +1249,11 @@ The solution, which took months to develop, was finally ready and worked.
 
 ### T004: Quote Inconsistency
 
-Detects mixed curly and straight quote styles.
+Detects mixed curly and straight quote styles. T004 reports the first curly
+quotation mark once per document. It counts double quotes and pairs of single
+quotes within a prose block, including across soft line breaks. It skips
+apostrophes inside words. An elision and a possessive in the same paragraph
+can still look like a pair of single quotes.
 
 **Example (bad):**
 ```markdown
@@ -2429,6 +2453,10 @@ replacing the marker with final content but never rewrite the source.
 Detects fenced Markdown code blocks that reach end of file without a valid
 closing delimiter. Findings are high-confidence errors reported across the
 opening delimiter and suggest adding the matching fence.
+
+Fences inside complete leading front matter, HTML blocks, comments or MDX
+components are examples or data. They cannot open a code block. Likewise,
+an example tag inside a fence cannot hide prose after the closing fence.
 
 **Detected patterns:**
 - Opening fences of three or more backticks or tildes, indented by zero to

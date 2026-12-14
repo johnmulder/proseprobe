@@ -1196,3 +1196,90 @@ def test_unknown_mdx_component_keeps_existing_exclusion() -> None:
 def test_raw_html_close_remains_authoritative_after_comment_like_text(tag: str) -> None:
     source = f"<{tag}>\n<!--\n</{tag}>\nVisible."
     assert MarkdownParser(source).get_prose_lines() == [(4, "Visible.")]
+
+
+@pytest.mark.parametrize(
+    ("opener", "closer"), [("<!--", "-->"), ("<script>", "</script>")]
+)
+@pytest.mark.parametrize("inside", ["Delve.", "```"])
+def test_outer_html_close_inside_literal_content_is_ignored(
+    opener: str, closer: str, inside: str
+) -> None:
+    source = f"<div>\n{opener}\n</div>\n{inside}\n{closer}\n</div>\nVisible."
+    parser = MarkdownParser(source)
+    assert parser.get_code_block_records() == []
+    assert parser.get_prose_lines() == [(7, "Visible.")]
+
+
+@pytest.mark.parametrize("filename", ["guide.md", "guide.mdx"])
+@pytest.mark.parametrize("fence", ["```", "~~~"])
+@pytest.mark.parametrize("tag", ["<Widget>", "<Widget/>"])
+def test_fenced_component_keeps_later_diagnostic_spans(
+    filename: str, fence: str, tag: str
+) -> None:
+    from proseprobe.rules.vocab import AIVocabularyRule, CollaborativePhrasesRule
+
+    source = f"{fence}xml\n{tag}\n{fence}\n\nI hope this helps.\n\nDelve deeper."
+    [chat] = CollaborativePhrasesRule().check(source, filename)
+    [word] = AIVocabularyRule().check(source, filename)
+    assert (chat.line, chat.column, chat.end_column) == (5, 1, 18)
+    assert (word.line, word.column, word.end_column) == (7, 1, 6)
+
+
+@pytest.mark.parametrize(
+    ("opener", "closer"),
+    [
+        ("<pre>", "</pre>"),
+        ("<script>", "</script>"),
+        ("<style>", "</style>"),
+        ("<textarea>", "</textarea>"),
+        ("<!--", "-->"),
+        ("---", "---"),
+        ("+++", "+++"),
+        ("<Card>", "</Card>"),
+        ("<div>", "</div>"),
+    ],
+)
+@pytest.mark.parametrize("prefix", ["", "> "])
+def test_delimiters_inside_opaque_blocks_do_not_hide_following_prose(
+    opener: str, closer: str, prefix: str
+) -> None:
+    # Front matter delimiters always start in column one.
+    outer = "" if opener in {"---", "+++"} else prefix
+    source = (
+        f"{outer}{opener}\n{prefix}<Widget>\n{prefix}~~~\n"
+        f"{outer}{closer}\n{prefix}Visible."
+    )
+    parser = MarkdownParser(source)
+    assert parser.get_code_block_records() == []
+    assert parser.get_prose_lines() == [(5, " " * len(prefix) + "Visible.")]
+
+
+@pytest.mark.parametrize(
+    "first",
+    [
+        "get_prose_lines",
+        "get_code_block_records",
+        "get_headings",
+        "get_links",
+        "get_references",
+        "get_inline_suppressions",
+    ],
+)
+def test_markdown_block_masks_are_independent_of_accessor_order(first: str) -> None:
+    source = (
+        "<pre>\n```\n# Hidden\n[bad](bad.md)\n[bad]: bad.md\n"
+        "<!-- proseprobe-ignore-next-line XXXX -->\n</pre>\n"
+        "# Visible\n[good](good.md)\n[ref]: good.md\n"
+        "<!-- proseprobe-ignore-next-line V001 -->\nDelve deeper.\n"
+        "> ```xml\n> <Widget>\nBody."
+    )
+    parser = MarkdownParser(source)
+    getattr(parser, first)()
+    [block] = parser.get_code_block_records()
+    assert (block.start_line, block.end_line, block.closed) == (13, 14, False)
+    assert [item.start_line for item in parser.get_headings()] == [8]
+    assert [item.line for item in parser.get_links()] == [9, 10]
+    assert [item.line for item in parser.get_references()] == [10]
+    assert parser.get_inline_suppressions() == [(11, 12, "V001")]
+    assert [line for line, _ in parser.get_prose_lines()] == [8, 9, 10, 12, 15]

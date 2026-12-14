@@ -3,16 +3,24 @@
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import sys
 import time
+from dataclasses import asdict
 from pathlib import Path
+from threading import TIMEOUT_MAX
 from typing import TYPE_CHECKING
 
 from proseprobe import __version__
 from proseprobe._ansi import clear_screen, style, table
 from proseprobe.config import ConfigError, load_config
-from proseprobe.core.baseline import Baseline, filter_new_issues, resolve_workspace
+from proseprobe.core.baseline import (
+    Baseline,
+    filter_new_issues,
+    read_baseline_source,
+    resolve_workspace,
+)
 from proseprobe.core.linter import Linter, LintReadError, LintResults
 from proseprobe.core.policy import filter_by_confidence, prepare_scan
 from proseprobe.core.reporter import JSON_SCHEMA_VERSION
@@ -81,10 +89,7 @@ def _apply_baseline(
     if args.generate_baseline:
         generated = Baseline(Path(args.baseline) if args.baseline else None)
         for file_path, issues in results.items():
-            try:
-                content = file_path.read_text(encoding="utf-8")
-            except (OSError, UnicodeDecodeError) as exc:
-                raise LintReadError(file_path, str(exc)) from exc
+            content = read_baseline_source(file_path, lint_results.source_hashes)
             for issue in issues:
                 generated.add_issue(issue, file_path, content, workspace)
         generated.save()
@@ -98,7 +103,9 @@ def _apply_baseline(
         return lint_results
 
     original_count = sum(len(issues) for issues in results.values())
-    filtered = filter_new_issues(results, baseline, workspace)
+    filtered = filter_new_issues(
+        results, baseline, workspace, source_hashes=lint_results.source_hashes
+    )
     new_count = sum(len(issues) for issues in filtered.values())
     if not args.quiet and args.verbose:
         print(
@@ -132,9 +139,16 @@ def _scan_paths(
     config: Config,
 ) -> LintResults:
     """Scan paths and apply all non-baseline filters."""
-    lint_results = linter.check(paths)
+    verify = args.command == "baseline" or bool(args.baseline or args.generate_baseline)
+    # Watch has already discovered the batch against the original scan roots.
+    scan = linter.check_discovered if args.command == "watch" else linter.check
+    lint_results = scan(paths, verify_sources=verify)
     results = _filter_by_confidence(lint_results.issues_by_file, args, config)
-    return LintResults(results, files_checked=lint_results.files_checked)
+    return LintResults(
+        results,
+        files_checked=lint_results.files_checked,
+        source_hashes=lint_results.source_hashes,
+    )
 
 
 def _scan_content(
@@ -179,6 +193,17 @@ def _output_results(
         print(output, end="" if args.format == "jsonl" else "\n")
 
     return 1 if _has_failing_issue(lint_results.issues_by_file) else 0
+
+
+def _read_stdin() -> str:
+    """Read strict UTF-8 with the same newline handling as file input."""
+    if isinstance(sys.stdin, io.TextIOWrapper):
+        text: str = sys.stdin.buffer.read().decode("utf-8")
+    else:
+        # Embedded callers may supply a text-only stream.
+        text = sys.stdin.read()
+        text.encode("utf-8")  # Reject surrogate escapes for invalid input bytes.
+    return text.replace("\r\n", "\n").replace("\r", "\n")
 
 
 def _cmd_check(args: argparse.Namespace) -> int:
@@ -228,12 +253,16 @@ def _cmd_check(args: argparse.Namespace) -> int:
         print(f"  Ignore: {config.ignore}")
         print(f"  Include patterns: {config.include}")
         print(f"  Exclude patterns: {config.exclude}")
-        config_severity = args.severity or config.severity
-        print(f"  Minimum severity: {config_severity}")
-        config_confidence = args.min_confidence or (
-            "medium" if args.hide_low else config.min_confidence
-        )
-        print(f"  Minimum confidence: {config_confidence}")
+        print(f"  Minimum severity: {config.severity}")
+        print(f"  Minimum confidence: {config.min_confidence}")
+        allowed = {word.lower() for word in config.vocabulary.allowed}
+        additional = {word.lower() for word in config.vocabulary.additional}
+        phrases = {phrase.lower() for phrase in config.vocabulary.allowed_phrases}
+        print(f"  vocabulary.allowed: {sorted(allowed)}")
+        print(f"  vocabulary.additional: {sorted(additional - allowed)}")
+        print(f"  vocabulary.allowed_phrases: {sorted(phrases)}")
+        for name, value in asdict(config.thresholds).items():
+            print(f"  thresholds.{name}: {value}")
         if config.severity_overrides:
             print(f"  Severity overrides: {config.severity_overrides}")
         if config.per_file_ignores:
@@ -247,7 +276,7 @@ def _cmd_check(args: argparse.Namespace) -> int:
 
     try:
         if stdin_requested:
-            content = sys.stdin.read()
+            content = _read_stdin()
             lint_results = _scan_content(
                 linter, content, Path(args.filename), args, config
             )
@@ -282,7 +311,11 @@ def _cmd_baseline(args: argparse.Namespace) -> int:
         if args.action != "create" and not baseline.load():
             raise ConfigError(baseline.baseline_path, "baseline file not found")
         lint_results = _scan_paths(linter, paths, args, config)
-        comparison = baseline.compare(lint_results.issues_by_file, workspace)
+        comparison = baseline.compare(
+            lint_results.issues_by_file,
+            workspace,
+            source_hashes=lint_results.source_hashes,
+        )
     except ConfigError as exc:
         print(f"Configuration error: {exc}", file=sys.stderr)
         return 2
@@ -463,20 +496,31 @@ def _changed_files(
     file_stamps: dict[Path, tuple[int, int]],
 ) -> list[Path]:
     """Return discovered files changed since the previous watch iteration."""
-    changed: list[Path] = []
+    changes: dict[Path, tuple[int, int]] = {}
     discovered = linter.discover_files(paths)
     for departed in file_stamps.keys() - set(discovered):
         del file_stamps[departed]
     for file in discovered:
         try:
             stat = file.stat()
-        except OSError:
+        except FileNotFoundError:
+            file_stamps.pop(file, None)
             continue
+        except OSError as exc:
+            raise LintReadError(file, str(exc)) from exc
         stamp = (stat.st_mtime_ns, stat.st_size)
         if file_stamps.get(file) != stamp:
-            file_stamps[file] = stamp
-            changed.append(file)
-    return changed
+            changes[file] = stamp
+    file_stamps.update(changes)
+    return list(changes)
+
+
+def _watch_interval(value: str) -> float:
+    """Reject intervals that spin or cannot be represented by the platform."""
+    seconds = float(value)
+    if not 0 < seconds <= TIMEOUT_MAX:
+        raise argparse.ArgumentTypeError(f"expected seconds in (0, {TIMEOUT_MAX}]")
+    return seconds
 
 
 def _cmd_watch(args: argparse.Namespace) -> int:
@@ -503,7 +547,11 @@ def _cmd_watch(args: argparse.Namespace) -> int:
 
     try:
         while True:
-            changed_files = _changed_files(linter, paths, file_stamps)
+            try:
+                changed_files = _changed_files(linter, paths, file_stamps)
+            except LintReadError as exc:
+                print(f"Could not read file: {exc}", file=sys.stderr)
+                changed_files = []
             if changed_files:
                 if not args.quiet and not args.no_clear:
                     clear_screen()
@@ -517,10 +565,16 @@ def _cmd_watch(args: argparse.Namespace) -> int:
                     baseline_results = _apply_baseline(
                         lint_results, args, baseline, workspace
                     )
-                except ConfigError as exc:
-                    print(f"Configuration error: {exc}", file=sys.stderr)
-                except LintReadError as exc:
-                    print(f"Could not read file: {exc}", file=sys.stderr)
+                except (ConfigError, LintReadError) as exc:
+                    # Only successful batches can retain their observed stamps.
+                    for file in changed_files:
+                        del file_stamps[file]
+                    label = (
+                        "Configuration error"
+                        if isinstance(exc, ConfigError)
+                        else "Could not read file"
+                    )
+                    print(f"{label}: {exc}", file=sys.stderr)
                 else:
                     if baseline_results is not None:
                         _output_results(baseline_results, args, rules=active_rules)
@@ -711,7 +765,11 @@ def _build_parser() -> argparse.ArgumentParser:
     p_watch.add_argument("paths", nargs="+", help="Files or directories to watch")
     _add_scan_options(p_watch)
     p_watch.add_argument(
-        "--interval", "-n", type=float, default=2.0, help="Check interval in seconds"
+        "--interval",
+        "-n",
+        type=_watch_interval,
+        default=2.0,
+        help="Positive check interval in seconds",
     )
     p_watch.add_argument(
         "--no-clear",

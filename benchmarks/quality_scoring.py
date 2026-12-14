@@ -19,6 +19,16 @@ if TYPE_CHECKING:
     from benchmarks.usefulness import UsefulnessRating
 
 
+def scanner_text(raw: bytes) -> str:
+    """Mirror the scanner's UTF-8 file reads without altering bound source bytes."""
+    return raw.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+
+
+def source_lines(text: str) -> list[str]:
+    """Index scanner text by LF only, excluding a phantom row after a final LF."""
+    return text.removesuffix("\n").split("\n") if text else []
+
+
 class AnnotationError(ValueError):
     """An annotation violates its schema or review contract."""
 
@@ -594,8 +604,8 @@ def load_annotations(
                 )
             source_identities[relative_path] = binding
             verified_sources.append((relative_path, source_bytes))
-        source_text = source_bytes.decode("utf-8")
-        lines = source_text.splitlines()
+        source_text = scanner_text(source_bytes)
+        lines = source_lines(source_text)
         if version == 3:
             assert review is not None
             ratings = load_usefulness(
@@ -1217,7 +1227,7 @@ def _reviewed_words(
     for path in annotations.files:
         relative = path.resolve().relative_to(repo_root.resolve()).as_posix()
         source = (
-            verified[relative].decode("utf-8")
+            scanner_text(verified[relative])
             if verified
             else path.read_text(encoding="utf-8")
         )

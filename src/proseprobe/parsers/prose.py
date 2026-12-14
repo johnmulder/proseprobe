@@ -1,6 +1,7 @@
 """Shared source-mapped prose blocks and parser dispatch."""
 
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from functools import lru_cache
 
@@ -11,6 +12,14 @@ InlineSuppression = tuple[int, int, str]
 def _source_lines(content: str) -> tuple[str, ...]:
     """Split original source once per recently checked document."""
     return tuple(content.split("\n"))
+
+
+def matches_source_line(content: str, line_num: int, match: re.Match[str]) -> bool:
+    """Reject a line-local prose match if it includes spaces masking source text."""
+    return (
+        match.group()
+        == _source_lines(content)[line_num - 1][match.start() : match.end()]
+    )
 
 
 @dataclass(frozen=True)
@@ -232,6 +241,12 @@ def iter_prose_blocks(content: str, filename: str) -> list[ProseBlock]:
     if current:
         blocks.append(ProseBlock("body", current[0][0], current[-1][0], tuple(current)))
     return blocks
+
+
+def iter_prose_block_lines(content: str, filename: str) -> Iterator[tuple[int, str]]:
+    """Keep same-line docstrings and comments separate for line-local phrases."""
+    for block in iter_prose_blocks(content, filename):
+        yield from block.lines
 
 
 def iter_prose_sentences(content: str, filename: str) -> list[ProseSentence]:

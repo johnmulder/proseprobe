@@ -191,3 +191,22 @@ def test_recursive_exclusions_coexist_with_gitignore_negation(tmp_path: Path) ->
     found = FileDiscovery(["*.md"], ["/docs/**"]).discover([tmp_path])
 
     assert set(found) == {files["keep.md"], files["nested/docs/keep.md"]}
+
+
+@pytest.mark.parametrize(
+    ("include", "nested"),
+    [
+        (["*.md"], "docs.md/a.md"),
+        (["docs/**/*", "*.md"], "docs/nested/a.md"),
+    ],
+)
+def test_discovery_filters_directories_but_keeps_matching_children(
+    tmp_path: Path, include: list[str], nested: str
+) -> None:
+    files = _write_files(tmp_path, ["explicit.txt", nested, "draft.md"])
+    discovery = FileDiscovery(include, ["/draft.md"])
+
+    assert discovery.discover([files["explicit.txt"], tmp_path]) == [
+        files["explicit.txt"],
+        files[nested],
+    ]

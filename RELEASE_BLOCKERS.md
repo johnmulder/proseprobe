@@ -1,6 +1,21 @@
 # Release status and blockers
 
-Last evaluated: 2026-10-25. ProseProbe 0.1.0 remains unpublished.
+ProseProbe 0.1.0 remains unpublished.
+
+## Candidate preparation on December 13, 2026
+
+The [implementation review](quality/reviews/2026-12-13-improvements/README.md)
+records the nine corrections and the limits of the editing comparison.
+At `9e2102f`, 4,259 tests and both regression gates passed locally.
+Offline wheel checks passed on Python 3.11, 3.12 and 3.13.
+The [installation guide](README.md#after-publication) separates the planned
+PyPI, pipx and tagged hook commands from the current source installation.
+
+The GitHub environment still requires review by `johnmulder` and allows
+only `v*` tags. It permits self-review and administrator bypass. The public
+PyPI project endpoint returned 404 and no GitHub releases or tags existed
+at this check. Repeat these checks at publication time. Only the private
+PyPI account can confirm the pending publisher.
 
 ## Verified source preparation
 
@@ -28,11 +43,10 @@ The private pending PyPI publisher has not been verified.
 
 ## Remaining release work
 
-- [ ] Finalize [`CHANGELOG.md`](CHANGELOG.md): replace the `0.1.0` `Unreleased`
-  marker with the ISO release date, add an empty `Unreleased` section, and review
-  the notes against the final diff. Update README installation guidance to the
-  intended PyPI, pipx, and `v0.1.0` pre-commit commands at the final release
-  candidate stage.
+- [ ] When the release date is set, replace the `0.1.0` `Unreleased` marker in
+  [the changelog](CHANGELOG.md) with the ISO date and add an empty `Unreleased`
+  section. Review the notes against the final diff. Update the README status
+  and installation guidance to match availability.
 - [ ] Freeze that final clean commit and confirm `main` matches
   `origin/main`. Repeat the commit-sensitive local checks and require the
   complete hosted CI matrix for the same final commit:
@@ -79,6 +93,6 @@ The private pending PyPI publisher has not been verified.
 
 Do not create `v0.1.0` or publish a GitHub release before the remaining gates
 pass for the audited commit. Publishing that GitHub release starts the PyPI
-workflow. It builds once, attaches the distributions, and waits for approval on
-the protected `pypi` environment. Approving that environment authorizes
-publication to PyPI.
+workflow. After the build, the GitHub attachment job and the protected PyPI
+job can run in parallel. The environment review applies only to the PyPI job.
+Approving it authorizes publication to PyPI.

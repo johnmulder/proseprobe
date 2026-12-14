@@ -1,0 +1,1607 @@
+{
+  "revision": "52cfd1a4ad3d9980ce8549553f7f661de9ad067d",
+  "source_tree": "256b0c30f3fe168f69f64bd12518bca9a4121ed3",
+  "start": "a6cec0634952815ef770e0c857c16dedfc54832e",
+  "hosted": {
+    "push": 0,
+    "pull_request": 0
+  },
+  "checkpoints": {
+    "1f31f90667ac651c68a527e72017734f9f435ac8": [
+      {
+        "command": ".venv/bin/python -m pytest tests/test_parsers/test_markdown.py tests/test_rules/test_markup.py",
+        "exit": 0,
+        "seconds": 0.4,
+        "tests": 312
+      },
+      {
+        "command": "make check",
+        "exit": 0,
+        "seconds": 29.4,
+        "tests": 4070
+      },
+      {
+        "command": "make rule-quality-regression",
+        "exit": 0,
+        "seconds": 0.9
+      },
+      {
+        "command": "make doc-audit spec-verify dogfood",
+        "exit": 0,
+        "seconds": 1.8
+      }
+    ],
+    "d97a25ee5fe28cff8c7f6c2fdc284347323dad66": [
+      {
+        "command": ".venv/bin/python -m pytest tests/test_source_predicate_integration.py tests/test_rules/test_vocab.py tests/test_v001_key_source_mapping.py",
+        "exit": 0,
+        "seconds": 0.7,
+        "tests": 704
+      },
+      {
+        "command": "make check",
+        "exit": 0,
+        "seconds": 27.5,
+        "tests": 4080
+      },
+      {
+        "command": "make rule-quality-regression",
+        "exit": 0,
+        "seconds": 0.9
+      },
+      {
+        "command": "make doc-audit spec-verify dogfood",
+        "exit": 0,
+        "seconds": 1.7
+      }
+    ],
+    "a42084dd9b9f12a8437eff2cd2238ac900278bce": [
+      {
+        "command": ".venv/bin/python -m pytest tests/test_source_predicate_integration.py tests/test_rules/ tests/test_parsers/test_prose.py",
+        "exit": 0,
+        "seconds": 1.2,
+        "tests": 2193
+      },
+      {
+        "command": "make check",
+        "exit": 0,
+        "seconds": 27.7,
+        "tests": 4102
+      },
+      {
+        "command": "make rule-quality-regression",
+        "exit": 0,
+        "seconds": 0.9
+      }
+    ],
+    "0d32471b056514e6cb82943e2657d4c192e56d57": [
+      {
+        "command": ".venv/bin/python -m pytest tests/test_baseline.py tests/test_cli.py -k baseline",
+        "exit": 0,
+        "seconds": 0.5
+      },
+      {
+        "command": "make check",
+        "exit": 0,
+        "seconds": 28.0,
+        "tests": 4109
+      },
+      {
+        "command": "make rule-quality-regression",
+        "exit": 0,
+        "seconds": 0.9
+      },
+      {
+        "command": "make doc-audit spec-verify dogfood",
+        "exit": 0,
+        "seconds": 1.8
+      }
+    ],
+    "df1d82ccfb320936212a6901806b5eb4b1363ad8": [
+      {
+        "command": ".venv/bin/python -m pytest tests/test_baseline.py tests/test_cli.py tests/test_linter.py",
+        "exit": 0,
+        "seconds": 2.3,
+        "tests": 311
+      },
+      {
+        "command": "make check",
+        "exit": 0,
+        "seconds": 30.7,
+        "tests": 4133
+      },
+      {
+        "command": "make rule-quality-regression",
+        "exit": 0,
+        "seconds": 0.9
+      },
+      {
+        "command": "make doc-audit spec-verify dogfood",
+        "exit": 0,
+        "seconds": 1.9
+      }
+    ],
+    "ed66e03474fa8fa88ff98a13e80866108612bf56": [
+      {
+        "command": ".venv/bin/python -m pytest tests/test_quality_scoring.py tests/test_paired_quality.py tests/test_regression_gate.py tests/test_review_context.py tests/test_review_readings.py",
+        "exit": 0,
+        "seconds": 6.0,
+        "tests": 284
+      },
+      {
+        "command": "make check",
+        "exit": 0,
+        "seconds": 30.1,
+        "tests": 4150
+      },
+      {
+        "command": "make rule-quality-regression",
+        "exit": 0,
+        "seconds": 0.9
+      },
+      {
+        "command": "make doc-audit spec-verify dogfood",
+        "exit": 0,
+        "seconds": 1.8
+      }
+    ],
+    "27b8a2bc39167c9d02212fae94419090a8efaf02": [
+      {
+        "command": ".venv/bin/python -m pytest tests/test_discovery_exclusions.py tests/test_linter.py",
+        "exit": 0,
+        "seconds": 1.5,
+        "tests": 77
+      },
+      {
+        "command": "make check",
+        "exit": 0,
+        "seconds": 29.2,
+        "tests": 4154
+      },
+      {
+        "command": "make rule-quality-regression",
+        "exit": 0,
+        "seconds": 0.9
+      },
+      {
+        "command": "make doc-audit spec-verify dogfood",
+        "exit": 0,
+        "seconds": 1.9
+      }
+    ],
+    "d379bcd7e12523118cb7a84ff0695db0c1c27ad2": [
+      {
+        "command": ".venv/bin/python -m pytest tests/test_cli.py tests/test_linter.py tests/test_discovery_exclusions.py",
+        "exit": 0,
+        "seconds": 2.4,
+        "tests": 306
+      },
+      {
+        "command": "make check",
+        "exit": 0,
+        "seconds": 30.0,
+        "tests": 4163
+      },
+      {
+        "command": "make rule-quality-regression",
+        "exit": 0,
+        "seconds": 0.9
+      },
+      {
+        "command": "make doc-audit spec-verify dogfood",
+        "exit": 0,
+        "seconds": 1.8
+      }
+    ],
+    "cdf40d65bb18193b837926b3457f4c59fec91586": [
+      {
+        "command": ".venv/bin/python -m pytest tests/test_parsers/test_markdown.py tests/test_rules/test_markup.py",
+        "exit": 0,
+        "seconds": 0.4,
+        "tests": 316
+      },
+      {
+        "command": "make check",
+        "exit": 0,
+        "seconds": 30.0,
+        "tests": 4167
+      },
+      {
+        "command": "make rule-quality-regression",
+        "exit": 0,
+        "seconds": 0.9
+      }
+    ],
+    "193d055d0947dcca8ec4a7fbac80a9ffd27c7270": [
+      {
+        "command": ".venv/bin/python -m pytest tests/test_source_predicate_integration.py tests/test_rules/test_struct.py",
+        "exit": 0,
+        "seconds": 1.1,
+        "tests": 324
+      },
+      {
+        "command": "make check",
+        "exit": 0,
+        "seconds": 30.2,
+        "tests": 4169
+      },
+      {
+        "command": "make rule-quality-regression",
+        "exit": 0,
+        "seconds": 0.9
+      }
+    ],
+    "59c4f02c4a3eadd51b1678787aef5fd403ff8bc3": [
+      {
+        "command": ".venv/bin/python -m pytest tests/test_cli.py tests/test_config.py tests/test_discovery_exclusions.py",
+        "exit": 0,
+        "seconds": 1.9,
+        "tests": 372
+      },
+      {
+        "command": "make check",
+        "exit": 0,
+        "seconds": 29.3,
+        "tests": 4182
+      },
+      {
+        "command": "make rule-quality-regression",
+        "exit": 0,
+        "seconds": 0.9
+      },
+      {
+        "command": "make doc-audit spec-verify dogfood",
+        "exit": 0,
+        "seconds": 1.8
+      }
+    ],
+    "48fc5586d3448eb13089e3bb96be7867c0d959f0": [
+      {
+        "command": ".venv/bin/python -m pytest tests/test_cli.py tests/test_config.py tests/test_profiles.py",
+        "exit": 0,
+        "seconds": 2.7,
+        "tests": 359
+      },
+      {
+        "command": "make check",
+        "exit": 0,
+        "seconds": 31.6,
+        "tests": 4184
+      },
+      {
+        "command": "make rule-quality-regression",
+        "exit": 0,
+        "seconds": 0.9
+      },
+      {
+        "command": "make doc-audit spec-verify dogfood",
+        "exit": 0,
+        "seconds": 1.8
+      }
+    ],
+    "96b2cbda1615926607a464da6ff4cdacd1640457": [
+      {
+        "command": ".venv/bin/python -m pytest tests/test_property.py tests/test_cli.py tests/test_reporter.py",
+        "exit": 0,
+        "seconds": 3.2,
+        "tests": 544
+      },
+      {
+        "command": "make check",
+        "exit": 0,
+        "seconds": 30.2,
+        "tests": 4193
+      },
+      {
+        "command": "make rule-quality-regression",
+        "exit": 0,
+        "seconds": 1.0
+      },
+      {
+        "command": "make doc-audit spec-verify dogfood",
+        "exit": 0,
+        "seconds": 1.9
+      }
+    ],
+    "e03dcf509ef87cf036b79c468fd76470574aabca": [
+      {
+        "command": ".venv/bin/python -m pytest tests/test_config.py tests/test_cli.py tests/test_discovery_exclusions.py tests/test_linter.py",
+        "exit": 0,
+        "seconds": 2.5,
+        "tests": 450
+      },
+      {
+        "command": "make check",
+        "exit": 0,
+        "seconds": 31.2,
+        "tests": 4204
+      },
+      {
+        "command": "make rule-quality-regression",
+        "exit": 0,
+        "seconds": 1.0
+      },
+      {
+        "command": "make doc-audit spec-verify dogfood",
+        "exit": 0,
+        "seconds": 1.9
+      }
+    ],
+    "7e4abfc2dd558e90ec7ad7861cf63025132243d3": [
+      {
+        "command": ".venv/bin/python -m pytest tests/test_rules/test_style.py tests/test_rule_docs.py tests/test_profiles.py",
+        "exit": 0,
+        "seconds": 0.6,
+        "tests": 248
+      },
+      {
+        "command": ".venv/bin/python -m proseprobe check --format jsonl --baseline .proseprobe-baseline.json docs/rules.md",
+        "exit": 0,
+        "seconds": 0.3
+      },
+      {
+        "command": "make check",
+        "exit": 0,
+        "seconds": 30.3,
+        "tests": 4220
+      },
+      {
+        "command": "make rule-quality-regression",
+        "exit": 0,
+        "seconds": 0.9
+      },
+      {
+        "command": "make doc-audit spec-verify dogfood",
+        "exit": 0,
+        "seconds": 1.9
+      }
+    ],
+    "14009d46cdb3266d8967c8f69ab15539dc84e958": [
+      {
+        "command": ".venv/bin/python -m pytest tests/test_rules/test_vocab.py tests/test_baseline.py tests/test_cli.py tests/test_rule_docs.py",
+        "exit": 0,
+        "seconds": 2.7,
+        "tests": 1026
+      },
+      {
+        "command": ".venv/bin/python -m proseprobe check --format jsonl --baseline .proseprobe-baseline.json docs/rules.md",
+        "exit": 0,
+        "seconds": 0.3
+      },
+      {
+        "command": "make check",
+        "exit": 0,
+        "seconds": 29.5,
+        "tests": 4247
+      },
+      {
+        "command": "make rule-quality-regression",
+        "exit": 0,
+        "seconds": 0.9
+      },
+      {
+        "command": "make doc-audit spec-verify dogfood",
+        "exit": 0,
+        "seconds": 1.8
+      }
+    ],
+    "04b84de54d717a579ea912bc553b15f53ff1e5d3": [
+      {
+        "command": ".venv/bin/python -m pytest tests/test_rules/test_vocab.py tests/test_rules/test_style.py tests/test_rule_docs.py tests/test_cli.py tests/test_baseline.py",
+        "exit": 0,
+        "seconds": 2.8,
+        "tests": 1170
+      },
+      {
+        "command": ".venv/bin/python -m proseprobe check --format jsonl --baseline .proseprobe-baseline.json docs/rules.md",
+        "exit": 0,
+        "seconds": 0.3
+      },
+      {
+        "command": "make check",
+        "exit": 0,
+        "seconds": 31.8,
+        "tests": 4259
+      },
+      {
+        "command": "make rule-quality-regression",
+        "exit": 0,
+        "seconds": 0.9
+      },
+      {
+        "command": "make doc-audit spec-verify dogfood",
+        "exit": 0,
+        "seconds": 1.9
+      }
+    ],
+    "52cfd1a4ad3d9980ce8549553f7f661de9ad067d": [
+      {
+        "command": ".venv/bin/python temporary CLI example verification (42 commands)",
+        "exit": 0,
+        "seconds": 3.3
+      },
+      {
+        "command": ".venv/bin/python -m pytest tests/test_rule_docs.py tests/test_profiles.py tests/test_rule_metadata.py tests/test_project_metadata.py",
+        "exit": 0,
+        "seconds": 1.1,
+        "tests": 185
+      },
+      {
+        "command": ".venv/bin/python -m proseprobe check --format jsonl --baseline .proseprobe-baseline.json README.md SPEC.md docs/configuration.md docs/agent-integration.md CHANGELOG.md docs/rules.md quality/README.md",
+        "exit": 0,
+        "seconds": 0.5
+      },
+      {
+        "command": ".venv/bin/pre-commit validate-manifest .pre-commit-hooks.yaml",
+        "exit": 0,
+        "seconds": 0.1
+      },
+      {
+        "command": "make check",
+        "exit": 0,
+        "seconds": 29.2,
+        "tests": 4259
+      },
+      {
+        "command": "make rule-quality-regression",
+        "exit": 0,
+        "seconds": 0.9
+      },
+      {
+        "command": "make doc-audit spec-verify dogfood",
+        "exit": 0,
+        "seconds": 1.8
+      }
+    ],
+    "055ef4a78b2761d9442b68417df5ea8801ad76b9": [
+      {
+        "command": ".venv/bin/python temporary CLI example verification (42 commands)",
+        "exit": 0,
+        "seconds": 3.4
+      },
+      {
+        "command": ".venv/bin/python -m pytest tests/test_rule_docs.py tests/test_profiles.py tests/test_rule_metadata.py tests/test_project_metadata.py",
+        "exit": 0,
+        "seconds": 0.4,
+        "tests": 185
+      },
+      {
+        "command": ".venv/bin/python -m proseprobe check --format jsonl --baseline .proseprobe-baseline.json README.md SPEC.md docs/configuration.md docs/agent-integration.md CHANGELOG.md docs/rules.md quality/README.md",
+        "exit": 0,
+        "seconds": 0.5
+      },
+      {
+        "command": ".venv/bin/pre-commit validate-manifest .pre-commit-hooks.yaml",
+        "exit": 0,
+        "seconds": 0.1
+      },
+      {
+        "command": "make check",
+        "exit": 0,
+        "seconds": 31.3,
+        "tests": 4259
+      },
+      {
+        "command": "make rule-quality-regression",
+        "exit": 0,
+        "seconds": 0.9
+      },
+      {
+        "command": "make doc-audit spec-verify dogfood",
+        "exit": 0,
+        "seconds": 1.9
+      }
+    ]
+  },
+  "editorial_rescan": {
+    "frozen": "2476ca12b2df193a767395ee0cba7241bdf512b3",
+    "identical_jsonl_and_exit": 45,
+    "total": 45
+  },
+  "replay": {
+    "stdin_changes": {
+      "fenced <Widget> md": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"d.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'delve' \\u2192 consider 'Explore'\", \"line\": 7, \"column\": 1, \"end_line\": null, \"end_column\": 6, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": \"Explore\"}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"d.md\", \"rule_id\": \"V002\", \"message\": \"Collaborative phrase: 'I hope this helps'\", \"line\": 5, \"column\": 1, \"end_line\": null, \"end_column\": 18, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n",
+        "stderr": ""
+      },
+      "fenced <Widget/> md": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"d.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'delve' \\u2192 consider 'Explore'\", \"line\": 7, \"column\": 1, \"end_line\": null, \"end_column\": 6, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": \"Explore\"}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"d.md\", \"rule_id\": \"V002\", \"message\": \"Collaborative phrase: 'I hope this helps'\", \"line\": 5, \"column\": 1, \"end_line\": null, \"end_column\": 18, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n",
+        "stderr": ""
+      },
+      "fenced <Widget> mdx": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"d.mdx\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'delve' \\u2192 consider 'Explore'\", \"line\": 7, \"column\": 1, \"end_line\": null, \"end_column\": 6, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": \"Explore\"}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"d.mdx\", \"rule_id\": \"V002\", \"message\": \"Collaborative phrase: 'I hope this helps'\", \"line\": 5, \"column\": 1, \"end_line\": null, \"end_column\": 18, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n",
+        "stderr": ""
+      },
+      "fenced <Widget/> mdx": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"d.mdx\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'delve' \\u2192 consider 'Explore'\", \"line\": 7, \"column\": 1, \"end_line\": null, \"end_column\": 6, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": \"Explore\"}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"d.mdx\", \"rule_id\": \"V002\", \"message\": \"Collaborative phrase: 'I hope this helps'\", \"line\": 5, \"column\": 1, \"end_line\": null, \"end_column\": 18, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n",
+        "stderr": ""
+      },
+      "pre block": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"d.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'delve' \\u2192 consider 'Explore'\", \"line\": 4, \"column\": 1, \"end_line\": null, \"end_column\": 6, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": \"Explore\"}\n",
+        "stderr": ""
+      },
+      "inline code": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "assignment": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "real match": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"d.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'interrogated the assumptions'\", \"line\": 1, \"column\": 4, \"end_line\": null, \"end_column\": 32, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n",
+        "stderr": ""
+      },
+      "word boundaries": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "apostrophe": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "unicode": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"d.py\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'delve' \\u2192 consider 'Explore'\", \"line\": 1, \"column\": 16, \"end_line\": null, \"end_column\": 21, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": \"Explore\"}\n",
+        "stderr": ""
+      },
+      "formatting": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"d.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'dynamic'\", \"line\": 1, \"column\": 12, \"end_line\": null, \"end_column\": 19, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n",
+        "stderr": ""
+      },
+      "stdin encoding": {
+        "exit": 3,
+        "stdout": "",
+        "stderr": "Could not read standard input: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte\n"
+      }
+    },
+    "exception_positions": 80,
+    "pilot_changes": {
+      "original/museum.md": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"museum.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'meticulous' \\u2192 consider 'careful'\", \"line\": 1, \"column\": 66, \"end_line\": null, \"end_column\": 76, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": \"careful\"}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"museum.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'tapestry'\", \"line\": 1, \"column\": 17, \"end_line\": null, \"end_column\": 25, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": null}\n",
+        "stderr": ""
+      },
+      "original/signal.md": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"signal.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'bandwidth'\", \"line\": 1, \"column\": 16, \"end_line\": null, \"end_column\": 25, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"signal.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'dynamic'\", \"line\": 1, \"column\": 49, \"end_line\": null, \"end_column\": 56, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n",
+        "stderr": ""
+      },
+      "original/manual.md": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"manual.md\", \"rule_id\": \"M010\", \"message\": \"Non-descriptive link text: 'click here'\", \"line\": 4, \"column\": 18, \"end_line\": null, \"end_column\": 28, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": \"Replace with text that describes the destination\"}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"manual.md\", \"rule_id\": \"V009\", \"message\": \"Wordy phrase: 'In order to'\", \"line\": 3, \"column\": 1, \"end_line\": 4, \"end_column\": 3, \"severity\": \"info\", \"confidence\": \"high\", \"suggestion\": \"To\"}\n",
+        "stderr": ""
+      },
+      "original/interview.md": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"interview.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'ecosystem'\", \"line\": 1, \"column\": 50, \"end_line\": null, \"end_column\": 59, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"interview.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'robust'\", \"line\": 1, \"column\": 8, \"end_line\": null, \"end_column\": 14, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n",
+        "stderr": ""
+      },
+      "original/choose.py": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"choose.py\", \"rule_id\": \"G009\", \"message\": \"Pedagogical voice: 'let's dive into'\", \"line\": 6, \"column\": 7, \"end_line\": null, \"end_column\": 22, \"severity\": \"info\", \"confidence\": \"medium\", \"suggestion\": null}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"choose.py\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'utilize' \\u2192 consider 'Use'\", \"line\": 2, \"column\": 8, \"end_line\": null, \"end_column\": 15, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": \"Use\"}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"choose.py\", \"rule_id\": \"V002\", \"message\": \"Collaborative phrase: 'Let's dive into'\", \"line\": 6, \"column\": 7, \"end_line\": null, \"end_column\": 22, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"choose.py\", \"rule_id\": \"V009\", \"message\": \"Wordy phrase: 'in order to'\", \"line\": 2, \"column\": 30, \"end_line\": null, \"end_column\": 41, \"severity\": \"info\", \"confidence\": \"high\", \"suggestion\": \"to\"}\n",
+        "stderr": ""
+      },
+      "1-ordinary/museum.md": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"museum.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'meticulous' \\u2192 consider 'careful'\", \"line\": 1, \"column\": 66, \"end_line\": null, \"end_column\": 76, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": \"careful\"}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"museum.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'tapestry'\", \"line\": 1, \"column\": 17, \"end_line\": null, \"end_column\": 25, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": null}\n",
+        "stderr": ""
+      },
+      "1-ordinary/signal.md": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"signal.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'bandwidth'\", \"line\": 1, \"column\": 16, \"end_line\": null, \"end_column\": 25, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"signal.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'dynamic'\", \"line\": 1, \"column\": 49, \"end_line\": null, \"end_column\": 56, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n",
+        "stderr": ""
+      },
+      "1-ordinary/interview.md": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"interview.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'ecosystem'\", \"line\": 1, \"column\": 50, \"end_line\": null, \"end_column\": 59, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"interview.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'robust'\", \"line\": 1, \"column\": 8, \"end_line\": null, \"end_column\": 14, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n",
+        "stderr": ""
+      },
+      "1-assisted/museum.md": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"museum.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'meticulous' \\u2192 consider 'careful'\", \"line\": 1, \"column\": 66, \"end_line\": null, \"end_column\": 76, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": \"careful\"}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"museum.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'tapestry'\", \"line\": 1, \"column\": 17, \"end_line\": null, \"end_column\": 25, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": null}\n",
+        "stderr": ""
+      },
+      "1-assisted/signal.md": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"signal.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'bandwidth'\", \"line\": 1, \"column\": 16, \"end_line\": null, \"end_column\": 25, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"signal.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'dynamic'\", \"line\": 1, \"column\": 49, \"end_line\": null, \"end_column\": 56, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n",
+        "stderr": ""
+      },
+      "1-assisted/interview.md": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"interview.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'ecosystem'\", \"line\": 1, \"column\": 50, \"end_line\": null, \"end_column\": 59, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"interview.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'robust'\", \"line\": 1, \"column\": 8, \"end_line\": null, \"end_column\": 14, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n",
+        "stderr": ""
+      },
+      "2-ordinary/museum.md": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"museum.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'meticulous' \\u2192 consider 'careful'\", \"line\": 1, \"column\": 66, \"end_line\": null, \"end_column\": 76, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": \"careful\"}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"museum.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'tapestry'\", \"line\": 1, \"column\": 17, \"end_line\": null, \"end_column\": 25, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": null}\n",
+        "stderr": ""
+      },
+      "2-ordinary/signal.md": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"signal.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'bandwidth'\", \"line\": 1, \"column\": 16, \"end_line\": null, \"end_column\": 25, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"signal.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'dynamic'\", \"line\": 1, \"column\": 49, \"end_line\": null, \"end_column\": 56, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n",
+        "stderr": ""
+      },
+      "2-ordinary/interview.md": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"interview.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'ecosystem'\", \"line\": 1, \"column\": 50, \"end_line\": null, \"end_column\": 59, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"interview.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'robust'\", \"line\": 1, \"column\": 8, \"end_line\": null, \"end_column\": 14, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n",
+        "stderr": ""
+      },
+      "2-assisted/museum.md": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"museum.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'meticulous' \\u2192 consider 'careful'\", \"line\": 1, \"column\": 66, \"end_line\": null, \"end_column\": 76, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": \"careful\"}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"museum.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'tapestry'\", \"line\": 1, \"column\": 17, \"end_line\": null, \"end_column\": 25, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": null}\n",
+        "stderr": ""
+      },
+      "2-assisted/signal.md": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"signal.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'bandwidth'\", \"line\": 1, \"column\": 16, \"end_line\": null, \"end_column\": 25, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"signal.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'dynamic'\", \"line\": 1, \"column\": 49, \"end_line\": null, \"end_column\": 56, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n",
+        "stderr": ""
+      },
+      "2-assisted/interview.md": {
+        "exit": 1,
+        "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"interview.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'ecosystem'\", \"line\": 1, \"column\": 50, \"end_line\": null, \"end_column\": 59, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"interview.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'robust'\", \"line\": 1, \"column\": 8, \"end_line\": null, \"end_column\": 14, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n",
+        "stderr": ""
+      }
+    },
+    "pilot_count": 50,
+    "stdin_count": 29
+  },
+  "file_checks": {
+    "scalar": {
+      "exit": 2,
+      "stdout": "",
+      "stderr": "Configuration error: PROJECT/pyproject.toml: tool.proseprobe must be a table\n",
+      "args": [
+        "check",
+        "--format",
+        "jsonl",
+        "a.md"
+      ]
+    },
+    "decode": {
+      "exit": 2,
+      "stdout": "",
+      "stderr": "Configuration error: PROJECT/pyproject.toml: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte\n",
+      "args": [
+        "check",
+        "--format",
+        "jsonl",
+        "a.md"
+      ]
+    },
+    "typo": {
+      "exit": 2,
+      "stdout": "",
+      "stderr": "Configuration error: PROJECT/pyproject.toml: unknown rule reference 'V000' in select; did you mean 'V010'?\n",
+      "args": [
+        "check",
+        "--format",
+        "jsonl",
+        "a.md"
+      ]
+    },
+    "file encoding": {
+      "exit": 3,
+      "stdout": "",
+      "stderr": "Could not read file: a.md: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte\n",
+      "args": [
+        "check",
+        "--format",
+        "jsonl",
+        "a.md"
+      ]
+    },
+    "directory hit": {
+      "exit": 1,
+      "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"docs.md/a.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'delve' \\u2192 consider 'Explore'\", \"line\": 1, \"column\": 1, \"end_line\": null, \"end_column\": 6, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": \"Explore\"}\n",
+      "stderr": "",
+      "args": [
+        "check",
+        ".",
+        "--format",
+        "jsonl"
+      ]
+    },
+    "anchored check": {
+      "exit": 1,
+      "stdout": "docs/draft.md:1:1: V001 [high] [warning] Overused word: 'delve' → consider 'Explore'\n\nFound 1 issue(s) (0 error, 1 warning, 0 info) in 1 file(s)\nConfidence: 1 high, 0 medium, 0 low\n",
+      "stderr": "",
+      "args": [
+        "check",
+        "."
+      ]
+    },
+    "anchored watch": {
+      "args": [
+        "watch",
+        ".",
+        "--no-clear",
+        "--interval",
+        "0.15"
+      ],
+      "stdout_and_stderr": "Watching 1 path(s)... Press Ctrl+C to stop\nTIME Checking 1 changed file(s)...\ndocs/draft.md:1:1: V001 [high] [warning] Overused word: 'delve' → consider 'Explore'\n\nFound 1 issue(s) (0 error, 1 warning, 0 info) in 1 file(s)\nConfidence: 1 high, 0 medium, 0 low\n\nStopped watching.\n",
+      "interrupt": 0
+    },
+    "failed watch": {
+      "args": [
+        "watch",
+        ".",
+        "--no-clear",
+        "--interval",
+        "0.15"
+      ],
+      "stdout_and_stderr": "Watching 1 path(s)... Press Ctrl+C to stop\nTIME Checking 2 changed file(s)...\nConfiguration error: bad.md: line 1: unknown inline suppression token: XXXX\nTIME Checking 2 changed file(s)...\ndocs/draft.md:1:1: V001 [high] [warning] Overused word: 'delve' → consider 'Explore'\n\nFound 1 issue(s) (0 error, 1 warning, 0 info) in 1 file(s)\nConfidence: 1 high, 0 medium, 0 low\n\nStopped watching.\n",
+      "interrupt": 0
+    },
+    "retry control": {
+      "exit": 1,
+      "stdout": "docs/draft.md:1:1: V001 [high] [warning] Overused word: 'delve' → consider 'Explore'\n\nFound 1 issue(s) (0 error, 1 warning, 0 info) in 1 file(s)\nConfidence: 1 high, 0 medium, 0 low\n",
+      "stderr": "",
+      "args": [
+        "check",
+        "."
+      ]
+    },
+    "create baseline": {
+      "exit": 0,
+      "stdout": "Baseline create: base.json\n  Format: 2\n  Active: 0\n  Stale: 0\n  New: 1\n  Entries: 1\n",
+      "stderr": "",
+      "args": [
+        "baseline",
+        "create",
+        "a.md",
+        "--profile",
+        "general",
+        "--select",
+        "V001",
+        "--baseline",
+        "base.json"
+      ]
+    },
+    "created_baseline": {
+      "version": 2,
+      "entries": [
+        {
+          "path": "a.md",
+          "rule_id": "V001",
+          "match": "delve",
+          "context_hash": "98768d8258a802db"
+        }
+      ]
+    },
+    "unfiltered": {
+      "exit": 1,
+      "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"a.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'meticulous' \\u2192 consider 'careful'\", \"line\": 2, \"column\": 1, \"end_line\": null, \"end_column\": 11, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": \"careful\"}\n",
+      "stderr": "",
+      "args": [
+        "check",
+        "a.md",
+        "--profile",
+        "general",
+        "--select",
+        "V001",
+        "--format",
+        "jsonl"
+      ]
+    },
+    "with baseline": {
+      "exit": 1,
+      "stdout": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"a.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'meticulous' \\u2192 consider 'careful'\", \"line\": 2, \"column\": 1, \"end_line\": null, \"end_column\": 11, \"severity\": \"warning\", \"confidence\": \"high\", \"suggestion\": \"careful\"}\n",
+      "stderr": "",
+      "args": [
+        "check",
+        "a.md",
+        "--profile",
+        "general",
+        "--select",
+        "V001",
+        "--format",
+        "jsonl",
+        "--baseline",
+        "base.json"
+      ]
+    },
+    "summary": {
+      "exit": 0,
+      "stdout": "Baseline summary: base.json\n  Format: 2\n  Active: 0\n  Stale: 1\n  New: 1\n  Entries: 1\n",
+      "stderr": "",
+      "args": [
+        "baseline",
+        "summary",
+        "a.md",
+        "--profile",
+        "general",
+        "--select",
+        "V001",
+        "--baseline",
+        "base.json"
+      ]
+    },
+    "display": {
+      "exit": 0,
+      "stdout": "Configuration:\n  Config file: PROJECT/.proseprobe.toml\n  Profile: default\n  Markdown anchor style: off\n  Local links: False\n  Project root: None\n  Local link exclude: []\n  Select: ['V', 'S', 'T', 'G', 'C', 'M']\n  Ignore: []\n  Include patterns: ['*.md', '*.mdx', '*.markdown', '*.py']\n  Exclude patterns: ['venv/**', '.venv/**', 'node_modules/**', '.git/**']\n  Minimum severity: warning\n  Minimum confidence: low\n  vocabulary.allowed: ['delve']\n  vocabulary.additional: []\n  vocabulary.allowed_phrases: ['all notable changes', 'critical issue']\n  thresholds.rule_of_three: 42\n  thresholds.inline_header_lists: 3\n  thresholds.bold_overuse: 3\n  thresholds.em_dash_overuse: 5\n  thresholds.nominalization_overload: 3\n  thresholds.passive_voice_overuse: 5\n  thresholds.sentence_length_max: 40\n  thresholds.citation_name_drop: 3\n  thresholds.anaphora_abuse: 3\n  thresholds.gerund_fragment_litany: 3\n  thresholds.historical_analogy_stacking: 3\n  thresholds.short_punchy_fragments: 3\n  thresholds.invented_concept_labels: 2\n  thresholds.wall_of_text_sentences: 6\n  Output format: text\n",
+      "stderr": "",
+      "args": [
+        "check",
+        "--show-config",
+        "a.md"
+      ]
+    },
+    "display control": {
+      "exit": 0,
+      "stdout": "No issues found!\n",
+      "stderr": "",
+      "args": [
+        "check",
+        "a.md"
+      ]
+    }
+  },
+  "file_checks_note": "Executed against 055ef4a with unchanged runtime. Absolute project paths replaced by PROJECT and watch clock times by TIME. Sent SIGINT to the CLI directly after observing V001. A prior group interrupt reached the wrapper first (wrapper status -2).",
+  "checkpoints_note": "Full gate logs and subprocess timings kept locally. 17b checks cover the later specification clarification. The 52cfd1a source tree remained unchanged.",
+  "precedence": {
+    "method": "PYTHONHASHSEED 1 through 7, reverse file order on even seeds. Identical output and exit within every option set. Initial and candidate SHA-256 hashes are over stdout.",
+    "scans": [
+      {
+        "opts": [],
+        "exit": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "initial": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "jsonl": ""
+      },
+      {
+        "opts": [
+          "--profile",
+          "technical-docs"
+        ],
+        "exit": 1,
+        "sha256": "897e165300e55109f2009ff283a00caffe2e4ea3074e0dbc8c0dc1e71051cf49",
+        "initial": "897e165300e55109f2009ff283a00caffe2e4ea3074e0dbc8c0dc1e71051cf49",
+        "jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"c.py\", \"rule_id\": \"C003\", \"message\": \"Chat phrase in comment: 'I hope this helps'\", \"line\": 2, \"column\": 1, \"end_line\": null, \"end_column\": 20, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"c.py\", \"rule_id\": \"V002\", \"message\": \"Collaborative phrase: 'I hope this helps'\", \"line\": 2, \"column\": 3, \"end_line\": null, \"end_column\": 20, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n"
+      },
+      {
+        "opts": [
+          "--profile",
+          "general",
+          "--select",
+          "V001,V002"
+        ],
+        "exit": 1,
+        "sha256": "620a76f18c11eaafffd8e653ef31404eba40a69395fcfe4a9bd7be10f94bf339",
+        "initial": "94f07443ca447341d5b4e0eb03d15eaf0f4bbdc97fec0803f77941bc5e49f2b6",
+        "jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"a.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'delve' \\u2192 consider 'Explore'\", \"line\": 1, \"column\": 1, \"end_line\": null, \"end_column\": 6, \"severity\": \"error\", \"confidence\": \"high\", \"suggestion\": \"Explore\"}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"b.md\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'delve' \\u2192 consider 'Explore'\", \"line\": 3, \"column\": 1, \"end_line\": null, \"end_column\": 6, \"severity\": \"error\", \"confidence\": \"high\", \"suggestion\": \"Explore\"}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"c.py\", \"rule_id\": \"V002\", \"message\": \"Collaborative phrase: 'I hope this helps'\", \"line\": 2, \"column\": 3, \"end_line\": null, \"end_column\": 20, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n"
+      },
+      {
+        "opts": [
+          "--profile",
+          "general",
+          "--select",
+          "V001,V002",
+          "--ignore",
+          "V001"
+        ],
+        "exit": 1,
+        "sha256": "b21014bca6803e0cb1e3e1f474f68fbc4f53c6aac9c6aa722022a3a9fe878cd6",
+        "initial": "b21014bca6803e0cb1e3e1f474f68fbc4f53c6aac9c6aa722022a3a9fe878cd6",
+        "jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"c.py\", \"rule_id\": \"V002\", \"message\": \"Collaborative phrase: 'I hope this helps'\", \"line\": 2, \"column\": 3, \"end_line\": null, \"end_column\": 20, \"severity\": \"warning\", \"confidence\": \"medium\", \"suggestion\": null}\n"
+      }
+    ]
+  },
+  "quality": {
+    "all-rules": {
+      "totals": {
+        "false_negatives": 0,
+        "false_positives": 6,
+        "negatives_passed": 452,
+        "negatives_total": 458,
+        "true_positives": 366
+      },
+      "span_accuracy": 1.0,
+      "span_accuracy_denominator": 64,
+      "exact_start_totals": {
+        "false_negatives": 0,
+        "false_positives": 6,
+        "negatives_passed": 452,
+        "negatives_total": 458,
+        "true_positives": 366
+      },
+      "false_negatives": [],
+      "false_positives": [
+        {
+          "finding": {
+            "column": 1,
+            "confidence": "low",
+            "context": "markdown",
+            "end_column": 12,
+            "end_line": null,
+            "line": 10,
+            "message": "Weasel phrase: 'Experts say'",
+            "path": "quality/corpus/news-article.md",
+            "rule_id": "V005",
+            "severity": "info",
+            "suggestion": null
+          },
+          "negative_note": "The experts are named and tied to a dated inspection report."
+        },
+        {
+          "finding": {
+            "column": 1,
+            "confidence": "low",
+            "context": "markdown",
+            "end_column": 20,
+            "end_line": null,
+            "line": 6,
+            "message": "Trend overclaim: 'A growing number of'",
+            "path": "quality/corpus/news-article.md",
+            "rule_id": "V008",
+            "severity": "info",
+            "suggestion": null
+          },
+          "negative_note": "The trend claim includes the underlying figures and period."
+        },
+        {
+          "finding": {
+            "column": 3,
+            "confidence": "medium",
+            "context": "markdown",
+            "end_column": 20,
+            "end_line": null,
+            "line": 21,
+            "message": "Collaborative phrase: 'I hope this helps'",
+            "path": "quality/corpus/technical-review-heldout.md",
+            "rule_id": "V002",
+            "severity": "warning",
+            "suggestion": null
+          },
+          "negative_note": "Preserve the literal customer statement."
+        },
+        {
+          "finding": {
+            "column": 7,
+            "confidence": "medium",
+            "context": "markdown",
+            "end_column": 21,
+            "end_line": null,
+            "line": 5,
+            "message": "Overused word: 'groundbreaking' → consider 'new'",
+            "path": "quality/corpus/technical-review-quotes.md",
+            "rule_id": "V001",
+            "severity": "warning",
+            "suggestion": "new"
+          },
+          "negative_note": "This is exact archival evidence; preserve the quotation."
+        },
+        {
+          "finding": {
+            "column": 3,
+            "confidence": "medium",
+            "context": "markdown",
+            "end_column": 20,
+            "end_line": null,
+            "line": 6,
+            "message": "Collaborative phrase: 'I hope this helps'",
+            "path": "quality/corpus/technical-review-quotes.md",
+            "rule_id": "V002",
+            "severity": "warning",
+            "suggestion": null
+          },
+          "negative_note": "This is exact archival evidence; preserve the quotation."
+        },
+        {
+          "finding": {
+            "column": 7,
+            "confidence": "medium",
+            "context": "markdown",
+            "end_column": 21,
+            "end_line": null,
+            "line": 5,
+            "message": "Promotional language: 'groundbreaking'",
+            "path": "quality/corpus/technical-review-quotes.md",
+            "rule_id": "V004",
+            "severity": "warning",
+            "suggestion": null
+          },
+          "negative_note": "This is exact archival evidence; preserve the quotation."
+        }
+      ]
+    },
+    "production": {
+      "totals": {
+        "false_negatives": 0,
+        "false_positives": 4,
+        "negatives_passed": 65,
+        "negatives_total": 69,
+        "true_positives": 106
+      },
+      "span_accuracy": 1.0,
+      "span_accuracy_denominator": 8,
+      "exact_start_totals": {
+        "false_negatives": 0,
+        "false_positives": 4,
+        "negatives_passed": 65,
+        "negatives_total": 69,
+        "true_positives": 106
+      },
+      "false_negatives": [],
+      "false_positives": [
+        {
+          "finding": {
+            "column": 3,
+            "confidence": "medium",
+            "context": "markdown",
+            "end_column": 20,
+            "end_line": null,
+            "line": 21,
+            "message": "Collaborative phrase: 'I hope this helps'",
+            "path": "quality/corpus/technical-review-heldout.md",
+            "rule_id": "V002",
+            "severity": "warning",
+            "suggestion": null
+          },
+          "negative_note": "Preserve the literal customer statement."
+        },
+        {
+          "finding": {
+            "column": 7,
+            "confidence": "medium",
+            "context": "markdown",
+            "end_column": 21,
+            "end_line": null,
+            "line": 5,
+            "message": "Overused word: 'groundbreaking' → consider 'new'",
+            "path": "quality/corpus/technical-review-quotes.md",
+            "rule_id": "V001",
+            "severity": "warning",
+            "suggestion": "new"
+          },
+          "negative_note": "This is exact archival evidence; preserve the quotation."
+        },
+        {
+          "finding": {
+            "column": 3,
+            "confidence": "medium",
+            "context": "markdown",
+            "end_column": 20,
+            "end_line": null,
+            "line": 6,
+            "message": "Collaborative phrase: 'I hope this helps'",
+            "path": "quality/corpus/technical-review-quotes.md",
+            "rule_id": "V002",
+            "severity": "warning",
+            "suggestion": null
+          },
+          "negative_note": "This is exact archival evidence; preserve the quotation."
+        },
+        {
+          "finding": {
+            "column": 7,
+            "confidence": "medium",
+            "context": "markdown",
+            "end_column": 21,
+            "end_line": null,
+            "line": 5,
+            "message": "Promotional language: 'groundbreaking'",
+            "path": "quality/corpus/technical-review-quotes.md",
+            "rule_id": "V004",
+            "severity": "warning",
+            "suggestion": null
+          },
+          "negative_note": "This is exact archival evidence; preserve the quotation."
+        }
+      ]
+    },
+    "general": {
+      "totals": {
+        "false_negatives": 5,
+        "false_positives": 4,
+        "negatives_passed": 110,
+        "negatives_total": 114,
+        "true_positives": 147
+      },
+      "span_accuracy": 1.0,
+      "span_accuracy_denominator": 17,
+      "exact_start_totals": {
+        "false_negatives": 5,
+        "false_positives": 4,
+        "negatives_passed": 110,
+        "negatives_total": 114,
+        "true_positives": 147
+      },
+      "false_negatives": [
+        {
+          "column": 9,
+          "context": "comment",
+          "end_column": null,
+          "end_line": null,
+          "identity": "",
+          "line": 9,
+          "match_region": null,
+          "note": "",
+          "path": "quality/corpus/python-docs.py",
+          "rule_id": "V001",
+          "severity": "warning"
+        },
+        {
+          "column": 7,
+          "context": "markdown",
+          "end_column": 16,
+          "end_line": 4,
+          "identity": "",
+          "line": 4,
+          "match_region": null,
+          "note": "",
+          "path": "quality/corpus/wrapped-regex-phrases.md",
+          "rule_id": "V001",
+          "severity": "warning"
+        },
+        {
+          "column": 4,
+          "context": "markdown",
+          "end_column": null,
+          "end_line": null,
+          "identity": "",
+          "line": 5,
+          "match_region": null,
+          "note": "",
+          "path": "tests/fixtures/ai_generated/sample1.md",
+          "rule_id": "V001",
+          "severity": "warning"
+        },
+        {
+          "column": 39,
+          "context": "markdown",
+          "end_column": null,
+          "end_line": null,
+          "identity": "",
+          "line": 49,
+          "match_region": null,
+          "note": "",
+          "path": "tests/fixtures/all_markdown_rules_fire.md",
+          "rule_id": "V001",
+          "severity": "warning"
+        },
+        {
+          "column": 7,
+          "context": "markdown",
+          "end_column": null,
+          "end_line": null,
+          "identity": "",
+          "line": 71,
+          "match_region": null,
+          "note": "",
+          "path": "tests/fixtures/all_markdown_rules_fire.md",
+          "rule_id": "V001",
+          "severity": "warning"
+        }
+      ],
+      "false_positives": [
+        {
+          "finding": {
+            "column": 3,
+            "confidence": "medium",
+            "context": "markdown",
+            "end_column": 20,
+            "end_line": null,
+            "line": 21,
+            "message": "Collaborative phrase: 'I hope this helps'",
+            "path": "quality/corpus/technical-review-heldout.md",
+            "rule_id": "V002",
+            "severity": "warning",
+            "suggestion": null
+          },
+          "negative_note": "Preserve the literal customer statement."
+        },
+        {
+          "finding": {
+            "column": 7,
+            "confidence": "medium",
+            "context": "markdown",
+            "end_column": 21,
+            "end_line": null,
+            "line": 5,
+            "message": "Overused word: 'groundbreaking' → consider 'new'",
+            "path": "quality/corpus/technical-review-quotes.md",
+            "rule_id": "V001",
+            "severity": "warning",
+            "suggestion": "new"
+          },
+          "negative_note": "This is exact archival evidence; preserve the quotation."
+        },
+        {
+          "finding": {
+            "column": 3,
+            "confidence": "medium",
+            "context": "markdown",
+            "end_column": 20,
+            "end_line": null,
+            "line": 6,
+            "message": "Collaborative phrase: 'I hope this helps'",
+            "path": "quality/corpus/technical-review-quotes.md",
+            "rule_id": "V002",
+            "severity": "warning",
+            "suggestion": null
+          },
+          "negative_note": "This is exact archival evidence; preserve the quotation."
+        },
+        {
+          "finding": {
+            "column": 7,
+            "confidence": "medium",
+            "context": "markdown",
+            "end_column": 21,
+            "end_line": null,
+            "line": 5,
+            "message": "Promotional language: 'groundbreaking'",
+            "path": "quality/corpus/technical-review-quotes.md",
+            "rule_id": "V004",
+            "severity": "warning",
+            "suggestion": null
+          },
+          "negative_note": "This is exact archival evidence; preserve the quotation."
+        }
+      ]
+    },
+    "technical-docs": {
+      "totals": {
+        "false_negatives": 0,
+        "false_positives": 5,
+        "negatives_passed": 347,
+        "negatives_total": 352,
+        "true_positives": 292
+      },
+      "span_accuracy": 1.0,
+      "span_accuracy_denominator": 41,
+      "exact_start_totals": {
+        "false_negatives": 0,
+        "false_positives": 5,
+        "negatives_passed": 347,
+        "negatives_total": 352,
+        "true_positives": 292
+      },
+      "false_negatives": [],
+      "false_positives": [
+        {
+          "finding": {
+            "column": 1,
+            "confidence": "low",
+            "context": "markdown",
+            "end_column": 12,
+            "end_line": null,
+            "line": 10,
+            "message": "Weasel phrase: 'Experts say'",
+            "path": "quality/corpus/news-article.md",
+            "rule_id": "V005",
+            "severity": "info",
+            "suggestion": null
+          },
+          "negative_note": "The experts are named and tied to a dated inspection report."
+        },
+        {
+          "finding": {
+            "column": 3,
+            "confidence": "medium",
+            "context": "markdown",
+            "end_column": 20,
+            "end_line": null,
+            "line": 21,
+            "message": "Collaborative phrase: 'I hope this helps'",
+            "path": "quality/corpus/technical-review-heldout.md",
+            "rule_id": "V002",
+            "severity": "warning",
+            "suggestion": null
+          },
+          "negative_note": "Preserve the literal customer statement."
+        },
+        {
+          "finding": {
+            "column": 7,
+            "confidence": "medium",
+            "context": "markdown",
+            "end_column": 21,
+            "end_line": null,
+            "line": 5,
+            "message": "Overused word: 'groundbreaking' → consider 'new'",
+            "path": "quality/corpus/technical-review-quotes.md",
+            "rule_id": "V001",
+            "severity": "warning",
+            "suggestion": "new"
+          },
+          "negative_note": "This is exact archival evidence; preserve the quotation."
+        },
+        {
+          "finding": {
+            "column": 3,
+            "confidence": "medium",
+            "context": "markdown",
+            "end_column": 20,
+            "end_line": null,
+            "line": 6,
+            "message": "Collaborative phrase: 'I hope this helps'",
+            "path": "quality/corpus/technical-review-quotes.md",
+            "rule_id": "V002",
+            "severity": "warning",
+            "suggestion": null
+          },
+          "negative_note": "This is exact archival evidence; preserve the quotation."
+        },
+        {
+          "finding": {
+            "column": 7,
+            "confidence": "medium",
+            "context": "markdown",
+            "end_column": 21,
+            "end_line": null,
+            "line": 5,
+            "message": "Promotional language: 'groundbreaking'",
+            "path": "quality/corpus/technical-review-quotes.md",
+            "rule_id": "V004",
+            "severity": "warning",
+            "suggestion": null
+          },
+          "negative_note": "This is exact archival evidence; preserve the quotation."
+        }
+      ]
+    }
+  },
+  "benchmark": {
+    "markdown_1kb": {
+      "kib": 0.7,
+      "median_ms": 4.78,
+      "files": 1,
+      "issues": 15,
+      "files_s": 209.3,
+      "policy": "direct-rule stress; parser cache: warm; selected rules: 102",
+      "sha256": "ad3feaed0fa02db3253d4cb6a591ab484be217f2ef1a0d67f21d1d815b433b76"
+    },
+    "markdown_10kb": {
+      "kib": 9.4,
+      "median_ms": 54.11,
+      "files": 1,
+      "issues": 255,
+      "files_s": 18.5,
+      "policy": "direct-rule stress; parser cache: warm; selected rules: 102",
+      "sha256": "b2e259c6c14b8a6a9c6e26baaafcf59f41d23283e943edd199138a772907852f"
+    },
+    "markdown_50kb": {
+      "kib": 50.0,
+      "median_ms": 288.84,
+      "files": 1,
+      "issues": 1375,
+      "files_s": 3.5,
+      "policy": "direct-rule stress; parser cache: warm; selected rules: 102",
+      "sha256": "b7ded0fdbeb2e690e0c3f07b012db7ad2c82cfd06ac23a683255522b41b69543"
+    },
+    "markdown_100kb": {
+      "kib": 100.0,
+      "median_ms": 566.7,
+      "files": 1,
+      "issues": 2755,
+      "files_s": 1.8,
+      "policy": "direct-rule stress; parser cache: warm; selected rules: 102",
+      "sha256": "4aebb5fb9cb73530a71a1340558b204bad51661c13ad82e4ce498b579f7ee461"
+    },
+    "python_1kb": {
+      "kib": 0.8,
+      "median_ms": 4.47,
+      "files": 1,
+      "issues": 10,
+      "files_s": 223.5,
+      "policy": "direct-rule stress; parser cache: warm; selected rules: 102",
+      "sha256": "db2fba5c9bb5e67b1dc911bd0b2bb030aa02d7b8b90aa6e9e12046ae2aa7b286"
+    },
+    "python_10kb": {
+      "kib": 9.5,
+      "median_ms": 47.5,
+      "files": 1,
+      "issues": 197,
+      "files_s": 21.1,
+      "policy": "direct-rule stress; parser cache: warm; selected rules: 102",
+      "sha256": "b92b4d3efd62ea2f94aabadc54559a7745d9027bc5ed2ac0761fdfc2c98fa24f"
+    },
+    "python_50kb": {
+      "kib": 49.2,
+      "median_ms": 250.83,
+      "files": 1,
+      "issues": 1047,
+      "files_s": 4.0,
+      "policy": "direct-rule stress; parser cache: warm; selected rules: 102",
+      "sha256": "b15c58b246b98693347268524ff4d004c245044ea7836d77e57e8378695a9369"
+    },
+    "empty_file": {
+      "kib": 0.0,
+      "median_ms": 0.32,
+      "files": 1,
+      "issues": 0,
+      "files_s": 3150.4,
+      "policy": "direct-rule stress; parser cache: warm; selected rules: 102",
+      "sha256": "82c327adebbd994601ac647de4326595e115add1551c832df74ed0fe25690b09"
+    },
+    "single_line": {
+      "kib": 0.0,
+      "median_ms": 0.63,
+      "files": 1,
+      "issues": 0,
+      "files_s": 1579.5,
+      "policy": "direct-rule stress; parser cache: warm; selected rules: 102",
+      "sha256": "85e692903a3e138c0de53110a77c10d502026739b2b20661fb8f6a5240d72aee"
+    },
+    "distinct-small/memory/warm": {
+      "kib": 9.4,
+      "median_ms": 39.33,
+      "files": 44,
+      "issues": 2,
+      "files_s": 1118.6,
+      "policy": "in-memory production scan; parser cache: warm; selected rules: 79",
+      "sha256": "22a5eea02901d049014c78027026c5153988e59d1c404e7429e682b85a55498c"
+    },
+    "distinct-small/directory/warm": {
+      "kib": 9.4,
+      "median_ms": 56.8,
+      "files": 44,
+      "issues": 2,
+      "files_s": 774.6,
+      "policy": "directory discovery/read/production scan; parser cache: warm; selected rules: 79",
+      "sha256": "22a5eea02901d049014c78027026c5153988e59d1c404e7429e682b85a55498c"
+    },
+    "distinct-small/memory/cleared": {
+      "kib": 9.4,
+      "median_ms": 42.35,
+      "files": 44,
+      "issues": 2,
+      "files_s": 1038.9,
+      "policy": "in-memory production scan; parser cache: cleared; selected rules: 79",
+      "sha256": "22a5eea02901d049014c78027026c5153988e59d1c404e7429e682b85a55498c"
+    },
+    "distinct-small/directory/cleared": {
+      "kib": 9.4,
+      "median_ms": 59.96,
+      "files": 44,
+      "issues": 2,
+      "files_s": 733.9,
+      "policy": "directory discovery/read/production scan; parser cache: cleared; selected rules: 79",
+      "sha256": "22a5eea02901d049014c78027026c5153988e59d1c404e7429e682b85a55498c"
+    },
+    "distinct-small/CLI": {
+      "kib": 9.4,
+      "median_ms": 144.64,
+      "files": 44,
+      "issues": 2,
+      "files_s": 304.2,
+      "policy": "cold subprocess CLI with JSON serialization; parser cache: new process; selected rules: 79",
+      "sha256": "22a5eea02901d049014c78027026c5153988e59d1c404e7429e682b85a55498c"
+    },
+    "repeated-small/memory/warm": {
+      "kib": 9.3,
+      "median_ms": 38.78,
+      "files": 44,
+      "issues": 2,
+      "files_s": 1134.6,
+      "policy": "in-memory production scan; parser cache: warm; selected rules: 79",
+      "sha256": "83fe45e7f6b3965d3310c8fe023dd60c4c8065fe056b195ab447e69372201e1b"
+    },
+    "repeated-small/directory/warm": {
+      "kib": 9.3,
+      "median_ms": 56.28,
+      "files": 44,
+      "issues": 2,
+      "files_s": 781.8,
+      "policy": "directory discovery/read/production scan; parser cache: warm; selected rules: 79",
+      "sha256": "83fe45e7f6b3965d3310c8fe023dd60c4c8065fe056b195ab447e69372201e1b"
+    },
+    "repeated-small/memory/cleared": {
+      "kib": 9.3,
+      "median_ms": 40.88,
+      "files": 44,
+      "issues": 2,
+      "files_s": 1076.4,
+      "policy": "in-memory production scan; parser cache: cleared; selected rules: 79",
+      "sha256": "83fe45e7f6b3965d3310c8fe023dd60c4c8065fe056b195ab447e69372201e1b"
+    },
+    "repeated-small/directory/cleared": {
+      "kib": 9.3,
+      "median_ms": 58.52,
+      "files": 44,
+      "issues": 2,
+      "files_s": 751.9,
+      "policy": "directory discovery/read/production scan; parser cache: cleared; selected rules: 79",
+      "sha256": "83fe45e7f6b3965d3310c8fe023dd60c4c8065fe056b195ab447e69372201e1b"
+    },
+    "repeated-small/CLI": {
+      "kib": 9.3,
+      "median_ms": 148.23,
+      "files": 44,
+      "issues": 2,
+      "files_s": 296.8,
+      "policy": "cold subprocess CLI with JSON serialization; parser cache: new process; selected rules: 79",
+      "sha256": "83fe45e7f6b3965d3310c8fe023dd60c4c8065fe056b195ab447e69372201e1b"
+    },
+    "reviewed-corpus/memory/warm": {
+      "kib": 44.8,
+      "median_ms": 272.44,
+      "files": 71,
+      "issues": 188,
+      "files_s": 260.6,
+      "policy": "in-memory production scan; parser cache: warm; selected rules: 79",
+      "sha256": "cf7d7e7cf095d7730e4a7be1802cbe7de65080f0178e0e7b8643097f859d8f25"
+    },
+    "reviewed-corpus/directory/warm": {
+      "kib": 44.8,
+      "median_ms": 293.82,
+      "files": 71,
+      "issues": 188,
+      "files_s": 241.6,
+      "policy": "directory discovery/read/production scan; parser cache: warm; selected rules: 79",
+      "sha256": "cf7d7e7cf095d7730e4a7be1802cbe7de65080f0178e0e7b8643097f859d8f25"
+    },
+    "reviewed-corpus/memory/cleared": {
+      "kib": 44.8,
+      "median_ms": 271.4,
+      "files": 71,
+      "issues": 188,
+      "files_s": 261.6,
+      "policy": "in-memory production scan; parser cache: cleared; selected rules: 79",
+      "sha256": "cf7d7e7cf095d7730e4a7be1802cbe7de65080f0178e0e7b8643097f859d8f25"
+    },
+    "reviewed-corpus/directory/cleared": {
+      "kib": 44.8,
+      "median_ms": 287.71,
+      "files": 71,
+      "issues": 188,
+      "files_s": 246.8,
+      "policy": "directory discovery/read/production scan; parser cache: cleared; selected rules: 79",
+      "sha256": "cf7d7e7cf095d7730e4a7be1802cbe7de65080f0178e0e7b8643097f859d8f25"
+    },
+    "reviewed-corpus/CLI": {
+      "kib": 44.8,
+      "median_ms": 382.89,
+      "files": 71,
+      "issues": 188,
+      "files_s": 185.4,
+      "policy": "cold subprocess CLI with JSON serialization; parser cache: new process; selected rules: 79",
+      "sha256": "cf7d7e7cf095d7730e4a7be1802cbe7de65080f0178e0e7b8643097f859d8f25"
+    }
+  },
+  "package": {
+    "source_commit": "52cfd1a4ad3d9980ce8549553f7f661de9ad067d",
+    "wheel_sha256": "f760e515e3bc512a29179e54eba795152f2536ac1e60e8d69f8570dea46fca06",
+    "sdist_sha256": "8bb404ffac728cb9a09094d17ee75868eb8cb11a94ba53b33ed7c5c2659396fa",
+    "readme_urls": [
+      "https://github.com/johnmulder/proseprobe/actions/runs/39544639711",
+      "https://github.com/johnmulder/proseprobe/actions/workflows/ci.yml",
+      "https://github.com/johnmulder/proseprobe/actions/workflows/ci.yml/badge.svg?branch=main",
+      "https://github.com/johnmulder/proseprobe/blob/main/.agents/plugins/marketplace.json",
+      "https://github.com/johnmulder/proseprobe/blob/main/LICENSE",
+      "https://github.com/johnmulder/proseprobe/blob/main/RELEASE_BLOCKERS.md",
+      "https://github.com/johnmulder/proseprobe/blob/main/SPEC.md",
+      "https://github.com/johnmulder/proseprobe/blob/main/docs/agent-integration.md",
+      "https://github.com/johnmulder/proseprobe/blob/main/docs/configuration.md",
+      "https://github.com/johnmulder/proseprobe/blob/main/docs/rules.md",
+      "https://github.com/johnmulder/proseprobe/blob/main/quality/reviews/2026-10-16-completion/README.md",
+      "https://github.com/johnmulder/proseprobe/blob/main/skills/proseprobe/SKILL.md",
+      "https://img.shields.io/badge/License-MIT-yellow.svg"
+    ],
+    "smoke": {
+      "3.11": "Python 3.11.15",
+      "3.12": "Python 3.12.16",
+      "3.13": "Python 3.13.18"
+    }
+  },
+  "gates": {
+    "command": "make merge-check rule-quality nfr-check",
+    "exit": 0,
+    "coverage_percent": 96.61,
+    "startup_ms": 53.0,
+    "memory_10000_mb": 25.7
+  }
+}

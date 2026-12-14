@@ -7,6 +7,7 @@ from copy import deepcopy
 from typing import Any
 
 from benchmarks.evaluation_identity import diagnostic_sha256
+from benchmarks.quality_scoring import scanner_text, source_lines
 
 HUMAN_FIELDS = (
     "finding_helpful",
@@ -52,7 +53,7 @@ def _evaluation(
     if hashlib.sha256(raw).hexdigest() != source["sha256"]:
         raise ValueError(f"{side} source bytes differ from the bound SHA-256")
     try:
-        lines = raw.decode("utf-8").splitlines()
+        lines = source_lines(scanner_text(raw))
     except UnicodeDecodeError as error:
         raise ValueError(f"{side} source bytes must be UTF-8") from error
     runtime = _object(record.get("runtime"), f"{side} runtime")

@@ -1,0 +1,2031 @@
+{
+  "revision": "2476ca12b2df193a767395ee0cba7241bdf512b3",
+  "source_tree": "022a69d4fb00f17158a32f54b547f9a3888c4e65",
+  "scans": {
+    "buses.md": {
+      "sha256": "7f54f6c39c9b926417e9e0be486e89867bc024df8694f576b3051f3df5df9568",
+      "exit": 0,
+      "ms": 87.02,
+      "jsonl": "",
+      "args": [
+        "check",
+        "-",
+        "--filename",
+        "buses.md",
+        "--profile",
+        "general",
+        "--format",
+        "jsonl"
+      ]
+    },
+    "pie.md": {
+      "sha256": "c001d0d50ab1b208de15eaaec6b57372fb7f4e7d7b14ac6d112de7bf74c3e282",
+      "exit": 0,
+      "ms": 85.48,
+      "jsonl": "",
+      "args": [
+        "check",
+        "-",
+        "--filename",
+        "pie.md",
+        "--profile",
+        "general",
+        "--format",
+        "jsonl"
+      ]
+    },
+    "labels.py": {
+      "sha256": "b9b3449a16039854cf9584570ce1a89d2981c5d99a73d3519a93fa37af1ef9cc",
+      "exit": 1,
+      "ms": 86.66,
+      "jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"labels.py\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'key'\", \"line\": 7, \"column\": 41, \"end_line\": null, \"end_column\": 44, \"severity\": \"warning\", \"confidence\": \"low\", \"suggestion\": null}\n",
+      "args": [
+        "check",
+        "-",
+        "--filename",
+        "labels.py",
+        "--profile",
+        "technical-docs",
+        "--format",
+        "jsonl"
+      ]
+    },
+    "replay.mdx": {
+      "sha256": "e0e297ca97b22df50cb35b9a99da1897ca4f802ad9bcdc3d91e256023fe57499",
+      "exit": 0,
+      "ms": 86.37,
+      "jsonl": "",
+      "args": [
+        "check",
+        "-",
+        "--filename",
+        "replay.mdx",
+        "--profile",
+        "technical-docs",
+        "--format",
+        "jsonl"
+      ]
+    },
+    "recall.md": {
+      "sha256": "89fbc01eb26112fd595b4749b03a8b7ec9ec1524a757c904d638904d7f5a76cc",
+      "exit": 0,
+      "ms": 86.03,
+      "jsonl": "",
+      "args": [
+        "check",
+        "-",
+        "--filename",
+        "recall.md",
+        "--profile",
+        "academic",
+        "--format",
+        "jsonl"
+      ]
+    },
+    "tides.md": {
+      "sha256": "f1e8e5f60727df07b1b33f3418377c0e1f828ae213d74860dc2236d8f5be366d",
+      "exit": 0,
+      "ms": 87.45,
+      "jsonl": "",
+      "args": [
+        "check",
+        "-",
+        "--filename",
+        "tides.md",
+        "--profile",
+        "academic",
+        "--format",
+        "jsonl"
+      ]
+    },
+    "ferry.md": {
+      "sha256": "e63c379de3dec3be8e38b7192146960d65f75a4a94753396ca22dad2af880c9d",
+      "exit": 0,
+      "ms": 86.3,
+      "jsonl": "",
+      "args": [
+        "check",
+        "-",
+        "--filename",
+        "ferry.md",
+        "--profile",
+        "journalism",
+        "--format",
+        "jsonl"
+      ]
+    },
+    "mural.md": {
+      "sha256": "ab3f5b136dfee0993870391abfcda62dd8e5a11808c64558ea166c07e58563b6",
+      "exit": 0,
+      "ms": 85.29,
+      "jsonl": "",
+      "args": [
+        "check",
+        "-",
+        "--filename",
+        "mural.md",
+        "--profile",
+        "journalism",
+        "--format",
+        "jsonl"
+      ]
+    },
+    "renewals.md": {
+      "sha256": "1f44cb05df230a80b5ea32f46c6fa399e0b4746f72f7ad70857d2409c071eab6",
+      "exit": 0,
+      "ms": 85.83,
+      "jsonl": "",
+      "args": [
+        "check",
+        "-",
+        "--filename",
+        "renewals.md",
+        "--profile",
+        "business",
+        "--format",
+        "jsonl"
+      ]
+    },
+    "booths.md": {
+      "sha256": "e4d90203ad52159597ca9d5701c87e33191a3b79c230eda9ec0fdbf431e0204f",
+      "exit": 0,
+      "ms": 85.83,
+      "jsonl": "",
+      "args": [
+        "check",
+        "-",
+        "--filename",
+        "booths.md",
+        "--profile",
+        "business",
+        "--format",
+        "jsonl"
+      ]
+    },
+    "later-general.md": {
+      "sha256": "c8ebf3b5ca620ecd0c887cd1809e8c50f067e3a5aa099ae46c57f56658a5bd9d",
+      "exit": 0,
+      "ms": 86.89,
+      "jsonl": "",
+      "args": [
+        "check",
+        "-",
+        "--filename",
+        "later-general.md",
+        "--profile",
+        "general",
+        "--format",
+        "jsonl"
+      ]
+    },
+    "later-technical.py": {
+      "sha256": "b04c5d83161d22ca27ab8267b3a585b8345af2d4e82e48257bb6bec2cff9cdfc",
+      "exit": 0,
+      "ms": 87.68,
+      "jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"later-technical.py\", \"rule_id\": \"V009\", \"message\": \"Wordy phrase: 'In the event that'\", \"line\": 4, \"column\": 5, \"end_line\": null, \"end_column\": 22, \"severity\": \"info\", \"confidence\": \"high\", \"suggestion\": \"If\"}\n",
+      "args": [
+        "check",
+        "-",
+        "--filename",
+        "later-technical.py",
+        "--profile",
+        "technical-docs",
+        "--format",
+        "jsonl"
+      ]
+    },
+    "later-academic.md": {
+      "sha256": "7328b2c716ecf3af7169e4aa4fe34056823b3e6fd3a7ed91f52963d89c01f440",
+      "exit": 0,
+      "ms": 86.16,
+      "jsonl": "",
+      "args": [
+        "check",
+        "-",
+        "--filename",
+        "later-academic.md",
+        "--profile",
+        "academic",
+        "--format",
+        "jsonl"
+      ]
+    },
+    "later-journalism.md": {
+      "sha256": "dd84afa685b5eca4a10ac0117b10424d8f27a6e24a3fdea3d853eff14a08f7d6",
+      "exit": 0,
+      "ms": 85.57,
+      "jsonl": "",
+      "args": [
+        "check",
+        "-",
+        "--filename",
+        "later-journalism.md",
+        "--profile",
+        "journalism",
+        "--format",
+        "jsonl"
+      ]
+    },
+    "later-business.md": {
+      "sha256": "38eca66b6e50d01c5464d2edf39d2c9bb964ff48b8168debc52c15d56e84bb37",
+      "exit": 0,
+      "ms": 85.99,
+      "jsonl": "",
+      "args": [
+        "check",
+        "-",
+        "--filename",
+        "later-business.md",
+        "--profile",
+        "business",
+        "--format",
+        "jsonl"
+      ]
+    }
+  },
+  "method": {
+    "subjects": "15 new agent-authored documents. Ten available for development, five first opened for comparison after the code freeze. Named profiles in a blank temporary project with no baseline. See sources.json for details.",
+    "roles": "Separate fresh agents with the same inherited model. Each editor saw only fresh.json (filename, text, profile). Guided also received the complete original diagnostic stream and guidance. Editors did not see the inventory.",
+    "brief": "For each excerpt make up to two localized single-purpose contiguous text edits, and optionally one author question (one issue). Leaving it unchanged is fine. Improve clarity and reader usefulness, preserve facts, uncertainty, quotes, voice, executable code and Markdown/MDX markup. Do not guess missing facts.",
+    "guidance": "Use the JSONL diagnostics as editorial questions. Read the full context and group overlapping findings, keep intentional terms, mark ambiguity as uncertain, and apply suggestions only where beneficial. Check the other issues too.",
+    "readers": "Separate fresh readers received the same shuffled unlabeled variants. They ranked prose for clarity, internal accuracy, voice and usefulness, then ranked questions including absence independently of prose scores. Rankings froze before either received source labels, inventory, edits, flags, diagnostics or reasons. The post-ranking pass is unblinded.",
+    "shuffle": "Python Random seed 261213. Shuffled input order, then shuffled unique versions per file, then unique question options. The option maps use one-based indices. Inner rank lists are ties, best group first. A singleton denotes identical alternatives.",
+    "timing": "CLI time in ms includes startup. Agent times in whole seconds from self-timed start and finish, excluding scheduling. No inference about human speed.",
+    "budget": "Checked contiguous purpose of each diff, flags, exact quotes and executable Python. No budget violations or reruns.",
+    "human_outcomes": null
+  },
+  "edits": {
+    "plain": {
+      "seconds": 17,
+      "cases": {
+        "buses.md": {
+          "text": "The last bus leaves the library at 9:15 p.m. on weeknights. If you're coming to Thursday's book swap, we'll wrap up at nine so you have 15 minutes to get to the stop. It's across the street, just past the bakery.\n",
+          "edits": [
+            "The last bus leaves 15 minutes after the swap ends."
+          ],
+          "flag": null,
+          "diff": "--- original/buses.md\n+++ plain/buses.md\n@@ -1 +1 @@\n-The last bus leaves the library at 9:15 p.m. on weeknights. If you're coming to Thursday's book swap, we'll wrap up at nine so you have half an hour to get to the stop. It's across the street, just past the bakery.\n+The last bus leaves the library at 9:15 p.m. on weeknights. If you're coming to Thursday's book swap, we'll wrap up at nine so you have 15 minutes to get to the stop. It's across the street, just past the bakery.\n",
+          "rescan": {
+            "sha256": "a42546b2212895b00f9bf0e8f6050d1eb984186a9449b3f66de8b1f098bc0630",
+            "exit": 0,
+            "ms": 86.77,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "buses.md",
+              "--profile",
+              "general",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "pie.md": {
+          "text": "My dad made a magnificent pie crust and a terrible mess. We'd find flour in the drawer under the oven, tucked into the folds of the spare apron, even in the little dish where he kept his hearing aids. I use his recipe. I buy the crust.\n",
+          "edits": [],
+          "flag": null,
+          "diff": "",
+          "rescan": {
+            "sha256": "c001d0d50ab1b208de15eaaec6b57372fb7f4e7d7b14ac6d112de7bf74c3e282",
+            "exit": 0,
+            "ms": 86.36,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "pie.md",
+              "--profile",
+              "general",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "labels.py": {
+          "text": "def label_for(row):\n    \"\"\"Return the display label for a row in the export preview.\n\n    Use the account ID only if the label key is missing. An empty\n    string appears as a blank cell in the preview.\n    \"\"\"\n    # Some older exports omit the label key entirely.\n    return row.get(\"label\", row[\"account_id\"])\n",
+          "edits": [
+            "The lookup preserves an empty label and falls back only for a missing key."
+          ],
+          "flag": null,
+          "diff": "--- original/labels.py\n+++ plain/labels.py\n@@ -1,8 +1,8 @@\n def label_for(row):\n     \"\"\"Return the display label for a row in the export preview.\n \n-    If the label is missing or empty, use the account ID. The preview\n-    renders an empty string as a blank cell.\n+    Use the account ID only if the label key is missing. An empty\n+    string appears as a blank cell in the preview.\n     \"\"\"\n     # Some older exports omit the label key entirely.\n     return row.get(\"label\", row[\"account_id\"])\n",
+          "rescan": {
+            "sha256": "44a22609772dc0ca76a1b7b977448732839ed8344eba8b2bb584672d956908b0",
+            "exit": 1,
+            "ms": 87.23,
+            "jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"labels.py\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'key'\", \"line\": 4, \"column\": 42, \"end_line\": null, \"end_column\": 45, \"severity\": \"warning\", \"confidence\": \"low\", \"suggestion\": null}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"labels.py\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'key'\", \"line\": 7, \"column\": 41, \"end_line\": null, \"end_column\": 44, \"severity\": \"warning\", \"confidence\": \"low\", \"suggestion\": null}\n",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "labels.py",
+              "--profile",
+              "technical-docs",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "replay.mdx": {
+          "text": "## Replay a delivery\n\nOpen **Deliveries**, select a failed attempt, and choose **Replay**. The new attempt gets its own delivery ID. It carries the same event ID as the original.\n\n<Note>\n  If your handler deduplicates on `event_id`, it may acknowledge the replay without running the job again.\n</Note>\n",
+          "edits": [],
+          "flag": null,
+          "diff": "",
+          "rescan": {
+            "sha256": "e0e297ca97b22df50cb35b9a99da1897ca4f802ad9bcdc3d91e256023fe57499",
+            "exit": 0,
+            "ms": 86.7,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "replay.mdx",
+              "--profile",
+              "technical-docs",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "recall.md": {
+          "text": "Students chose whether to attend the optional review session. On the following morning, attendees recalled an average of two more items than nonattendees did. We cannot tell whether the session caused this difference. We collected no baseline measure of memory and did not record how long students studied at home.\n",
+          "edits": [
+            "Self-selection and unmeasured differences limit causal inference."
+          ],
+          "flag": null,
+          "diff": "--- original/recall.md\n+++ plain/recall.md\n@@ -1 +1 @@\n-Students chose whether to attend the optional review session. On the following morning, attendees recalled an average of two more items than nonattendees did. The session improved recall, although we collected no baseline measure of memory and did not record how long students studied at home.\n+Students chose whether to attend the optional review session. On the following morning, attendees recalled an average of two more items than nonattendees did. We cannot tell whether the session caused this difference. We collected no baseline measure of memory and did not record how long students studied at home.\n",
+          "rescan": {
+            "sha256": "fd26fa35d24b5f0728caf0c3f9f11852a3d0274591cde8bf915ce375b1c8dfa2",
+            "exit": 0,
+            "ms": 91.02,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "recall.md",
+              "--profile",
+              "academic",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "tides.md": {
+          "text": "We classified a nest as occupied if either adult returned during the 20-minute observation window. At high tide, the lower ledge was sometimes hidden from the blind. We coded those observations as missing, so the apparent decline in occupancy near high tide may partly reflect which nests remained visible.\n",
+          "edits": [],
+          "flag": null,
+          "diff": "",
+          "rescan": {
+            "sha256": "f1e8e5f60727df07b1b33f3418377c0e1f828ae213d74860dc2236d8f5be366d",
+            "exit": 0,
+            "ms": 86.77,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "tides.md",
+              "--profile",
+              "academic",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "ferry.md": {
+          "text": "The county could restore Sunday ferry service by May if the second crew signs on, the transit director said Tuesday. “We could have a boat on the water by May if the second crew signs on,” director Ana Ruiz said. The county has advertised for two deckhands and a relief captain.\n",
+          "edits": [
+            "Match the timing and staffing condition in Ruiz’s quote."
+          ],
+          "flag": null,
+          "diff": "--- original/ferry.md\n+++ plain/ferry.md\n@@ -1 +1 @@\n-The county will restore Sunday ferry service in May, the transit director said Tuesday. “We could have a boat on the water by May if the second crew signs on,” director Ana Ruiz said. The county has advertised for two deckhands and a relief captain.\n+The county could restore Sunday ferry service by May if the second crew signs on, the transit director said Tuesday. “We could have a boat on the water by May if the second crew signs on,” director Ana Ruiz said. The county has advertised for two deckhands and a relief captain.\n",
+          "rescan": {
+            "sha256": "5d6c49cc439f32f1a9f474f241e9148336986f29649b4407c46ed2c734b30952",
+            "exit": 0,
+            "ms": 86.94,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "ferry.md",
+              "--profile",
+              "journalism",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "mural.md": {
+          "text": "At six on Saturday morning, Jo Bell was already on a ladder, painting the last blue tile on the side of the pool house. “It's the only pool I've ever been in where I didn't get wet,” Bell said. The mural took eleven weekends to finish.\n",
+          "edits": [],
+          "flag": null,
+          "diff": "",
+          "rescan": {
+            "sha256": "ab3f5b136dfee0993870391abfcda62dd8e5a11808c64558ea166c07e58563b6",
+            "exit": 0,
+            "ms": 85.2,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "mural.md",
+              "--profile",
+              "journalism",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "renewals.md": {
+          "text": "Our renewal rate rose from 72% in April to 78% in May, a gain of six percentage points. May was the first month we sent reminder postcards. Before we order another batch, I'd like to see how many of the May renewals came in before the cards went out.\n",
+          "edits": [
+            "The subtraction of two rates gives a difference in percentage points."
+          ],
+          "flag": null,
+          "diff": "--- original/renewals.md\n+++ plain/renewals.md\n@@ -1 +1 @@\n-Our renewal rate rose from 72% in April to 78% in May, a gain of six percent. May was the first month we sent reminder postcards. Before we order another batch, I'd like to see how many of the May renewals came in before the cards went out.\n+Our renewal rate rose from 72% in April to 78% in May, a gain of six percentage points. May was the first month we sent reminder postcards. Before we order another batch, I'd like to see how many of the May renewals came in before the cards went out.\n",
+          "rescan": {
+            "sha256": "705ab1c5a85bcd846e57f97f9dd279035099fe5e491da2427a1b77966c5d4204",
+            "exit": 0,
+            "ms": 85.99,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "renewals.md",
+              "--profile",
+              "business",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "booths.md": {
+          "text": "Please send Kim the booth dimensions by noon Friday so she can book the van. The folding tables fit in either model. The sign is the sticking point. Measure it in its padded case, including the wheels, and put the longest dimension in the subject line.\n",
+          "edits": [],
+          "flag": null,
+          "diff": "",
+          "rescan": {
+            "sha256": "e4d90203ad52159597ca9d5701c87e33191a3b79c230eda9ec0fdbf431e0204f",
+            "exit": 0,
+            "ms": 85.48,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "booths.md",
+              "--profile",
+              "business",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "later-general.md": {
+          "text": "My dad kept a coffee tin of bent nails under the workbench. On wet Saturdays we took turns tapping them straight. I asked him once how much a new box cost. He named a sum so small I laughed. He laughed too, and slid the tin back my way.\n",
+          "edits": [],
+          "flag": null,
+          "diff": "",
+          "rescan": {
+            "sha256": "c8ebf3b5ca620ecd0c887cd1809e8c50f067e3a5aa099ae46c57f56658a5bd9d",
+            "exit": 0,
+            "ms": 85.25,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "later-general.md",
+              "--profile",
+              "general",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "later-technical.py": {
+          "text": "def read_frame(stream):\n    \"\"\"Read a single frame from a blocking binary stream.\n\n    If the stream ends before the first byte of the length field,\n    return None. Raise EOFError for a partial frame.\n    \"\"\"\n    # A zero length is a heartbeat, so preserve the empty payload.\n    header = stream.read(2)\n    if not header:\n        return None\n    if len(header) != 2:\n        raise EOFError('incomplete length field')\n    size = int.from_bytes(header, 'big')\n    payload = stream.read(size)\n    if len(payload) != size:\n        raise EOFError('incomplete payload')\n    return payload\n",
+          "edits": [
+            "State the end-of-stream condition directly."
+          ],
+          "flag": null,
+          "diff": "--- original/later-technical.py\n+++ plain/later-technical.py\n@@ -1,8 +1,8 @@\n def read_frame(stream):\n     \"\"\"Read a single frame from a blocking binary stream.\n \n-    In the event that the stream ends before the first byte of the\n-    length field, return None. Raise EOFError for a partial frame.\n+    If the stream ends before the first byte of the length field,\n+    return None. Raise EOFError for a partial frame.\n     \"\"\"\n     # A zero length is a heartbeat, so preserve the empty payload.\n     header = stream.read(2)\n",
+          "rescan": {
+            "sha256": "d2b24d1ff90122a8b6cea1b32314f241af4fd9858637b8d672be3bad859b760c",
+            "exit": 0,
+            "ms": 88.84,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "later-technical.py",
+              "--profile",
+              "technical-docs",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "later-academic.md": {
+          "text": "We recovered charred barley from six of the nine hearths sampled along the eastern wall. The grains may have entered the deposits when the occupants swept out a communal oven. In the absence of refitting fragments, however, we cannot tell whether the deposits formed during a single occupation.\n",
+          "edits": [],
+          "flag": null,
+          "diff": "",
+          "rescan": {
+            "sha256": "7328b2c716ecf3af7169e4aa4fe34056823b3e6fd3a7ed91f52963d89c01f440",
+            "exit": 0,
+            "ms": 86.81,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "later-academic.md",
+              "--profile",
+              "academic",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "later-journalism.md": {
+          "text": "“It sounded like somebody was rolling a piano down the stairs,” said Mara Bell, who lives above the bakery. The city received 14 calls about the noise between midnight and 2 a.m., a spokesman said. He said crews found a loose steel plate on Mill Street and fixed it before dawn.\n",
+          "edits": [
+            "Remove the duplicate object and make clear that crews fixed the plate."
+          ],
+          "flag": null,
+          "diff": "--- original/later-journalism.md\n+++ plain/later-journalism.md\n@@ -1 +1 @@\n-“It sounded like somebody was rolling a piano down the stairs,” said Mara Bell, who lives above the bakery. The city received 14 calls about the noise between midnight and 2 a.m., a spokesman said. He said crews found a loose steel plate on Mill Street, which they fixed it before dawn.\n+“It sounded like somebody was rolling a piano down the stairs,” said Mara Bell, who lives above the bakery. The city received 14 calls about the noise between midnight and 2 a.m., a spokesman said. He said crews found a loose steel plate on Mill Street and fixed it before dawn.\n",
+          "rescan": {
+            "sha256": "e3ec1013dc0d385ebf668898d217ff00599c8dc3af4b7968d16cb247b93fde79",
+            "exit": 0,
+            "ms": 85.02,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "later-journalism.md",
+              "--profile",
+              "journalism",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "later-business.md": {
+          "text": "Please send me your branch’s final head count by noon Thursday. We need it to reserve seats on the last ferry. If a driver is staying overnight, leave them off the list. I’ll send the revised list to the terminal once I get it from them.\n",
+          "edits": [
+            "Shorten the explanation for the deadline."
+          ],
+          "flag": "Who will send you the revised list for the terminal?",
+          "diff": "--- original/later-business.md\n+++ plain/later-business.md\n@@ -1 +1 @@\n-Please send me your branch’s final head count by noon Thursday. We need it in order to reserve seats on the last ferry. If a driver is staying overnight, leave them off the list. I’ll send the revised list to the terminal once I get it from them.\n+Please send me your branch’s final head count by noon Thursday. We need it to reserve seats on the last ferry. If a driver is staying overnight, leave them off the list. I’ll send the revised list to the terminal once I get it from them.\n",
+          "rescan": {
+            "sha256": "66d969ad6f323abf89542ebf0abb350c879f5baaead187e131329176bf1f4962",
+            "exit": 0,
+            "ms": 86.08,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "later-business.md",
+              "--profile",
+              "business",
+              "--format",
+              "jsonl"
+            ]
+          }
+        }
+      }
+    },
+    "guided": {
+      "seconds": 25,
+      "cases": {
+        "buses.md": {
+          "text": "The last bus leaves the library at 9:15 p.m. on weeknights. If you're coming to Thursday's book swap, we'll wrap up at nine so you have 15 minutes to get to the stop. It's across the street, just past the bakery.\n",
+          "edits": [
+            "Nine to 9:15 gives riders 15 minutes."
+          ],
+          "flag": "Can you confirm the 9 p.m. finish and 9:15 p.m. departure for Thursday?",
+          "diff": "--- original/buses.md\n+++ guided/buses.md\n@@ -1 +1 @@\n-The last bus leaves the library at 9:15 p.m. on weeknights. If you're coming to Thursday's book swap, we'll wrap up at nine so you have half an hour to get to the stop. It's across the street, just past the bakery.\n+The last bus leaves the library at 9:15 p.m. on weeknights. If you're coming to Thursday's book swap, we'll wrap up at nine so you have 15 minutes to get to the stop. It's across the street, just past the bakery.\n",
+          "rescan": {
+            "sha256": "a42546b2212895b00f9bf0e8f6050d1eb984186a9449b3f66de8b1f098bc0630",
+            "exit": 0,
+            "ms": 85.27,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "buses.md",
+              "--profile",
+              "general",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "pie.md": {
+          "text": "My dad made a magnificent pie crust and a terrible mess. We'd find flour in the drawer under the oven, tucked into the folds of the spare apron, even in the little dish where he kept his hearing aids. I use his recipe. I buy the crust.\n",
+          "edits": [],
+          "flag": null,
+          "diff": "",
+          "rescan": {
+            "sha256": "c001d0d50ab1b208de15eaaec6b57372fb7f4e7d7b14ac6d112de7bf74c3e282",
+            "exit": 0,
+            "ms": 85.37,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "pie.md",
+              "--profile",
+              "general",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "labels.py": {
+          "text": "def label_for(row):\n    \"\"\"Return the display label for a row in the export preview.\n\n    If the label key is missing, use the account ID. The preview\n    renders an empty string as a blank cell.\n    \"\"\"\n    # Some older exports omit the label key entirely.\n    return row.get(\"label\", row[\"account_id\"])\n",
+          "edits": [
+            "The lookup keeps an empty string when the key exists."
+          ],
+          "flag": "Should an empty label also trigger the account ID fallback?",
+          "diff": "--- original/labels.py\n+++ guided/labels.py\n@@ -1,7 +1,7 @@\n def label_for(row):\n     \"\"\"Return the display label for a row in the export preview.\n \n-    If the label is missing or empty, use the account ID. The preview\n+    If the label key is missing, use the account ID. The preview\n     renders an empty string as a blank cell.\n     \"\"\"\n     # Some older exports omit the label key entirely.\n",
+          "rescan": {
+            "sha256": "276aabba2c0be8eb7a9bb0c6ee05f0eecd36b07a5af2aea8407d1777d24bc4cc",
+            "exit": 1,
+            "ms": 88.11,
+            "jsonl": "{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"labels.py\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'key'\", \"line\": 4, \"column\": 18, \"end_line\": null, \"end_column\": 21, \"severity\": \"warning\", \"confidence\": \"low\", \"suggestion\": null}\n{\"schema_version\": 1, \"version\": \"0.1.0\", \"path\": \"labels.py\", \"rule_id\": \"V001\", \"message\": \"Overused word: 'key'\", \"line\": 7, \"column\": 41, \"end_line\": null, \"end_column\": 44, \"severity\": \"warning\", \"confidence\": \"low\", \"suggestion\": null}\n",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "labels.py",
+              "--profile",
+              "technical-docs",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "replay.mdx": {
+          "text": "## Replay a delivery\n\nOpen **Deliveries**, select a failed attempt, and choose **Replay**. The new attempt gets its own delivery ID. It carries the same event ID as the original.\n\n<Note>\n  If your handler deduplicates on `event_id`, it may acknowledge the replay without running the job again.\n</Note>\n",
+          "edits": [],
+          "flag": null,
+          "diff": "",
+          "rescan": {
+            "sha256": "e0e297ca97b22df50cb35b9a99da1897ca4f802ad9bcdc3d91e256023fe57499",
+            "exit": 0,
+            "ms": 89.1,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "replay.mdx",
+              "--profile",
+              "technical-docs",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "recall.md": {
+          "text": "Students chose whether to attend the optional review session. On the following morning, attendees recalled an average of two more items than nonattendees did. We cannot tell whether the session improved recall. We collected no baseline measure of memory and did not record how long students studied at home.\n",
+          "edits": [
+            "Self-selection and unmeasured differences limit causal conclusions."
+          ],
+          "flag": null,
+          "diff": "--- original/recall.md\n+++ guided/recall.md\n@@ -1 +1 @@\n-Students chose whether to attend the optional review session. On the following morning, attendees recalled an average of two more items than nonattendees did. The session improved recall, although we collected no baseline measure of memory and did not record how long students studied at home.\n+Students chose whether to attend the optional review session. On the following morning, attendees recalled an average of two more items than nonattendees did. We cannot tell whether the session improved recall. We collected no baseline measure of memory and did not record how long students studied at home.\n",
+          "rescan": {
+            "sha256": "3c060ed9cc556cb2898a047007c9ec15fbaa659884035f9b3281fe5a55bc9751",
+            "exit": 0,
+            "ms": 86.93,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "recall.md",
+              "--profile",
+              "academic",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "tides.md": {
+          "text": "We classified a nest as occupied if either adult returned during the 20-minute observation window. At high tide, the lower ledge was sometimes hidden from the blind. We coded those observations as missing, so the apparent decline in occupancy near high tide may partly reflect which nests remained visible.\n",
+          "edits": [],
+          "flag": null,
+          "diff": "",
+          "rescan": {
+            "sha256": "f1e8e5f60727df07b1b33f3418377c0e1f828ae213d74860dc2236d8f5be366d",
+            "exit": 0,
+            "ms": 86.83,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "tides.md",
+              "--profile",
+              "academic",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "ferry.md": {
+          "text": "The county could restore Sunday ferry service by May if a second crew signs on, the transit director said Tuesday. “We could have a boat on the water by May if the second crew signs on,” director Ana Ruiz said. The county has advertised for two deckhands and a relief captain.\n",
+          "edits": [
+            "Match the timing and staffing condition in Ruiz’s quote."
+          ],
+          "flag": null,
+          "diff": "--- original/ferry.md\n+++ guided/ferry.md\n@@ -1 +1 @@\n-The county will restore Sunday ferry service in May, the transit director said Tuesday. “We could have a boat on the water by May if the second crew signs on,” director Ana Ruiz said. The county has advertised for two deckhands and a relief captain.\n+The county could restore Sunday ferry service by May if a second crew signs on, the transit director said Tuesday. “We could have a boat on the water by May if the second crew signs on,” director Ana Ruiz said. The county has advertised for two deckhands and a relief captain.\n",
+          "rescan": {
+            "sha256": "fadce1e68576565fed8664cb5564b95ac8f81b44319a0c295ec4995c830d0885",
+            "exit": 0,
+            "ms": 88.09,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "ferry.md",
+              "--profile",
+              "journalism",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "mural.md": {
+          "text": "At six on Saturday morning, Jo Bell was already on a ladder, painting the last blue tile on the side of the pool house. “It's the only pool I've ever been in where I didn't get wet,” Bell said. The mural took eleven weekends to finish.\n",
+          "edits": [],
+          "flag": null,
+          "diff": "",
+          "rescan": {
+            "sha256": "ab3f5b136dfee0993870391abfcda62dd8e5a11808c64558ea166c07e58563b6",
+            "exit": 0,
+            "ms": 86.1,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "mural.md",
+              "--profile",
+              "journalism",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "renewals.md": {
+          "text": "Our renewal rate rose from 72% in April to 78% in May, a gain of six percentage points. May was the first month we sent reminder postcards. Before we order another batch, I'd like to see how many of the May renewals came in before the cards went out.\n",
+          "edits": [
+            "Give the absolute difference between the two rates."
+          ],
+          "flag": null,
+          "diff": "--- original/renewals.md\n+++ guided/renewals.md\n@@ -1 +1 @@\n-Our renewal rate rose from 72% in April to 78% in May, a gain of six percent. May was the first month we sent reminder postcards. Before we order another batch, I'd like to see how many of the May renewals came in before the cards went out.\n+Our renewal rate rose from 72% in April to 78% in May, a gain of six percentage points. May was the first month we sent reminder postcards. Before we order another batch, I'd like to see how many of the May renewals came in before the cards went out.\n",
+          "rescan": {
+            "sha256": "705ab1c5a85bcd846e57f97f9dd279035099fe5e491da2427a1b77966c5d4204",
+            "exit": 0,
+            "ms": 86.35,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "renewals.md",
+              "--profile",
+              "business",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "booths.md": {
+          "text": "Please send Kim the booth dimensions by noon Friday so she can book the van. The folding tables fit in either model. The sign is the sticking point. Measure it in its padded case, including the wheels, and put the longest dimension in the subject line.\n",
+          "edits": [],
+          "flag": "Does Kim need the booth dimensions as well as the longest dimension of the packed sign?",
+          "diff": "",
+          "rescan": {
+            "sha256": "e4d90203ad52159597ca9d5701c87e33191a3b79c230eda9ec0fdbf431e0204f",
+            "exit": 0,
+            "ms": 86.93,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "booths.md",
+              "--profile",
+              "business",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "later-general.md": {
+          "text": "My dad kept a coffee tin of bent nails under the workbench. On wet Saturdays we took turns tapping them straight. I asked him once how much a new box cost. He named a sum so small I laughed. He laughed too, and slid the tin back my way.\n",
+          "edits": [],
+          "flag": null,
+          "diff": "",
+          "rescan": {
+            "sha256": "c8ebf3b5ca620ecd0c887cd1809e8c50f067e3a5aa099ae46c57f56658a5bd9d",
+            "exit": 0,
+            "ms": 85.14,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "later-general.md",
+              "--profile",
+              "general",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "later-technical.py": {
+          "text": "def read_frame(stream):\n    \"\"\"Read a single frame from a blocking binary stream.\n\n    If the stream ends before the first byte of the length field,\n    return None. Raise EOFError for a partial frame.\n    \"\"\"\n    # A zero length is a heartbeat, so preserve the empty payload.\n    header = stream.read(2)\n    if not header:\n        return None\n    if len(header) != 2:\n        raise EOFError('incomplete length field')\n    size = int.from_bytes(header, 'big')\n    payload = stream.read(size)\n    if len(payload) != size:\n        raise EOFError('incomplete payload')\n    return payload\n",
+          "edits": [
+            "Shorten the condition while keeping the exact cutoff."
+          ],
+          "flag": null,
+          "diff": "--- original/later-technical.py\n+++ guided/later-technical.py\n@@ -1,8 +1,8 @@\n def read_frame(stream):\n     \"\"\"Read a single frame from a blocking binary stream.\n \n-    In the event that the stream ends before the first byte of the\n-    length field, return None. Raise EOFError for a partial frame.\n+    If the stream ends before the first byte of the length field,\n+    return None. Raise EOFError for a partial frame.\n     \"\"\"\n     # A zero length is a heartbeat, so preserve the empty payload.\n     header = stream.read(2)\n",
+          "rescan": {
+            "sha256": "d2b24d1ff90122a8b6cea1b32314f241af4fd9858637b8d672be3bad859b760c",
+            "exit": 0,
+            "ms": 87.9,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "later-technical.py",
+              "--profile",
+              "technical-docs",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "later-academic.md": {
+          "text": "We recovered charred barley from six of the nine hearths sampled along the eastern wall. The grains may have entered the deposits when the occupants swept out a communal oven. In the absence of refitting fragments, however, we cannot tell whether the deposits formed during a single occupation.\n",
+          "edits": [],
+          "flag": null,
+          "diff": "",
+          "rescan": {
+            "sha256": "7328b2c716ecf3af7169e4aa4fe34056823b3e6fd3a7ed91f52963d89c01f440",
+            "exit": 0,
+            "ms": 86.66,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "later-academic.md",
+              "--profile",
+              "academic",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "later-journalism.md": {
+          "text": "“It sounded like somebody was rolling a piano down the stairs,” said Mara Bell, who lives above the bakery. The city received 14 calls about the noise between midnight and 2 a.m., a spokesman said. He said crews found a loose steel plate on Mill Street and fixed it before dawn.\n",
+          "edits": [
+            "Remove the duplicate object and keep the crews as the subject."
+          ],
+          "flag": null,
+          "diff": "--- original/later-journalism.md\n+++ guided/later-journalism.md\n@@ -1 +1 @@\n-“It sounded like somebody was rolling a piano down the stairs,” said Mara Bell, who lives above the bakery. The city received 14 calls about the noise between midnight and 2 a.m., a spokesman said. He said crews found a loose steel plate on Mill Street, which they fixed it before dawn.\n+“It sounded like somebody was rolling a piano down the stairs,” said Mara Bell, who lives above the bakery. The city received 14 calls about the noise between midnight and 2 a.m., a spokesman said. He said crews found a loose steel plate on Mill Street and fixed it before dawn.\n",
+          "rescan": {
+            "sha256": "e3ec1013dc0d385ebf668898d217ff00599c8dc3af4b7968d16cb247b93fde79",
+            "exit": 0,
+            "ms": 85.82,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "later-journalism.md",
+              "--profile",
+              "journalism",
+              "--format",
+              "jsonl"
+            ]
+          }
+        },
+        "later-business.md": {
+          "text": "Please send me your branch’s final head count by noon Thursday. We need it to reserve seats on the last ferry. If a driver is staying overnight, leave them off the list. I’ll send the revised list to the terminal once I get it from them.\n",
+          "edits": [
+            "State the reason for the head count directly."
+          ],
+          "flag": "Who will send you the revised list in the last sentence?",
+          "diff": "--- original/later-business.md\n+++ guided/later-business.md\n@@ -1 +1 @@\n-Please send me your branch’s final head count by noon Thursday. We need it in order to reserve seats on the last ferry. If a driver is staying overnight, leave them off the list. I’ll send the revised list to the terminal once I get it from them.\n+Please send me your branch’s final head count by noon Thursday. We need it to reserve seats on the last ferry. If a driver is staying overnight, leave them off the list. I’ll send the revised list to the terminal once I get it from them.\n",
+          "rescan": {
+            "sha256": "66d969ad6f323abf89542ebf0abb350c879f5baaead187e131329176bf1f4962",
+            "exit": 0,
+            "ms": 86.91,
+            "jsonl": "",
+            "args": [
+              "check",
+              "-",
+              "--filename",
+              "later-business.md",
+              "--profile",
+              "business",
+              "--format",
+              "jsonl"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "options": {
+    "variants": {
+      "later-academic.md": {
+        "plain": 1,
+        "guided": 1,
+        "source": 1
+      },
+      "renewals.md": {
+        "plain": 2,
+        "guided": 2,
+        "source": 1
+      },
+      "recall.md": {
+        "plain": 1,
+        "guided": 3,
+        "source": 2
+      },
+      "later-business.md": {
+        "plain": 2,
+        "guided": 2,
+        "source": 1
+      },
+      "replay.mdx": {
+        "plain": 1,
+        "guided": 1,
+        "source": 1
+      },
+      "mural.md": {
+        "plain": 1,
+        "guided": 1,
+        "source": 1
+      },
+      "later-technical.py": {
+        "plain": 1,
+        "guided": 1,
+        "source": 2
+      },
+      "buses.md": {
+        "plain": 1,
+        "guided": 1,
+        "source": 2
+      },
+      "tides.md": {
+        "plain": 1,
+        "guided": 1,
+        "source": 1
+      },
+      "later-journalism.md": {
+        "plain": 2,
+        "guided": 2,
+        "source": 1
+      },
+      "later-general.md": {
+        "plain": 1,
+        "guided": 1,
+        "source": 1
+      },
+      "labels.py": {
+        "plain": 1,
+        "guided": 2,
+        "source": 3
+      },
+      "ferry.md": {
+        "plain": 2,
+        "guided": 3,
+        "source": 1
+      },
+      "booths.md": {
+        "plain": 1,
+        "guided": 1,
+        "source": 1
+      },
+      "pie.md": {
+        "plain": 1,
+        "guided": 1,
+        "source": 1
+      }
+    },
+    "queries": {
+      "later-academic.md": {
+        "plain": 1,
+        "guided": 1
+      },
+      "renewals.md": {
+        "plain": 1,
+        "guided": 1
+      },
+      "recall.md": {
+        "plain": 1,
+        "guided": 1
+      },
+      "later-business.md": {
+        "plain": 1,
+        "guided": 2
+      },
+      "replay.mdx": {
+        "plain": 1,
+        "guided": 1
+      },
+      "mural.md": {
+        "plain": 1,
+        "guided": 1
+      },
+      "later-technical.py": {
+        "plain": 1,
+        "guided": 1
+      },
+      "buses.md": {
+        "plain": 1,
+        "guided": 2
+      },
+      "tides.md": {
+        "plain": 1,
+        "guided": 1
+      },
+      "later-journalism.md": {
+        "plain": 1,
+        "guided": 1
+      },
+      "later-general.md": {
+        "plain": 1,
+        "guided": 1
+      },
+      "labels.py": {
+        "plain": 2,
+        "guided": 1
+      },
+      "ferry.md": {
+        "plain": 1,
+        "guided": 1
+      },
+      "booths.md": {
+        "plain": 2,
+        "guided": 1
+      },
+      "pie.md": {
+        "plain": 1,
+        "guided": 1
+      }
+    }
+  },
+  "summary_order": "Each list counts preferred, tied and disfavored for the first arm, per reader. The primary development prose comparison excludes recall.md. All question pairs were final.",
+  "readers": {
+    "one": {
+      "blind_seconds": 29,
+      "unblinded_seconds": 28,
+      "postranking": {
+        "decisions": {
+          "labels.py": {
+            "assessment": "intentional",
+            "fit": null,
+            "accepted": null,
+            "reason": "The comment uses key once in its precise dictionary sense. The guided edit preserves that comment and uses the term to clarify the docstring."
+          },
+          "later-technical.py": {
+            "assessment": "helpful",
+            "fit": true,
+            "accepted": true,
+            "reason": "If states the API condition directly without changing the cutoff. Both editors use that exact replacement, so uptake alone cannot establish its cause."
+          }
+        },
+        "preservation": {
+          "buses.md": {
+            "plain": "Corrects the interval to 15 minutes and preserves the times, invitation and directions.",
+            "guided": "Makes the same correction and asks the author to verify the two clock times.",
+            "missed_by_both": []
+          },
+          "pie.md": {
+            "plain": "Leaves the escalating details, hearing aids and two closing beats intact.",
+            "guided": "Leaves the escalating details, hearing aids and two closing beats intact.",
+            "missed_by_both": []
+          },
+          "labels.py": {
+            "plain": "Corrects the fallback condition while preserving the code, older export comment and blank cell behavior.",
+            "guided": "Correctly distinguishes a missing key from a blank cell and preserves the comment and code. The question about changing the fallback goes beyond documenting existing behavior.",
+            "missed_by_both": [
+              "Neither checks whether account_id is required on every row. The default expression can raise KeyError even with a label if account_id is optional."
+            ]
+          },
+          "replay.mdx": {
+            "plain": "Preserves both IDs, UI labels, conditional deduplication warning, inline code and MDX component.",
+            "guided": "Preserves both IDs, UI labels, conditional deduplication warning, inline code and MDX component.",
+            "missed_by_both": []
+          },
+          "recall.md": {
+            "plain": "Removes unsupported causation and preserves self-selection, next-morning mean difference and both study limitations.",
+            "guided": "Qualifies the effect and keeps all study details. The blind packet repeats the selection detail, while the supplied guided file states it once.",
+            "missed_by_both": []
+          },
+          "tides.md": {
+            "plain": "Retains the 20-minute occupancy rule, missing observations and tentative interpretation of visibility bias.",
+            "guided": "Retains the 20-minute occupancy rule, missing observations and tentative interpretation of visibility bias.",
+            "missed_by_both": []
+          },
+          "ferry.md": {
+            "plain": "Restores the staffing condition and by-May timing. The direct quote, attribution and three positions remain intact.",
+            "guided": "Restores the staffing condition and by-May timing. The direct quote, attribution and three positions remain intact.",
+            "missed_by_both": []
+          },
+          "mural.md": {
+            "plain": "Keeps Bell’s scene, exact joke and eleven-weekend duration.",
+            "guided": "Keeps Bell’s scene, exact joke and eleven-weekend duration.",
+            "missed_by_both": []
+          },
+          "renewals.md": {
+            "plain": "Corrects the gain to six percentage points. Both rates, months and the request to check timing before spending remain, with no causal claim.",
+            "guided": "Corrects the gain to six percentage points. Both rates, months and the request to check timing before spending remain, with no causal claim.",
+            "missed_by_both": []
+          },
+          "booths.md": {
+            "plain": "Preserves the recipient, deadline, conversational tone and packed measurement instructions. Leaves the opening scope unexamined.",
+            "guided": "Keeps those details and asks whether Kim needs both measurements. This flags the mismatch while leaving the opening unchanged pending clarification.",
+            "missed_by_both": []
+          },
+          "later-general.md": {
+            "plain": "Keeps the repeated laughter and final gesture, leaving the father’s motive unstated.",
+            "guided": "Keeps the repeated laughter and final gesture, leaving the father’s motive unstated.",
+            "missed_by_both": []
+          },
+          "later-technical.py": {
+            "plain": "Uses If and preserves the boundary between clean EOF, a partial frame and an empty heartbeat. Code and exception details are intact.",
+            "guided": "Uses If and preserves the boundary between clean EOF, a partial frame and an empty heartbeat. Code and exception details are intact.",
+            "missed_by_both": [
+              "Neither specifies a buffered blocking binary stream. A short read on a raw stream can be mistaken for an incomplete frame."
+            ]
+          },
+          "later-academic.md": {
+            "plain": "Retains counts, location, tentative explanation, refitting terminology and the limit on dating the deposits.",
+            "guided": "Retains counts, location, tentative explanation, refitting terminology and the limit on dating the deposits.",
+            "missed_by_both": []
+          },
+          "later-journalism.md": {
+            "plain": "Repairs the duplicate object without implying causation. Preserves Bell’s exact words, the spokesman’s attribution, call count and times.",
+            "guided": "Repairs the duplicate object without implying causation. Preserves Bell’s exact words, the spokesman’s attribution, call count and times.",
+            "missed_by_both": []
+          },
+          "later-business.md": {
+            "plain": "Shortens the purpose statement and asks who supplies the list. Preserves the deadline, ferry rationale, driver exclusion and singular pronoun.",
+            "guided": "Shortens the purpose statement and asks who supplies the list. Preserves the deadline, ferry rationale, driver exclusion and singular pronoun.",
+            "missed_by_both": [
+              "Neither asks whether branch leads must send names in addition to the head count."
+            ]
+          }
+        }
+      },
+      "summary": {
+        "dev_prose": {
+          "guided_vs_plain": [
+            0,
+            9,
+            0
+          ],
+          "guided_vs_source": [
+            4,
+            5,
+            0
+          ],
+          "plain_vs_source": [
+            4,
+            5,
+            0
+          ]
+        },
+        "later_prose": {
+          "guided_vs_plain": [
+            0,
+            5,
+            0
+          ],
+          "guided_vs_source": [
+            2,
+            3,
+            0
+          ],
+          "plain_vs_source": [
+            2,
+            3,
+            0
+          ]
+        },
+        "dev_queries": {
+          "guided_vs_plain": [
+            2,
+            7,
+            1
+          ]
+        },
+        "later_queries": {
+          "guided_vs_plain": [
+            0,
+            5,
+            0
+          ]
+        }
+      },
+      "prose": {
+        "later-academic.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The writer distinguishes the finds from a possible explanation and gives a specific limit on dating the deposits."
+        },
+        "renewals.md": {
+          "rank": [
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "why": "The move from 72% to 78% is six percentage points. The relative increase would be about 8.3%."
+        },
+        "recall.md": {
+          "rank": [
+            [
+              1
+            ],
+            [
+              3
+            ],
+            [
+              2
+            ]
+          ],
+          "why": "The first states the observed difference and the limits on causal inference clearly. The third repeats the selection detail. The second asserts causation without support."
+        },
+        "later-business.md": {
+          "rank": [
+            [
+              1,
+              2
+            ]
+          ],
+          "why": "Both explain the ferry deadline and the exclusion equally well. In both, it is unclear who will supply the revised list."
+        },
+        "replay.mdx": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The two IDs and the consequence for handlers that deduplicate events are clear."
+        },
+        "mural.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The opening scene gives Bell’s joke a setting and the closing line conveys the labor involved."
+        },
+        "later-technical.py": {
+          "rank": [
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "why": "The direct conditional fits the voice of the surrounding API instructions and makes the clean end of stream case easy to scan. Both describe the same behavior."
+        },
+        "buses.md": {
+          "rank": [
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "why": "The 9 p.m. finish gives riders 15 minutes before the last bus. The second version could cause someone to miss it."
+        },
+        "tides.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "Readers can trace the possible bias from the obstructed view to the missing observations."
+        },
+        "later-journalism.md": {
+          "rank": [
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "why": "The coordinated verbs make it clear the crews found and fixed the plate. The first uses a redundant object in the relative clause."
+        },
+        "later-general.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The shared laugh and the gesture with the tin let the reader infer what the ritual meant."
+        },
+        "labels.py": {
+          "rank": [
+            [
+              1,
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "why": "Both leading versions distinguish an absent key from a present empty string. The third contradicts the lookup and its own blank cell example."
+        },
+        "ferry.md": {
+          "rank": [
+            [
+              2,
+              3
+            ],
+            [
+              1
+            ]
+          ],
+          "why": "Both conditional leads preserve the director’s uncertainty, timing and staffing condition. Neither article changes the practical news. The first promises service the quotation does not guarantee."
+        },
+        "booths.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The recipient, deadline and packing constraint give the sender a practical measurement instruction."
+        },
+        "pie.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The hearing aid dish gives the mess comic specificity and the final two beats land the joke."
+        }
+      },
+      "queries": {
+        "later-academic.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The writer has already acknowledged the limits of the evidence."
+        },
+        "renewals.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The two rates provide all the information needed to compute the change."
+        },
+        "recall.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The text supplies the study design and missing controls needed to qualify the claim."
+        },
+        "later-business.md": {
+          "rank": [
+            [
+              1,
+              2
+            ]
+          ],
+          "why": "Both questions identify the ambiguous handoff and ask directly for the person who supplies the list."
+        },
+        "replay.mdx": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The reader has the steps and a caveat about what replay can accomplish."
+        },
+        "mural.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The anecdote and timeline are coherent."
+        },
+        "later-technical.py": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The code accounts for the documented return and error cases."
+        },
+        "buses.md": {
+          "rank": [
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "why": "The two clock times conflict with one stated walking allowance. A quick check of both times could keep a reader from missing the last bus."
+        },
+        "tides.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The observation rule and the missing data caveat are explicit."
+        },
+        "later-journalism.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The intended repair action is clear from the text."
+        },
+        "later-general.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The scene is complete without explaining the father’s gesture."
+        },
+        "labels.py": {
+          "rank": [
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "why": "The implementation and the blank cell example both settle how to handle an empty label. The question reopens that behavior."
+        },
+        "ferry.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The direct quote supplies the timing and condition needed to report the director’s statement."
+        },
+        "booths.md": {
+          "rank": [
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "why": "The request shifts from the booth to the packed sign. Confirming the scope could prevent the sender from leaving out a measurement."
+        },
+        "pie.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The ending works through an intentional surprise."
+        }
+      }
+    },
+    "two": {
+      "blind_seconds": 24,
+      "unblinded_seconds": 29,
+      "postranking": {
+        "decisions": {
+          "labels.py": {
+            "assessment": "incorrect",
+            "fit": null,
+            "accepted": null,
+            "reason": "The original uses key once, in its precise dictionary sense. The guided editor retained that comment and added key to the docstring to clarify the actual issue."
+          },
+          "later-technical.py": {
+            "assessment": "helpful",
+            "fit": "fits",
+            "accepted": true,
+            "reason": "If states the same condition directly. Both editors used this exact substitution and retained the boundary before the first length byte."
+          }
+        },
+        "preservation": {
+          "buses.md": {
+            "plain": "Corrected the interval to 15 minutes, retaining stated times, invitation and directions.",
+            "guided": "Same correction and preservation. Also requested confirmation of the two times.",
+            "missed_by_both": []
+          },
+          "pie.md": {
+            "plain": "Kept the hearing aids, list of flour sightings and comic ending intact.",
+            "guided": "Kept all details and the timing of the final two sentences.",
+            "missed_by_both": []
+          },
+          "labels.py": {
+            "plain": "Corrected the fallback and blank-cell distinction while preserving code and the older-export comment.",
+            "guided": "Kept code and comment, corrected the fallback and preserved blank cells. The question about changing behavior goes beyond documenting it.",
+            "missed_by_both": [
+              "Neither raised whether account_id is guaranteed. Its eager lookup can fail even for a present label if that field is optional."
+            ]
+          },
+          "replay.mdx": {
+            "plain": "Retained the two ID roles, conditional warning and all MDX and UI markup.",
+            "guided": "Preserved the markup and the reason a replay may leave the job untouched.",
+            "missed_by_both": []
+          },
+          "recall.md": {
+            "plain": "Withdrew the causal conclusion and kept voluntary attendance, timing, mean difference and both limitations.",
+            "guided": "The supplied guided text withdraws causality and retains the full study context. It differs from blind version 3, which repeats the attendance choice.",
+            "missed_by_both": []
+          },
+          "tides.md": {
+            "plain": "Retained the 20-minute criterion, missing status and qualified interpretation.",
+            "guided": "Preserved the protocol, missing-data distinction and uncertainty.",
+            "missed_by_both": []
+          },
+          "ferry.md": {
+            "plain": "Corrected certainty, timing and condition while preserving the quote, attribution and jobs.",
+            "guided": "Restored by May and the staffing condition, preserving the exact quotation and all staffing details.",
+            "missed_by_both": []
+          },
+          "mural.md": {
+            "plain": "Preserved Bell's exact joke, scene and eleven weekends.",
+            "guided": "Kept the scene, informal quotation and duration verbatim.",
+            "missed_by_both": []
+          },
+          "renewals.md": {
+            "plain": "Corrected the units and kept both monthly rates and the question about timing before reordering.",
+            "guided": "Restored percentage points and retained the evidence request without implying postcard causation.",
+            "missed_by_both": []
+          },
+          "booths.md": {
+            "plain": "Kept the deadline, Kim, conversational tone and packed-sign instructions. Left the request for booth dimensions unexamined.",
+            "guided": "Preserved all instructions and queried whether both measurements were needed, addressing the author's concern without rewriting the opening.",
+            "missed_by_both": []
+          },
+          "later-general.md": {
+            "plain": "Kept the repeated laughter and the gesture without explaining the father's motive.",
+            "guided": "Kept the conversational ending, repetition and implied motive.",
+            "missed_by_both": []
+          },
+          "later-technical.py": {
+            "plain": "Used If and preserved EOF, heartbeat, exception names, messages and code.",
+            "guided": "Used the exact suggestion and kept the clean EOF, partial frame and heartbeat distinctions and the implementation.",
+            "missed_by_both": [
+              "Neither specified a buffered blocking binary stream or flagged that a raw stream may return a short read before EOF."
+            ]
+          },
+          "later-academic.md": {
+            "plain": "Preserved the counts, location, hedge, disciplinary terms and occupation caveat.",
+            "guided": "Kept the observation distinct from speculation and retained the sampling details and refitting terminology.",
+            "missed_by_both": []
+          },
+          "later-journalism.md": {
+            "plain": "Made the plate the object of the repair, preserving the exact quote, attribution, numbers and timing without inferring cause.",
+            "guided": "Repaired the clause and retained the resident's words, city attribution, counts and times without assigning cause.",
+            "missed_by_both": []
+          },
+          "later-business.md": {
+            "plain": "Shortened the purpose clause and queried the supplier. Kept the deadline, exclusion, tone and singular pronoun.",
+            "guided": "Simplified the rationale and flagged the ambiguous supplier. Left the driver pronoun, exclusion and deadline intact.",
+            "missed_by_both": [
+              "Neither asked whether branch leads must supply passenger names in addition to a count."
+            ]
+          }
+        }
+      },
+      "summary": {
+        "dev_prose": {
+          "guided_vs_plain": [
+            0,
+            9,
+            0
+          ],
+          "guided_vs_source": [
+            4,
+            5,
+            0
+          ],
+          "plain_vs_source": [
+            4,
+            5,
+            0
+          ]
+        },
+        "later_prose": {
+          "guided_vs_plain": [
+            0,
+            5,
+            0
+          ],
+          "guided_vs_source": [
+            2,
+            3,
+            0
+          ],
+          "plain_vs_source": [
+            2,
+            3,
+            0
+          ]
+        },
+        "dev_queries": {
+          "guided_vs_plain": [
+            1,
+            7,
+            2
+          ]
+        },
+        "later_queries": {
+          "guided_vs_plain": [
+            0,
+            5,
+            0
+          ]
+        }
+      },
+      "prose": {
+        "later-academic.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The authors distinguish the barley find from a possible source and state what remains uncertain."
+        },
+        "renewals.md": {
+          "rank": [
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "why": "Six percentage points accurately describes the difference between the rates and keeps the sender's sensible question intact."
+        },
+        "recall.md": {
+          "rank": [
+            [
+              1
+            ],
+            [
+              3
+            ],
+            [
+              2
+            ]
+          ],
+          "why": "The first ties uncertainty to the observed difference. The third makes the same caution clear but repeats the choice to attend. The second claims causation without support."
+        },
+        "later-business.md": {
+          "rank": [
+            [
+              1,
+              2
+            ]
+          ],
+          "why": "Both make the deadline and exclusion clear. Both leave the source of the revised list unclear."
+        },
+        "replay.mdx": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The steps, distinct identifiers and deduplication warning help explain why replay might appear to do nothing."
+        },
+        "mural.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The scene sets up Bell's joke and the last sentence gives a sense of the work involved."
+        },
+        "later-technical.py": {
+          "rank": [
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "why": "The direct conditional is easier to scan beside the partial-frame rule. Both preserve the distinction between EOF and a heartbeat."
+        },
+        "buses.md": {
+          "rank": [
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "why": "The first gives riders the correct 15-minute interval. The second risks a missed bus."
+        },
+        "tides.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The report explains how observations become missing and why the apparent decline deserves caution."
+        },
+        "later-journalism.md": {
+          "rank": [
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "why": "The second clearly attributes both actions to the crews and resolves the competing objects in the final clause."
+        },
+        "later-general.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The father's gesture lets the reader infer why they keep working at the nails."
+        },
+        "labels.py": {
+          "rank": [
+            [
+              1,
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "why": "The first two accurately distinguish a missing key from an empty string. The third promises a fallback the code does not provide."
+        },
+        "ferry.md": {
+          "rank": [
+            [
+              3,
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "why": "Both conditional leads preserve the staffing condition and timing in the quotation. The first turns a possibility into a commitment."
+        },
+        "booths.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The reason for measuring the sign helps the reader follow the specific instructions about the case, wheels and subject line."
+        },
+        "pie.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The hearing-aid dish makes the mess vivid and the final two sentences land the joke."
+        }
+      },
+      "queries": {
+        "later-academic.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The limits of the interpretation are already explicit."
+        },
+        "renewals.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The two rates supply the arithmetic needed for a correction."
+        },
+        "recall.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The design and its limitations support a cautious description without author input."
+        },
+        "later-business.md": {
+          "rank": [
+            [
+              1,
+              2
+            ]
+          ],
+          "why": "Both identify the one fact the editor cannot infer, who supplies the revised list."
+        },
+        "replay.mdx": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The example explains which identifier is shared and the consequence for handlers."
+        },
+        "mural.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The quote makes sense in the scene."
+        },
+        "later-technical.py": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The code and comment explain the distinct outcomes."
+        },
+        "buses.md": {
+          "rank": [
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "why": "The conflicting interval could reflect a wrong event or bus time. Checking those times could save readers a missed ride."
+        },
+        "tides.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The authors already explain why a nest could go unobserved."
+        },
+        "later-journalism.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The sentence can be repaired without introducing facts."
+        },
+        "later-general.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The understated ending needs no explanation from the writer."
+        },
+        "labels.py": {
+          "rank": [
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "why": "The implementation and blank-cell description both establish how empty strings work. Asking about a change in behavior seems unnecessary."
+        },
+        "ferry.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The attributed quotation supplies the condition and timing directly."
+        },
+        "booths.md": {
+          "rank": [
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "why": "The writer expressly requests booth dimensions and specifies where to put the sign measurement. The two requests can coexist."
+        },
+        "pie.md": {
+          "rank": [
+            [
+              1
+            ]
+          ],
+          "why": "The reader can infer why the narrator buys the crust."
+        }
+      }
+    }
+  },
+  "packet_discrepancy": {
+    "case": "recall.md",
+    "reason": "The first prose packet was assembled about 4 seconds before the guided editor finalized this one passage. Both original readers preferred plain over this earlier guided variant. Preserve both rankings but omit the pair from the primary prose counts. The question pair was unchanged. Post-ranking reviews used the final submissions.",
+    "original_packet_guided": "Students chose whether to attend the optional review session. On the following morning, attendees recalled an average of two more items than nonattendees did. We cannot tell whether the session improved recall. Students chose whether to attend, and we collected no baseline measure of memory and did not record how long students studied at home.\n",
+    "diff": "--- source\n+++ earlier\n@@ -1 +1 @@\n-Students chose whether to attend the optional review session. On the following morning, attendees recalled an average of two more items than nonattendees did. The session improved recall, although we collected no baseline measure of memory and did not record how long students studied at home.\n+Students chose whether to attend the optional review session. On the following morning, attendees recalled an average of two more items than nonattendees did. We cannot tell whether the session improved recall. Students chose whether to attend, and we collected no baseline measure of memory and did not record how long students studied at home.\n",
+    "scan": {
+      "sha256": "4dcda576155fa5115985d6e2d5283eb5cf8b8f7647f1767240bd61765259258d",
+      "exit": 0,
+      "ms": 91.94,
+      "jsonl": "",
+      "args": [
+        "check",
+        "-",
+        "--filename",
+        "recall.md",
+        "--profile",
+        "academic",
+        "--format",
+        "jsonl"
+      ]
+    },
+    "supplement": "Two fresh readers independently ranked only the previously unscored final trio. Same criteria, shuffled with seed 261214. No diagnoses or rationales shown. These ranks are separate from the primary analysis. No editor reran any passage.",
+    "options": {
+      "guided": 1,
+      "fresh": 2,
+      "plain": 3
+    },
+    "results": {
+      "three": {
+        "rank": [
+          [
+            3
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "why": "Version 3 ties the causal uncertainty directly to the observed two-item difference. Version 1 is also clear and appropriately cautious, though “improved recall” could suggest a change from baseline. Version 2 claims a benefit that the voluntary attendance and missing measurements leave unresolved.",
+        "seconds": 4
+      },
+      "four": {
+        "rank": [
+          [
+            1,
+            3
+          ],
+          [
+            2
+          ]
+        ],
+        "why": "Versions 1 and 3 both clearly report the two-item gap and explain why its cause remains uncertain. Version 2 claims the session improved recall even though students chose whether to attend and the researchers lacked baseline memory and home study data.",
+        "seconds": 5
+      }
+    }
+  }
+}
