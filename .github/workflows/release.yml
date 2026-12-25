@@ -24,13 +24,16 @@ jobs:
           test "${GITHUB_REF_NAME}" = "v${version}"
 
       - name: Install development and build dependencies
-        run: python -m pip install --upgrade pip '.[dev]'
+        run: python -m pip install --upgrade pip '.[dev]' twine
 
       - name: Run release checks
         run: make check
 
       - name: Build distributions
         run: python -m build
+
+      - name: Check metadata and test the wheel in an isolated environment
+        run: bash .github/check-dist.sh
 
       - name: Retain distributions
         uses: actions/upload-artifact@v7

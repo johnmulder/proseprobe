@@ -2,44 +2,15 @@
 
 ProseProbe 0.1.0 remains unpublished.
 
-## Candidate preparation on December 13, 2026
+## Earlier evidence
 
-The [implementation review](quality/reviews/2026-12-13-improvements/README.md)
-records the nine corrections and the limits of the editing comparison.
+The [December 13 implementation review](quality/reviews/2026-12-13-improvements/README.md)
+records nine corrections and the limits of the editing comparison.
 At `9e2102f`, 4,259 tests and both regression gates passed locally.
 Offline wheel checks passed on Python 3.11, 3.12 and 3.13.
-The [installation guide](README.md#after-publication) separates the planned
-PyPI, pipx and tagged hook commands from the current source installation.
-
-The GitHub environment still requires review by `johnmulder` and allows
-only `v*` tags. It permits self-review and administrator bypass. The public
-PyPI project endpoint returned 404 and no GitHub releases or tags existed
-at this check. Repeat these checks at publication time. Only the private
-PyPI account can confirm the pending publisher.
-
-## Verified source preparation
-
-The source preflight at `2fff536944bb91dff0d5012625b337b2f6979bba` completed
-with a clean worktree matching remote `master`:
-
-- `make check dogfood rule-quality rule-quality-regression nfr-check` passed:
-  3,996 tests, 96.35% coverage against the 90% floor, and the existing curated
-  mismatch sets unchanged at six for all rules and four for production.
-- The [hosted CI matrix](https://github.com/johnmulder/proseprobe/actions/runs/39544639711)
-  passed for that exact source on Python 3.11, 3.12, and 3.13, including the docs
-  and build jobs.
-- The wheel and source archive built, `twine check --strict` passed, four
-  isolated-wheel command/import checks passed, and all ten packaged README URLs
-  returned HTTP 200.
-- [`LICENSE`](LICENSE) already names John Mulder as the 2026 copyright holder.
-- GitHub's `pypi` environment requires review by `johnmulder` and permits only
-  `v*` tags. The remote `release.yml` matches the reviewed workflow, uses that
-  environment, and grants `id-token: write` for trusted publishing.
-
-These results qualify the recorded source. They do not freeze a final release
-candidate after subsequent documentation or metadata changes. No release tag,
-GitHub publication, PyPI upload, or protected-environment approval was performed.
-The private pending PyPI publisher has not been verified.
+The earlier [hosted CI matrix](https://github.com/johnmulder/proseprobe/actions/runs/39544639711)
+covers `2fff536944bb91dff0d5012625b337b2f6979bba` only.
+Repeat the checks on the final candidate.
 
 ## Remaining release work
 
@@ -58,18 +29,17 @@ The private pending PyPI publisher has not been verified.
   make check dogfood rule-quality rule-quality-regression nfr-check
   ```
 
-- [ ] Build and strictly validate distributions from the final candidate.
-  Inspect its packaged README and external documentation/license links, then
-  install its wheel in a new virtual environment and run the command/import
-  smoke checks:
+- [ ] Build from a clean checkout with an active development environment
+  and an empty `dist/`. Run the same [distribution checks](.github/check-dist.sh)
+  as CI and the release workflow. They run Twine in strict mode, install
+  the wheel offline in a fresh environment and test both CLI entry points
+  and the package import. Inspect the packaged README and check its
+  external documentation and license links separately.
 
   ```console
-  make build
-  twine check --strict dist/*
-  proseprobe version
-  proseprobe check --help
-  python -m proseprobe version
-  python -c 'import proseprobe'
+  python -m pip install twine
+  python -m build
+  bash .github/check-dist.sh
   ```
 
 - [ ] Verify the pending PyPI trusted publisher in the private PyPI account
@@ -86,8 +56,11 @@ The private pending PyPI publisher has not been verified.
 
 - [ ] Immediately before publication, confirm no local or remote `v0.1.0` tag
   or GitHub release exists and the PyPI JSON endpoint returns 404. A pending
-  trusted publisher does not reserve the project name. Recheck the environment
-  and workflow protections if their configuration has changed.
+  trusted publisher does not reserve the project name.
+- [ ] Confirm that GitHub still limits the `pypi` environment to `v*` tags and
+  requires review by `johnmulder`. The December 13 check found that self-review
+  and administrator bypass were both allowed. Review the
+  [release workflow](.github/workflows/release.yml) at the final commit.
 
 ## Publication boundary
 

@@ -518,3 +518,12 @@ def test_codecov_authentication_is_isolated_from_tests() -> None:
     assert "use_oidc: true" in uploader
     assert "files: ./coverage-report/coverage.xml" in uploader
     assert "disable_search: true" in uploader
+
+
+def test_ci_and_release_validate_distributions_before_upload() -> None:
+    """Both workflows should test the actual artifacts before sharing them."""
+    for name in ("ci", "release"):
+        workflow = (ROOT / ".github" / "workflows" / f"{name}.yml").read_text()
+        build_job = workflow.split("\n  build:\n", 1)[1]
+        validation = build_job.index("bash .github/check-dist.sh")
+        assert validation < build_job.index("actions/upload-artifact@")
