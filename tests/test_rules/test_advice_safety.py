@@ -119,6 +119,7 @@ def test_usable_advice_fits_the_whole_sentence(
         ("They did not always have the ability to retry.", "guide.md"),
         ("They may still have the ability to retry.", "guide.md"),
         ("Do you have the ability to retry?", "guide.md"),
+        ("Do users have the ability to retry?", "guide.md"),
         ("Do your parents have the ability to retry?", "guide.md"),
         ("We do **not** have the ability to retry.", "guide.md"),
         ("> We do not\n> have the ability to retry.", "guide.md"),

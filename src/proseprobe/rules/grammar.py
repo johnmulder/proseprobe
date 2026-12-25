@@ -281,38 +281,38 @@ class ParticipleChainsRule(Rule):
         issues: list[Issue] = []
         for block in iter_prose_blocks(content, filename):
             for index, (line_num, line) in enumerate(block.lines):
-                match = self._pattern.search(line)
-                if not match or not matches_source_line(content, line_num, match):
-                    continue
-                if self._coordinator.search(match.group()):
-                    # Only the lead-in can wrap. A line-ending noun such as
-                    # "warning" must not gain a complement from the next line.
-                    lead = (
-                        line[: match.start()]
-                        if match.start()
-                        else line.partition(",")[0]
-                    )
-                    if index:
-                        previous = block.lines[index - 1][1].rstrip()
-                        if not match.start() and previous.endswith(","):
-                            lead = previous
-                        else:
-                            lead = previous + "\n" + lead
-                    if self._shared_verb.search(lead.rstrip().removesuffix(",")):
+                for match in self._pattern.finditer(line):
+                    if not matches_source_line(content, line_num, match):
                         continue
-                words = [match.group("first"), match.group("second")]
-                if third := match.group("third"):
-                    words.append(third)
-                issues.append(
-                    Issue(
-                        rule_id=self.id,
-                        message=f"Participle chain: '{', '.join(words)}'",
-                        line=line_num,
-                        column=match.start("first") + 1,
-                        end_column=match.end() + 1,
-                        severity=self.severity,
+                    if self._coordinator.search(match.group()):
+                        # Only the lead-in can wrap. A line-ending noun such as
+                        # "warning" must not gain a complement from the next line.
+                        lead = (
+                            line[: match.start()]
+                            if match.start()
+                            else line.partition(",")[0]
+                        )
+                        if index:
+                            previous = block.lines[index - 1][1].rstrip()
+                            if not match.start() and previous.endswith(","):
+                                lead = previous
+                            else:
+                                lead = previous + "\n" + lead
+                        if self._shared_verb.search(lead.rstrip().removesuffix(",")):
+                            continue
+                    words = [match.group("first"), match.group("second")]
+                    if third := match.group("third"):
+                        words.append(third)
+                    issues.append(
+                        Issue(
+                            rule_id=self.id,
+                            message=f"Participle chain: '{', '.join(words)}'",
+                            line=line_num,
+                            column=match.start("first") + 1,
+                            end_column=match.end() + 1,
+                            severity=self.severity,
+                        )
                     )
-                )
 
         return issues
 

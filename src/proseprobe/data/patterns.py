@@ -60,13 +60,13 @@ COPULA_AVOIDANCE_PATTERNS = [
 
 # Excessive hedging (G002)
 HEDGING_PATTERNS = [
-    r"it\s+is\s+(important|worth|interesting|notable)\s+to\s+note\s+that",
-    r"it(['\u2019]s|\s+is)\s+worth\s+(noting|mentioning|pointing\s+out)",
-    r"it\s+should\s+be\s+(noted|mentioned|pointed\s+out)",
-    r"one\s+(might|could|may)\s+(argue|say|note)",
+    r"\bit\s+is\s+(important|worth|interesting|notable)\s+to\s+note\s+that\b",
+    r"\bit(['\u2019]s|\s+is)\s+worth\s+(noting|mentioning|pointing\s+out)\b",
+    r"\bit\s+should\s+be\s+(noted|mentioned|pointed\s+out)\b",
+    r"\bone\s+(might|could|may)\s+(argue|say|note)\b",
     r"\b(?:arguably|perhaps|possibly|potentially)\b",
-    r"to\s+some\s+(extent|degree)",
-    r"in\s+(some|many|most)\s+(ways|respects|cases)",
+    r"\bto\s+some\s+(extent|degree)\b",
+    r"\bin\s+(some|many|most)\s+(ways|respects|cases)\b",
 ]
 
 # Dramatic countdown patterns (S008)

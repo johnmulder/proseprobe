@@ -37,6 +37,18 @@ def test_hedges_are_whole_words_and_preserve_the_modal(filename: str) -> None:
     )
 
 
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The credit is worth noting.",
+        "Someone might argue the reverse.",
+        "It is worth noting2.",
+    ],
+)
+def test_hedging_phrases_need_whole_words(text: str) -> None:
+    assert ExcessiveHedgingRule().check(text, "guide.md") == []
+
+
 @pytest.mark.parametrize("comma", ["", ","])
 @pytest.mark.parametrize(
     "series",
@@ -50,6 +62,14 @@ def test_hedges_are_whole_words_and_preserve_the_modal(filename: str) -> None:
 )
 def test_shared_verb_governs_the_whole_series(series: str, comma: str) -> None:
     assert ParticipleChainsRule().check(series.format(comma), "case.md") == []
+
+
+def test_suppressed_list_does_not_hide_a_later_chain() -> None:
+    lead = "The job includes writing reports, reviewing invoices and training interns. "
+    text = lead + "The team, working diligently while maintaining focus, delivered."
+    assert spans(ParticipleChainsRule(), text) == [
+        (1, len(lead) + 11, None, len(lead) + 47)
+    ]
 
 
 def test_independent_participle_heads_keep_their_positions() -> None:
@@ -98,6 +118,8 @@ def test_parallelism_uses_the_source_span(
     [
         "Though it rained, we left. The door was still open.",
         "Not only tea. We sell bread but also coffee.",
+        "Not only tea **today.**\nWe sell bread but also coffee.",
+        "Not only tea _today!_ We sell bread but also coffee.",
         "Not only tea `masked` but also coffee.",
         "Not only tea <code>masked</code> but also coffee.",
         "Not only tea <br /> but also coffee.",
@@ -114,6 +136,16 @@ def test_parallelism_uses_the_source_span(
 )
 def test_parallelism_does_not_cross_a_boundary_or_a_mask(source: str) -> None:
     assert NegativeParallelismRule().check(source, "case.md") == []
+
+
+@pytest.mark.parametrize("gap", ["  \n", "\\\n", " `code` ", " <br /> "])
+def test_parallelism_recovers_after_a_gap(gap: str) -> None:
+    prefix = "Not only tea" + gap
+    source = prefix + "Not only rice but also beans."
+    line, column = (2, 1) if "\n" in gap else (1, len(prefix) + 1)
+    assert spans(NegativeParallelismRule(), source) == [
+        (line, column, None, column + 22)
+    ]
 
 
 def test_parallelism_ends_at_the_first_matching_pair() -> None:

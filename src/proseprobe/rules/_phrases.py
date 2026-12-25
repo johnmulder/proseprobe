@@ -81,16 +81,20 @@ def iter_contiguous_matches(
     pattern: re.Pattern[str],
 ) -> Iterator[re.Match[str]]:
     """Allow soft wraps, rejecting even wildcards that swallow masked source."""
-    for match in pattern.finditer(sentence.text):
+    pos = 0
+    while match := pattern.search(sentence.text, pos):
         original = original_prose_slice(
             sentence, source, filename, match.start(), match.end()
         )
-        if not filename.lower().endswith(".py") and re.search(
+        hard_break = not filename.lower().endswith(".py") and re.search(
             r"(?: {2}|\\)\r?\n|</?(?:code|br)\b", original, re.IGNORECASE
-        ):
+        )
+        if hard_break or original.split() != match.group().split():
+            # A rejected pair can swallow a valid opener after a gap.
+            pos = match.start() + 1
             continue
-        if original.split() == match.group().split():
-            yield match
+        yield match
+        pos = match.end()
 
 
 def sentence_pattern_issues(

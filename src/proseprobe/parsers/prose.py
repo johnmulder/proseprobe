@@ -95,7 +95,7 @@ _ABBREVIATIONS = frozenset(
         "vs.",
     }
 )
-_SENTENCE_BOUNDARY = re.compile(r"""[.!?]+["')\]\u201d\u2019]*(?=\s|$)""")
+_SENTENCE_BOUNDARY = re.compile(r"""[.!?]+["')\]\u201d\u2019*_~]*(?=\s|$)""")
 _INITIALISM = re.compile(r"(?:[A-Za-z]\.){2,}$")
 
 

@@ -141,6 +141,7 @@ _VERB_COMPLEMENT = re.compile(r"[*~]*\s+[*~]*(?:of|about|for|into)\b", re.IGNORE
 # A short inverted subject or intervening adverbs can separate auxiliary and verb.
 _BEFORE_CAN = re.compile(
     r"\b(?:can(?:not)?|could|may|might|must|shall|should|will|would|to|do|does|did"
+    r"|(?:do|does|did)\s+[\w-]+"
     r"|\w+n['\u2019]t|['\u2019]ll)"
     r"(?:\s+(?:I|you|we|he|she|it|they|(?:the|my|our|your|his|her|their)\s+\w+))?"
     r"(?:\s+(?:not|never|yet|still|always|also|even|ever|soon|quite|now|often|"

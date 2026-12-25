@@ -32,6 +32,10 @@ The [step 10 package replay](reviews/2026-12-15-migration/README.md)
 checks the installed CLI against the saved scans and rebuilds the exact
 editing requests without calling a model.
 
+For that replay, use [commit 4178260](https://github.com/johnmulder/proseprobe/commit/4178260fe74363438dc56996d8dba580ca4f7c9c)
+and the private run records. Later rule fixes change the scanner digest.
+The public files alone support new trials with your own drafts.
+
 The [source review pilot](reviews/2026-12-15-revision/README.md) reuses
 the saved drafts and prompt-only edits. Its [offline workflow](reviews/2026-12-15-revision/workflow.md)
 lets an editor keep the draft, accept the edit, repair one sentence or
