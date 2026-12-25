@@ -24,27 +24,23 @@ You decide which changes serve the reader.
 
 ## Current status
 
-Current development uses `main`. The autonomous merge work finished on
-`master`, with engineering evidence and evaluation limits in the
-[completion record](https://github.com/johnmulder/proseprobe/blob/main/quality/reviews/2026-10-16-completion/README.md).
+ProseProbe 0.1.0 is an unreleased alpha. The
+[December 25 CI run](https://github.com/johnmulder/proseprobe/actions/runs/51849460942)
+verified the scanner at `aec409b` on Python 3.11, 3.12 and 3.13. It also
+checked the documentation, curated examples and installable packages.
 
-On October 25, 2026, the source preflight at
-`2fff536944bb91dff0d5012625b337b2f6979bba` passed 3,996 tests, quality gates, and
-isolated package checks. That commit also passed the
-[hosted CI matrix](https://github.com/johnmulder/proseprobe/actions/runs/39544639711).
-
-Independent human annotation and suggestion-usefulness evaluation remain
-unfinished. Curated regressions and agent reviews do not establish those human
-outcomes. Publication is also pending; the
-[release status](https://github.com/johnmulder/proseprobe/blob/main/RELEASE_BLOCKERS.md)
-separates verified preparation from the remaining release work.
+Independent human evaluation of the findings and suggestions remains open.
+The [release checklist](https://github.com/johnmulder/proseprobe/blob/main/RELEASE_BLOCKERS.md)
+tracks the remaining publication steps.
 
 ## Installation
 
-ProseProbe has not been published to PyPI. Install the current source revision
-from GitHub:
+Use Python 3.11 or later. Until the PyPI release, install the source from
+GitHub into a virtual environment.
 
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install "proseprobe @ git+https://github.com/johnmulder/proseprobe.git"
 ```
 
@@ -177,6 +173,8 @@ documents every setting, profile, suppression, precedence rule, and exit code.
 # Clone and install development dependencies
 git clone https://github.com/johnmulder/proseprobe.git
 cd proseprobe
+python3 -m venv .venv
+source .venv/bin/activate
 make dev
 
 # Full local check

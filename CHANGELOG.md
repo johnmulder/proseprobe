@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 0.1.0 - Unreleased
 
+This alpha includes 102 rules for reviewing Markdown, MDX and Python.
+It runs on Python 3.11 or later without third-party runtime dependencies.
+The [quick start](README.md#quick-start) shows how to run the CLI. Existing
+source users should review stale baseline entries after upgrading.
+
 ### Added
 
 - An offline benchmark for comparing edits to drafts from local models.
@@ -107,6 +112,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Expanded rule metadata, help output, and effective-configuration reporting.
 
 ### Fixed
+
+- S002 now finds valid pairs after a hard break or code span and stops at
+  sentence endings inside Markdown emphasis. G003 can detect a later chain
+  on the same line as a task list. V009 avoids suggesting `can` in questions
+  such as “Do users have the ability to retry?”
+- `make clean` and `make build` preserve local trials under `.cache/` and
+  downloaded inputs under `downloads/`.
 
 - G002 checks word boundaries. G003 recognizes common lists with a shared
   verb. S002 respects sentence and code boundaries. G011 and G012 retain

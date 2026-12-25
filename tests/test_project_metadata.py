@@ -1,8 +1,13 @@
 """Project metadata regression tests."""
 
+import io
 import json
 import re
+import subprocess
+import sys
+import tarfile
 import tomllib
+import zipfile
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -522,8 +527,52 @@ def test_codecov_authentication_is_isolated_from_tests() -> None:
 
 def test_ci_and_release_validate_distributions_before_upload() -> None:
     """Both workflows should test the actual artifacts before sharing them."""
+    assert (
+        "python -I .github/check_dist.py"
+        in (ROOT / ".github/check-dist.sh").read_text()
+    )
     for name in ("ci", "release"):
         workflow = (ROOT / ".github" / "workflows" / f"{name}.yml").read_text()
         build_job = workflow.split("\n  build:\n", 1)[1]
         validation = build_job.index("bash .github/check-dist.sh")
         assert validation < build_job.index("actions/upload-artifact@")
+
+
+def test_distribution_check_rejects_stale_payloads(tmp_path: Path) -> None:
+    """A package can have valid metadata and still contain a previous build."""
+    dist = tmp_path / "dist"
+    dist.mkdir()
+    stem = "proseprobe-0.1.0"
+    metadata = b"Name: proseprobe\nVersion: 0.1.0\n\nDescription\n"
+    files = {
+        "README.md": b"Description\n",
+        "LICENSE": b"MIT",
+        "src/proseprobe/py.typed": b"",
+        "src/proseprobe/example.py": b"old = True",
+    }
+    (tmp_path / "pyproject.toml").write_text(
+        '[project]\nname="proseprobe"\nversion="0.1.0"'
+    )
+    with tarfile.open(dist / f"{stem}.tar.gz", "w:gz") as archive:
+        for name, data in {**files, "PKG-INFO": metadata}.items():
+            path = tmp_path / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+            member = tarfile.TarInfo(f"{stem}/{name}")
+            member.size = len(data)
+            archive.addfile(member, io.BytesIO(data))
+    with zipfile.ZipFile(dist / f"{stem}-py3-none-any.whl", "w") as wheel:
+        wheel.writestr(f"{stem}.dist-info/METADATA", metadata)
+        wheel.writestr(f"{stem}.dist-info/licenses/LICENSE", files["LICENSE"])
+        for name, data in files.items():
+            if name.startswith("src/"):
+                wheel.writestr(name.removeprefix("src/"), data)
+
+    command = [sys.executable, "-I", str(ROOT / ".github/check_dist.py")]
+    subprocess.run(command, cwd=tmp_path, check=True)
+    for name, original in files.items():
+        (tmp_path / name).write_bytes(b"new")
+        result = subprocess.run(command, cwd=tmp_path, check=False, capture_output=True)
+        assert result.returncode != 0
+        assert name.encode() in result.stderr
+        (tmp_path / name).write_bytes(original)

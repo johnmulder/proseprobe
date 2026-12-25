@@ -2,15 +2,22 @@
 
 ProseProbe 0.1.0 remains unpublished.
 
-## Earlier evidence
+## Candidate evidence
 
-The [December 13 implementation review](quality/reviews/2026-12-13-improvements/README.md)
-records nine corrections and the limits of the editing comparison.
-At `9e2102f`, 4,259 tests and both regression gates passed locally.
-Offline wheel checks passed on Python 3.11, 3.12 and 3.13.
-The earlier [hosted CI matrix](https://github.com/johnmulder/proseprobe/actions/runs/39544639711)
-covers `2fff536944bb91dff0d5012625b337b2f6979bba` only.
-Repeat the checks on the final candidate.
+The [December 25 run](https://github.com/johnmulder/proseprobe/actions/runs/51849460942)
+passed all eight jobs at `aec409b`, including Python 3.11–3.13, the curated
+quality checks and an isolated wheel install. Locally, 5,017 tests
+passed with 96.69% coverage. On an Apple Silicon Mac with Python 3.13.18,
+startup took 78.9 ms and the memory probe checked all 10,000 files with
+25.7 MB peak traced memory. These measurements depend on the host.
+
+The [editing study](quality/local-editing.md) used an earlier scanner.
+Human assessments of suggestion quality remain open.
+
+On December 25, GitHub restricted the `pypi` environment to `v*` tags and
+required review by `johnmulder`. Self-review and administrator bypass were
+allowed. The PyPI project endpoint returned 404. The repository had no
+`v0.1.0` tag or release. Repeat these checks immediately before publication.
 
 ## Remaining release work
 
@@ -31,10 +38,9 @@ Repeat the checks on the final candidate.
 
 - [ ] Build from a clean checkout with an active development environment
   and an empty `dist/`. Run the same [distribution checks](.github/check-dist.sh)
-  as CI and the release workflow. They run Twine in strict mode, install
-  the wheel offline in a fresh environment and test both CLI entry points
-  and the package import. Inspect the packaged README and check its
-  external documentation and license links separately.
+  as CI and the release workflow. They compare each archive with the
+  candidate, run Twine in strict mode and test the installed CLI offline.
+  Check the packaged README’s documentation and license links separately.
 
   ```console
   python -m pip install twine
@@ -58,8 +64,7 @@ Repeat the checks on the final candidate.
   or GitHub release exists and the PyPI JSON endpoint returns 404. A pending
   trusted publisher does not reserve the project name.
 - [ ] Confirm that GitHub still limits the `pypi` environment to `v*` tags and
-  requires review by `johnmulder`. The December 13 check found that self-review
-  and administrator bypass were both allowed. Review the
+  requires review by `johnmulder`. Review the
   [release workflow](.github/workflows/release.yml) at the final commit.
 
 ## Publication boundary

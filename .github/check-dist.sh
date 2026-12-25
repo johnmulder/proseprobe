@@ -2,6 +2,8 @@
 # Run from the repository root after building into an empty dist/ directory.
 set -euo pipefail
 
+# A valid archive can still be stale or belong to another revision.
+python -I .github/check_dist.py
 python -m twine check --strict dist/*.tar.gz dist/*.whl
 sandbox=$(mktemp -d)
 trap 'rm -rf "$sandbox"' EXIT
