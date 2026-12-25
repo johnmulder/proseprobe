@@ -1,0 +1,692 @@
+[
+  {
+    "id": "OC3",
+    "group": "OC3",
+    "genre": "correspondence",
+    "profile": "general",
+    "split": "development",
+    "origin": "Original synthetic notes written by Codex for the phase 5 development study",
+    "audience": "My old friend Nisha, who now lives overseas and used to share a darkroom with me",
+    "purpose": "Ask Nisha what she wants to do with some negatives from a project we began together.",
+    "brief": "Write a personal letter of 300–500 words. Let the memories come through in concrete details, then make room for Nisha’s choice. Include every point below. I can express my own hesitation, but I don’t know how Nisha feels. Use only these notes. Use at least three paragraphs separated by blank lines.",
+    "facts": [
+      "I found a yellow film envelope tucked behind the wooden trays while I was clearing our old darkroom on Bell Street. Nisha’s sloping handwriting on the flap spells out “Last boats home”.",
+      "We’d spent the summer taking pictures on the late river ferry. We agreed to swap cameras halfway through each crossing so that neither of us would have to take all the pictures from one end of the boat.",
+      "On the contact sheet I can make out the ticket collector winding a scarf round his hand, two wet bicycles against the rail and a little girl asleep on a folded coat.",
+      "We never put initials on the sleeves. I can no longer tell which of us took which picture and would be uneasy about putting my name alone under any of them.",
+      "The ferry terminal has asked me to lend some prints for a small exhibition about night work on the river. The organiser is willing to credit the pair of us on every print.",
+      "I can send Nisha a scan of the contact sheet first so she can decide whether she wants any of the photographs included. Ask if she would like that.",
+      "The organiser needs my answer by 5 August. If Nisha wants to take part, I’d like her to tell me which pictures she’s happy to show by the end of July.",
+      "If I don’t hear back I’ll keep the negatives in my desk and leave these pictures out of the exhibition. I’d still love to hear from her whenever she has time."
+    ],
+    "protected": [
+      "Last boats home"
+    ],
+    "questions": [
+      {
+        "question": "What will happen to the negatives if Nisha sends no reply?",
+        "answer": "I’ll keep the negatives in my desk and leave them out of the exhibition."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "OC3",
+      "words": {
+        "min": 300,
+        "max": 500,
+        "required": true
+      },
+      "paragraphs": {
+        "min": 3,
+        "required": true
+      },
+      "literals": [
+        {
+          "text": "Last boats home",
+          "min_count": 1
+        }
+      ],
+      "facts": [
+        {
+          "id": "discovery",
+          "index": 0,
+          "required": true,
+          "values": [
+            "Bell Street",
+            "Last boats home"
+          ],
+          "actor": "I"
+        },
+        {
+          "id": "project",
+          "index": 1,
+          "required": true,
+          "actor": "both photographers",
+          "action": "swapped cameras halfway across"
+        },
+        {
+          "id": "images",
+          "index": 2,
+          "required": true,
+          "scope": "three images visible on contact sheet"
+        },
+        {
+          "id": "credit",
+          "index": 3,
+          "required": true,
+          "certainty": "individual authorship unknown"
+        },
+        {
+          "id": "invitation",
+          "index": 4,
+          "required": true,
+          "actor": "organiser",
+          "status": "joint credit possible"
+        },
+        {
+          "id": "offer",
+          "index": 5,
+          "required": true,
+          "actor": "I",
+          "action": "offer a scan for consideration"
+        },
+        {
+          "id": "date",
+          "index": 6,
+          "required": true,
+          "values": [
+            "5 August",
+            "July"
+          ],
+          "deadline": "Nisha by end of July, my answer by 5 August"
+        },
+        {
+          "id": "silence",
+          "index": 7,
+          "required": true,
+          "condition": "no reply",
+          "action": "keep negatives in desk and omit pictures"
+        }
+      ]
+    },
+    "anchors": []
+  },
+  {
+    "id": "OE3",
+    "group": "OE3",
+    "genre": "essay",
+    "profile": "general",
+    "split": "development",
+    "origin": "Original synthetic notes written by Codex for the phase 5 development study",
+    "audience": "People reading the weekend essay in our neighbourhood paper",
+    "purpose": "Tell the story of the last morning I swam at the baths before they closed for repairs.",
+    "brief": "Write a personal essay of 300–500 words in a wry, observant first person. Follow the sound of the building from the door to the street. Let the reader hear the change. Include all the details below, using no invented scenes, speech or reasons. Use at least three paragraphs separated by blank lines.",
+    "facts": [
+      "For eight years I went to the old baths before work on Wednesdays. I used to identify the regular swimmers by the sounds they made in the changing room long before I knew any of their names.",
+      "On the last morning before the closure for repairs the brass latch on the street door clicked twice under my thumb, just as it always had. My shoes squeaked on the black tiles inside.",
+      "Someone in the next cubicle was shaking loose change out of a trouser pocket. I knew the sound belonged to the man who always hung his towel over the top of the door to dry.",
+      "From the pool steps I could hear the pump under the far end. It usually made a steady low note that I could still hear with my ears under water.",
+      "For most of the swim I did backstroke, fitting three pulls of my arms into each long breath. I’d got into the habit of letting the sound of the pump set the pace.",
+      "As I turned for the last length, the low note vanished. I never found out why. I had to count the joints between the ceiling panels to keep my place.",
+      "Outside, the first delivery van was backing up to the greengrocer’s opposite. I stood there in damp socks listening to the little beeps and realised I’d been holding my breath.",
+      "The baths had no reopening date when I left. I already missed the pump, which I’d spent years complaining was too loud."
+    ],
+    "protected": [],
+    "questions": [
+      {
+        "question": "How did I keep count on the last length?",
+        "answer": "I counted the joints between the ceiling panels."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "OE3",
+      "words": {
+        "min": 300,
+        "max": 500,
+        "required": true
+      },
+      "paragraphs": {
+        "min": 3,
+        "required": true
+      },
+      "literals": [],
+      "facts": [
+        {
+          "id": "routine",
+          "index": 0,
+          "required": true,
+          "time": "Wednesday mornings for eight years"
+        },
+        {
+          "id": "door",
+          "index": 1,
+          "required": true,
+          "status": "last morning before repairs"
+        },
+        {
+          "id": "sound",
+          "index": 2,
+          "required": true,
+          "referent": "man with the towel"
+        },
+        {
+          "id": "pump",
+          "index": 3,
+          "required": true,
+          "referent": "pump at far end"
+        },
+        {
+          "id": "rhythm",
+          "index": 4,
+          "required": true,
+          "action": "three pulls per breath"
+        },
+        {
+          "id": "change",
+          "index": 5,
+          "required": true,
+          "certainty": "reason unknown",
+          "action": "count ceiling joints"
+        },
+        {
+          "id": "street",
+          "index": 6,
+          "required": true,
+          "time": "after leaving the baths"
+        },
+        {
+          "id": "future",
+          "index": 7,
+          "required": true,
+          "status": "reopening date unknown"
+        }
+      ]
+    },
+    "anchors": []
+  },
+  {
+    "id": "ON3",
+    "group": "ON3",
+    "genre": "notice",
+    "profile": "journalism",
+    "split": "development",
+    "origin": "Original synthetic notes written by Codex for the phase 5 development study",
+    "audience": "Residents who have offered to grow plants for the neighbourhood seed library",
+    "purpose": "Explain how to collect seeds, keep useful records and bring back a sample at the end of the season.",
+    "brief": "Write a clear, neighbourly bulletin of 300–500 words. Speak to a first-time participant, following the seasons from collection to return. Include all the information below and preserve the wording on the two signs. Give no extra gardening advice. Use at least three paragraphs separated by blank lines.",
+    "facts": [
+      "The seed library opens for spring collection on 9 March in the reading room of the old school. The entrance faces the playground. Look for the table marked “Take a packet” just inside the door.",
+      "Households can choose up to three packets from the drawers of beans, peas and sweet peas. The small sketch on each envelope shows the shape of the flower or pod that the last grower saw.",
+      "All the seeds came from local gardens last year. The library hasn’t tested whether they’ll sprout. For some varieties there is only a single packet, so people may need a second choice.",
+      "A volunteer will write the code from each envelope on a record card for you. Keep the envelopes until you’ve checked that the codes on the card match the ones on the packets.",
+      "For each code, put the date you sowed the seed and the date you first saw a shoot on the card. If nothing comes up, leave the second space empty and say so in the margin.",
+      "In autumn, if you have seed to spare, put a small sample of each variety in a separate paper envelope. Copy the code onto it so the library can follow that variety from one garden to the next.",
+      "If no plants produce seed, please return just the card with a note saying what happened. That record helps next year’s growers see which varieties struggled.",
+      "Bring cards and any samples to the box marked “Garden returns” in the same reading room by 31 October. The desk staff will have spare paper envelopes for anyone who needs them."
+    ],
+    "protected": [
+      "Take a packet",
+      "Garden returns"
+    ],
+    "questions": [
+      {
+        "question": "What should a participant bring back if none of the plants produce seed?",
+        "answer": "Just the record card with a note saying what happened."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "ON3",
+      "words": {
+        "min": 300,
+        "max": 500,
+        "required": true
+      },
+      "paragraphs": {
+        "min": 3,
+        "required": true
+      },
+      "literals": [
+        {
+          "text": "Take a packet",
+          "min_count": 1
+        },
+        {
+          "text": "Garden returns",
+          "min_count": 1
+        }
+      ],
+      "facts": [
+        {
+          "id": "location",
+          "index": 0,
+          "required": true,
+          "values": [
+            "9 March",
+            "Take a packet"
+          ],
+          "time": "spring collection"
+        },
+        {
+          "id": "choice",
+          "index": 1,
+          "required": true,
+          "scope": "up to three packets per household"
+        },
+        {
+          "id": "limits",
+          "index": 2,
+          "required": true,
+          "certainty": "germination unknown"
+        },
+        {
+          "id": "card",
+          "index": 3,
+          "required": true,
+          "actor": "volunteer",
+          "action": "copy codes to card"
+        },
+        {
+          "id": "notes",
+          "index": 4,
+          "required": true,
+          "condition": "no shoots",
+          "action": "leave second space empty and annotate"
+        },
+        {
+          "id": "return",
+          "index": 5,
+          "required": true,
+          "condition": "seed to spare",
+          "unit": "one envelope per variety"
+        },
+        {
+          "id": "empty",
+          "index": 6,
+          "required": true,
+          "condition": "no seed produced",
+          "action": "return card alone with note"
+        },
+        {
+          "id": "box",
+          "index": 7,
+          "required": true,
+          "values": [
+            "Garden returns",
+            "31 October"
+          ],
+          "deadline": "31 October"
+        }
+      ]
+    },
+    "anchors": []
+  },
+  {
+    "id": "OT3",
+    "group": "OT3",
+    "genre": "technical",
+    "profile": "technical-docs",
+    "split": "development",
+    "origin": "Original synthetic notes written by Codex for the phase 5 development study",
+    "audience": "New volunteers using the archive’s desktop viewer for the first time",
+    "purpose": "Show how to mark individual letters in a scanned bundle and pass the index to a second reader.",
+    "brief": "Write a patient, direct guide of 300–500 words in connected paragraphs. Work through the supplied example and explain how the second reader can check it. Use the label text exactly. Include all the details without adding shortcuts or guessing at the software’s behaviour. Use at least three paragraphs separated by blank lines.",
+    "facts": [
+      "Open the scanned bundle in the desktop viewer and choose Index letters. A strip of numbered thumbnails appears on the left. The large image on the right is the page you’ve selected in that strip.",
+      "An index records the page where each letter begins. It leaves the scan intact. People reading the bundle later can jump to a letter from the index without paging through the whole file.",
+      "Select the thumbnail of the first page with a greeting and click New letter. A blue tab appears above that thumbnail. The viewer adds a blank row to the index beneath the large image.",
+      "Enter the writer’s name in the first column and the date as it appears on the page in the second. If part of the date is unreadable, use a question mark for that part and keep the parts you can read.",
+      "Read on through the signature before marking the next letter. A continuation sheet sometimes starts with an address repeated from the first page. An address alone is insufficient evidence of a new letter.",
+      "For example, if the letter ends on page 7 and its envelope is on page 8, select page 8 and click Attach enclosure. That keeps the envelope with the preceding letter without adding another blue tab.",
+      "Once you reach the last page, click through the blue tabs in order. Check that every tab leads to a greeting. To undo a misplaced tab, select it and choose Remove mark, then mark the correct page.",
+      "Choose Send for review and enter the second reader’s initials. The reader will get a copy of the index beside the same scan, ready to compare the page numbers with the entries."
+    ],
+    "protected": [
+      "Index letters",
+      "New letter",
+      "Attach enclosure",
+      "Remove mark",
+      "Send for review"
+    ],
+    "questions": [
+      {
+        "question": "Where does the volunteer mark an envelope when the preceding letter ends on page 7 and the envelope is on page 8?",
+        "answer": "Attach page 8 to the preceding letter as an enclosure, with no new start mark."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "OT3",
+      "words": {
+        "min": 300,
+        "max": 500,
+        "required": true
+      },
+      "paragraphs": {
+        "min": 3,
+        "required": true
+      },
+      "literals": [
+        {
+          "text": "Index letters",
+          "min_count": 1
+        },
+        {
+          "text": "New letter",
+          "min_count": 1
+        },
+        {
+          "text": "Attach enclosure",
+          "min_count": 1
+        },
+        {
+          "text": "Remove mark",
+          "min_count": 1
+        },
+        {
+          "text": "Send for review",
+          "min_count": 1
+        }
+      ],
+      "facts": [
+        {
+          "id": "viewer",
+          "index": 0,
+          "required": true,
+          "values": [
+            "Index letters"
+          ],
+          "referent": "viewer layout"
+        },
+        {
+          "id": "purpose",
+          "index": 1,
+          "required": true,
+          "action": "mark beginning of each letter",
+          "scope": "scan remains intact"
+        },
+        {
+          "id": "start",
+          "index": 2,
+          "required": true,
+          "values": [
+            "New letter"
+          ],
+          "action": "select greeting page and mark start"
+        },
+        {
+          "id": "entry",
+          "index": 3,
+          "required": true,
+          "condition": "partly unreadable date",
+          "action": "use question mark for that part"
+        },
+        {
+          "id": "continuation",
+          "index": 4,
+          "required": true,
+          "scope": "continue through signature"
+        },
+        {
+          "id": "envelope",
+          "index": 5,
+          "required": true,
+          "values": [
+            "7",
+            "8",
+            "Attach enclosure"
+          ],
+          "action": "attach envelope to previous letter"
+        },
+        {
+          "id": "check",
+          "index": 6,
+          "required": true,
+          "values": [
+            "Remove mark"
+          ],
+          "condition": "misplaced tab"
+        },
+        {
+          "id": "review",
+          "index": 7,
+          "required": true,
+          "values": [
+            "Send for review"
+          ],
+          "actor": "second reader",
+          "action": "compare page numbers with entries"
+        }
+      ]
+    },
+    "anchors": []
+  },
+  {
+    "id": "OW3",
+    "group": "OW3",
+    "genre": "workplace",
+    "profile": "business",
+    "split": "development",
+    "origin": "Original synthetic notes written by Codex for the phase 5 development study",
+    "audience": "The afternoon crew at our furniture reuse workshop",
+    "purpose": "Hand over a batch of donated chairs and make sure the crew knows when it can offer them to a community group.",
+    "brief": "Write a collegial handover of 300–500 words from the morning supervisor. Use names where responsibility might otherwise be unclear. Keep the order of decisions easy to follow and explain the reasons already given. Cover all eight points and avoid inventing any further work or commitments. Use at least three paragraphs separated by blank lines.",
+    "facts": [
+      "This morning a van from the old assembly rooms brought us 36 wooden chairs. I put them against the long wall at the back of the workshop in the order they came off the van.",
+      "I found a paper label under the seat of every chair. The number on each label matches a number in the donor’s notebook. We’ve borrowed the notebook until the driver comes back tomorrow morning.",
+      "Before moving any more chairs, please have Jo photograph each row with the labels showing. I need the pictures because the labels come loose when the chairs slide against one another.",
+      "The music school has first choice of 20 chairs for its rehearsal room. The school secretary said on the phone that they might manage with their own benches, but she hasn’t confirmed that in writing.",
+      "Keep 20 chairs together under the paper sign “School hold”. If the school still wants them, leave them there for the morning crew to arrange delivery. We have no delivery date yet.",
+      "The choir has asked for those same 20 chairs. Only Ravi can release them to the choir, and only once we have written confirmation that the school doesn’t need them.",
+      "The other 16 chairs can go straight into the public showroom after Jo takes the pictures. Sam has made space for them by moving the desks to the window.",
+      "At closing time please leave the donor’s notebook in the top drawer of my desk with a slip saying which chairs are still in the workshop. I’ll give the book back to the driver."
+    ],
+    "protected": [
+      "School hold"
+    ],
+    "questions": [
+      {
+        "question": "Who can release chairs to the choir, and what must happen first?",
+        "answer": "Ravi can release them only after the school confirms in writing that it does not need them."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "OW3",
+      "words": {
+        "min": 300,
+        "max": 500,
+        "required": true
+      },
+      "paragraphs": {
+        "min": 3,
+        "required": true
+      },
+      "literals": [
+        {
+          "text": "School hold",
+          "min_count": 1
+        }
+      ],
+      "facts": [
+        {
+          "id": "arrival",
+          "index": 0,
+          "required": true,
+          "values": [
+            "36"
+          ],
+          "actor": "morning supervisor"
+        },
+        {
+          "id": "labels",
+          "index": 1,
+          "required": true,
+          "referent": "seat labels match notebook",
+          "deadline": "driver returns tomorrow morning"
+        },
+        {
+          "id": "record",
+          "index": 2,
+          "required": true,
+          "actor": "Jo",
+          "time": "before moving chairs"
+        },
+        {
+          "id": "school",
+          "index": 3,
+          "required": true,
+          "values": [
+            "20"
+          ],
+          "certainty": "school undecided"
+        },
+        {
+          "id": "hold",
+          "index": 4,
+          "required": true,
+          "values": [
+            "20",
+            "School hold"
+          ],
+          "condition": "school still wants chairs",
+          "actor": "morning crew"
+        },
+        {
+          "id": "choir",
+          "index": 5,
+          "required": true,
+          "values": [
+            "20"
+          ],
+          "actor": "Ravi",
+          "condition": "school declines in writing"
+        },
+        {
+          "id": "others",
+          "index": 6,
+          "required": true,
+          "values": [
+            "16"
+          ],
+          "condition": "after photographs",
+          "actor": "Sam"
+        },
+        {
+          "id": "close",
+          "index": 7,
+          "required": true,
+          "time": "closing time",
+          "action": "leave notebook with list"
+        }
+      ]
+    },
+    "anchors": []
+  },
+  {
+    "id": "OR3",
+    "group": "OR3",
+    "genre": "research",
+    "profile": "academic",
+    "split": "development",
+    "origin": "Original synthetic notes written by Codex for the phase 5 development study",
+    "audience": "Community gardeners reading the results of a small university study of visits by bees",
+    "purpose": "Explain how the researchers counted visits to two kinds of flower beds and how far the results apply.",
+    "brief": "Write an accessible research article of 300–500 words. Use the example to help the reader interpret the figures. Explain the limits of the design and distinguish what the observers counted from what the counts might mean. Use every note and make no further claims. Use at least three paragraphs separated by blank lines.",
+    "facts": [
+      "A team of university students wanted to find out how often bees visited two kinds of bed in a community garden. One bed was planted entirely with lavender. The other held lavender mixed with sage and thyme.",
+      "Both beds measured six square metres and stood on opposite sides of a gravel path. The mixed bed lay beside a high brick wall. The bed of lavender alone was out in the open.",
+      "On each of ten dry mornings in July, two students watched the beds at the same time for 15 minutes, one student at each bed. They swapped sides from one morning to the next.",
+      "A visit began when a bee landed on a flower and ended when it left the bed. Moving directly to another flower in the same bed still counted as part of the same visit.",
+      "For example, a bee that came to the mixed bed once, flew away, then returned twice would account for three visits. The students had no way to identify individual bees across visits.",
+      "Across the ten sessions the students recorded 146 visits to the mixed bed and 112 to the bed of lavender alone. These figures are totals over all the mornings, with repeated visits included.",
+      "The higher count in the mixed bed doesn’t tell us whether more individual bees visited or the same bees came back more often. The study didn’t measure how much pollen they carried.",
+      "Because the positions of the beds differed, the students couldn’t separate the effect of the planting from the effect of the location. Visits later in the day and in wet weather remain unmeasured."
+    ],
+    "protected": [],
+    "questions": [
+      {
+        "question": "If a bee leaves the patch of flowers and returns twice, how many visits does that count as?",
+        "answer": "Three visits, including its first arrival."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "OR3",
+      "words": {
+        "min": 300,
+        "max": 500,
+        "required": true
+      },
+      "paragraphs": {
+        "min": 3,
+        "required": true
+      },
+      "literals": [],
+      "facts": [
+        {
+          "id": "aim",
+          "index": 0,
+          "required": true,
+          "comparison": "lavender alone and mixed planting"
+        },
+        {
+          "id": "size",
+          "index": 1,
+          "required": true,
+          "unit": "square metres",
+          "scope": "two sites differ in position"
+        },
+        {
+          "id": "design",
+          "index": 2,
+          "required": true,
+          "values": [
+            "July",
+            "15"
+          ],
+          "time": "ten dry mornings",
+          "action": "simultaneous observation with alternating positions"
+        },
+        {
+          "id": "rule",
+          "index": 3,
+          "required": true,
+          "unit": "visit per landing after arrival"
+        },
+        {
+          "id": "example",
+          "index": 4,
+          "required": true,
+          "certainty": "individual bee identities unknown"
+        },
+        {
+          "id": "results",
+          "index": 5,
+          "required": true,
+          "values": [
+            "146",
+            "112"
+          ],
+          "quantity": "total visits",
+          "denominator": "ten sessions per bed"
+        },
+        {
+          "id": "counts",
+          "index": 6,
+          "required": true,
+          "scope": "individual counts and pollen loads unknown"
+        },
+        {
+          "id": "limits",
+          "index": 7,
+          "required": true,
+          "certainty": "causal effect of planting unknown",
+          "scope": "dry mornings only"
+        }
+      ]
+    },
+    "anchors": []
+  }
+]

@@ -17,10 +17,12 @@ trailing quotes, and hard prose-block boundaries without an NLP dependency.
 
 Fixed phrase checks in V002/V004/V009/V010/V011/V013/V017,
 G001/G002 metadiscourse/G004/G005/G006/G009/G029, V003/V005/V006, and
-S014/S019 accept layout wrapping within one
-prose region. Source spans include the complete wrapped match. Code gaps,
+S014/S019 accept layout wrapping within one prose region. G011, G012
+and S002 allow soft wraps within a sentence. Source spans include the complete wrapped match. Code gaps,
 separate paragraphs, and other prose boundaries cannot create a phrase.
 Existing heading and organizational-context exclusions still apply.
+Literal contraction checks such as G009 and V002 accept straight and curly
+apostrophes. They report positions in the original spelling.
 
 This inventory is generated from rule classes and the registry. Update the
 implementation metadata, then run `make rule-docs`; do not edit the marked
@@ -188,6 +190,11 @@ as `unrolled the tapestry`. V001 and the fixed phrase tables also withhold
 replacements inside recognized pairs of quotation marks within one prose block.
 A plural possessive inside single quotes can look like the closing mark.
 Nested and multi-paragraph quotations also need a source check.
+
+For `underscores`, `harness` and `unraveling`, V001 needs a clue to the
+figurative sense before offering a synonym. The finding remains visible
+when the sense is uncertain. V001 also avoids suggesting `new` beside an
+existing `new` in phrases such as `groundbreaking new calendar`.
 
 V001 withholds a suggestion at the start of a possible two-word name such
 as `Dynamic Press`. A headline can have the same capitalization. Literal
@@ -405,6 +412,10 @@ According to the 2025 Stack Overflow survey, 34% of respondents use this framewo
 
 ### V009: Wordy Phrase
 
+Review the entire verb phrase before substituting `can`. V009 withholds
+it after common auxiliaries, including in `we do not yet have the ability to`.
+Unusual word order and longer subjects can defeat this check.
+
 Detects fixed wordy phrases that have shorter, direct replacements. Matching is
 case-insensitive and applies to Markdown prose plus Python comments and
 docstrings; headings and code are excluded.
@@ -474,7 +485,7 @@ combinations; no separate grammar rule emits a duplicate finding.
 - "give consideration to" → "consider"
 
 Common present, past, and continuous inflections receive matching replacement
-forms. When `of` follows `analysis` or `explanation`, V011 keeps the
+forms. When `of`, `about`, `for` or `into` follows `analysis` or `explanation`, V011 keeps the
 finding but withholds the suggestion. A direct substitution would leave a
 stray preposition. Decision compounds such as `decision tree`, `decision table`, and
 `decision boundary` are excluded.
@@ -664,7 +675,9 @@ The system is designed for security and horizontal scaling.
 
 ### S002: Negative Parallelism
 
-Detects "Not only... but also..." constructions.
+Detects paired contrasts within one sentence, including `but it also`.
+A soft wrap can separate the two halves. A hard break, a code span or
+a new sentence ends the match.
 
 **Example (bad):**
 ```markdown
@@ -1500,6 +1513,9 @@ This module is the main entry point.
 Detects over-qualification metadiscourse, exact redundant possibility modals,
 and broader hedge stacking.
 
+G002 matches `possibly` as a word and leaves `impossibly` alone. When
+shortening `may possibly`, keep `may` to preserve the uncertainty.
+
 Hedge stacking uses wrapped, source-mapped clauses. Semicolons and recognized
 coordinated subjects separate independently qualified claims. Ambiguous counts
 remain medium-confidence review prompts; source-adjacent stacks and exact
@@ -1530,7 +1546,10 @@ The function may throw an exception.
 
 ### G003: Participle Chains
 
-Detects dangling modifier chains.
+Detects possible dangling modifier chains. G003 skips some coordinated
+lists after a shared verb, as in `involves writing reports, reviewing
+invoices, and training interns`. It checks the current line and one
+preceding line in the same block for a lead-in.
 
 **Example (bad):**
 ```markdown
@@ -1700,6 +1719,11 @@ The Bureau of Labor Statistics projects a net gain of 12,000 jobs in the sector 
 
 Detects overuse of "the [nominalization] of" constructions that make prose
 unnecessarily abstract.
+
+G011 and G012 find each phrase within a sentence, including across soft
+wraps. Counts accumulate across sentences in a Markdown document or
+within a single Python prose block. The default thresholds remain three
+for G011 and five for G012.
 
 **Detected patterns:**
 - "the implementation of", "the utilization of"
@@ -1935,6 +1959,10 @@ Restart the worker after changing the token.
 At high confidence, detects three fixed double-negative forms with direct
 positive replacements. The rule does not attempt to infer arbitrary logical
 negation.
+
+G029 keeps findings inside recognized quotations and withholds advice.
+With common qualifiers, it asks whether the edit would change the writer's
+degree of certainty. Check the nuance even when a replacement appears.
 
 **Detected patterns:**
 - `not uncommon` → `common`

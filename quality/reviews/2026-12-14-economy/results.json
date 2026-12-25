@@ -1,0 +1,1712 @@
+{
+  "profiles": {
+    "academic": {
+      "baseline": {
+        "correct": 6,
+        "missed": 44,
+        "spurious": 2,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 126
+      },
+      "G016": {
+        "correct": 12,
+        "missed": 38,
+        "spurious": 3,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 119
+      },
+      "G017": {
+        "correct": 12,
+        "missed": 38,
+        "spurious": 2,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 120
+      },
+      "G025": {
+        "correct": 12,
+        "missed": 38,
+        "spurious": 4,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 118
+      },
+      "S014": {
+        "correct": 0,
+        "missed": 50,
+        "spurious": 0,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 134
+      },
+      "V009": {
+        "correct": 13,
+        "missed": 37,
+        "spurious": 3,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 118
+      },
+      "V010": {
+        "correct": 13,
+        "missed": 37,
+        "spurious": 3,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 118
+      },
+      "V011": {
+        "correct": 12,
+        "missed": 38,
+        "spurious": 3,
+        "disputed": 1,
+        "documents": 134,
+        "clean": 118
+      },
+      "V013": {
+        "correct": 12,
+        "missed": 38,
+        "spurious": 3,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 119
+      },
+      "combined": {
+        "correct": 32,
+        "missed": 18,
+        "spurious": 6,
+        "disputed": 1,
+        "documents": 134,
+        "clean": 97
+      }
+    },
+    "business": {
+      "baseline": {
+        "correct": 6,
+        "missed": 44,
+        "spurious": 2,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 126
+      },
+      "G016": {
+        "correct": 12,
+        "missed": 38,
+        "spurious": 3,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 119
+      },
+      "G017": {
+        "correct": 12,
+        "missed": 38,
+        "spurious": 2,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 120
+      },
+      "G025": {
+        "correct": 12,
+        "missed": 38,
+        "spurious": 4,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 118
+      },
+      "S014": {
+        "correct": 0,
+        "missed": 50,
+        "spurious": 0,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 134
+      },
+      "V009": {
+        "correct": 13,
+        "missed": 37,
+        "spurious": 3,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 118
+      },
+      "V010": {
+        "correct": 13,
+        "missed": 37,
+        "spurious": 3,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 118
+      },
+      "V011": {
+        "correct": 12,
+        "missed": 38,
+        "spurious": 3,
+        "disputed": 1,
+        "documents": 134,
+        "clean": 118
+      },
+      "V013": {
+        "correct": 12,
+        "missed": 38,
+        "spurious": 3,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 119
+      },
+      "combined": {
+        "correct": 32,
+        "missed": 18,
+        "spurious": 6,
+        "disputed": 1,
+        "documents": 134,
+        "clean": 97
+      }
+    },
+    "general": {
+      "baseline": {
+        "correct": 6,
+        "missed": 44,
+        "spurious": 2,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 126
+      },
+      "G016": {
+        "correct": 12,
+        "missed": 38,
+        "spurious": 3,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 119
+      },
+      "G017": {
+        "correct": 12,
+        "missed": 38,
+        "spurious": 2,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 120
+      },
+      "G025": {
+        "correct": 12,
+        "missed": 38,
+        "spurious": 4,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 118
+      },
+      "S014": {
+        "correct": 0,
+        "missed": 50,
+        "spurious": 0,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 134
+      },
+      "V009": {
+        "correct": 13,
+        "missed": 37,
+        "spurious": 3,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 118
+      },
+      "V010": {
+        "correct": 13,
+        "missed": 37,
+        "spurious": 3,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 118
+      },
+      "V011": {
+        "correct": 12,
+        "missed": 38,
+        "spurious": 3,
+        "disputed": 1,
+        "documents": 134,
+        "clean": 118
+      },
+      "V013": {
+        "correct": 12,
+        "missed": 38,
+        "spurious": 3,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 119
+      },
+      "combined": {
+        "correct": 32,
+        "missed": 18,
+        "spurious": 6,
+        "disputed": 1,
+        "documents": 134,
+        "clean": 97
+      }
+    },
+    "journalism": {
+      "baseline": {
+        "correct": 6,
+        "missed": 44,
+        "spurious": 2,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 126
+      },
+      "G016": {
+        "correct": 12,
+        "missed": 38,
+        "spurious": 3,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 119
+      },
+      "G017": {
+        "correct": 12,
+        "missed": 38,
+        "spurious": 2,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 120
+      },
+      "G025": {
+        "correct": 12,
+        "missed": 38,
+        "spurious": 4,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 118
+      },
+      "S014": {
+        "correct": 0,
+        "missed": 50,
+        "spurious": 0,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 134
+      },
+      "V009": {
+        "correct": 13,
+        "missed": 37,
+        "spurious": 3,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 118
+      },
+      "V010": {
+        "correct": 13,
+        "missed": 37,
+        "spurious": 3,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 118
+      },
+      "V011": {
+        "correct": 12,
+        "missed": 38,
+        "spurious": 3,
+        "disputed": 1,
+        "documents": 134,
+        "clean": 118
+      },
+      "V013": {
+        "correct": 12,
+        "missed": 38,
+        "spurious": 3,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 119
+      },
+      "combined": {
+        "correct": 32,
+        "missed": 18,
+        "spurious": 6,
+        "disputed": 1,
+        "documents": 134,
+        "clean": 97
+      }
+    },
+    "technical-docs": {
+      "baseline": {
+        "correct": 50,
+        "missed": 0,
+        "spurious": 9,
+        "disputed": 1,
+        "documents": 134,
+        "clean": 76
+      },
+      "G016": {
+        "correct": 44,
+        "missed": 6,
+        "spurious": 8,
+        "disputed": 1,
+        "documents": 134,
+        "clean": 83
+      },
+      "G017": {
+        "correct": 44,
+        "missed": 6,
+        "spurious": 9,
+        "disputed": 1,
+        "documents": 134,
+        "clean": 82
+      },
+      "G025": {
+        "correct": 44,
+        "missed": 6,
+        "spurious": 7,
+        "disputed": 1,
+        "documents": 134,
+        "clean": 84
+      },
+      "S014": {
+        "correct": 44,
+        "missed": 6,
+        "spurious": 7,
+        "disputed": 1,
+        "documents": 134,
+        "clean": 84
+      },
+      "V009": {
+        "correct": 43,
+        "missed": 7,
+        "spurious": 8,
+        "disputed": 1,
+        "documents": 134,
+        "clean": 83
+      },
+      "V010": {
+        "correct": 43,
+        "missed": 7,
+        "spurious": 8,
+        "disputed": 1,
+        "documents": 134,
+        "clean": 83
+      },
+      "V011": {
+        "correct": 44,
+        "missed": 6,
+        "spurious": 8,
+        "disputed": 0,
+        "documents": 134,
+        "clean": 83
+      },
+      "V013": {
+        "correct": 44,
+        "missed": 6,
+        "spurious": 8,
+        "disputed": 1,
+        "documents": 134,
+        "clean": 83
+      },
+      "combined": {
+        "correct": 50,
+        "missed": 0,
+        "spurious": 9,
+        "disputed": 1,
+        "documents": 134,
+        "clean": 76
+      }
+    }
+  },
+  "paired_prototypes": {
+    "literal": {
+      "hits": 6,
+      "extras": 0
+    },
+    "trial.outcome": {
+      "hits": 6,
+      "extras": 0
+    },
+    "trial.series": {
+      "hits": 6,
+      "extras": 0
+    }
+  },
+  "new": {
+    "input": "953874ce3af6846e6f2921454762dcec4d0349b083635c104b2fe4ca42e44cbd",
+    "ratings": "0cffb6e0fb8b5143883343d3cab6d2966dd655361e39ed22d044a5e4f1aacfc3",
+    "cases": {
+      "gemma-V0091": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-V0091": {
+        "changed": true,
+        "votes": [
+          1,
+          1
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-V0101": {
+        "changed": true,
+        "votes": [
+          1,
+          1
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-V0101": {
+        "changed": true,
+        "votes": [
+          0,
+          1
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-V0111": {
+        "changed": true,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-V0111": {
+        "changed": true,
+        "votes": [
+          -1,
+          -1
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-V0131": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-V0131": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-G0161": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-G0161": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-G0171": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-G0171": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-G0251": {
+        "changed": true,
+        "votes": [
+          -1,
+          -1
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-G0251": {
+        "changed": true,
+        "votes": [
+          1,
+          -1
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-S0141": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-S0141": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-combined1": {
+        "changed": true,
+        "votes": [
+          1,
+          1
+        ],
+        "material": {
+          "B": [
+            true,
+            true
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-combined1": {
+        "changed": true,
+        "votes": [
+          1,
+          1
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-literal1": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-literal1": {
+        "changed": true,
+        "votes": [
+          -1,
+          -1
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-literal2": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-literal2": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-literal3": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-literal3": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-literal4": {
+        "changed": true,
+        "votes": [
+          -1,
+          -1
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-literal4": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-literal5": {
+        "changed": true,
+        "votes": [
+          -1,
+          -1
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-literal5": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-literal6": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-literal6": {
+        "changed": true,
+        "votes": [
+          -1,
+          -1
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-trial.series1": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-trial.series1": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-trial.series2": {
+        "changed": true,
+        "votes": [
+          0,
+          -1
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-trial.series2": {
+        "changed": true,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-trial.series3": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-trial.series3": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-trial.series4": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-trial.series4": {
+        "changed": true,
+        "votes": [
+          1,
+          1
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            true,
+            true
+          ]
+        }
+      },
+      "gemma-trial.series5": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-trial.series5": {
+        "changed": true,
+        "votes": [
+          1,
+          1
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-trial.series6": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-trial.series6": {
+        "changed": true,
+        "votes": [
+          1,
+          1
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            true,
+            true
+          ]
+        }
+      },
+      "gemma-trial.outcome1": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-trial.outcome1": {
+        "changed": true,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-trial.outcome2": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-trial.outcome2": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-trial.outcome3": {
+        "changed": true,
+        "votes": [
+          1,
+          1
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-trial.outcome3": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-trial.outcome4": {
+        "changed": true,
+        "votes": [
+          -1,
+          -1
+        ],
+        "material": {
+          "B": [
+            true,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-trial.outcome4": {
+        "changed": true,
+        "votes": [
+          1,
+          1
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-trial.outcome5": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-trial.outcome5": {
+        "changed": true,
+        "votes": [
+          -1,
+          -1
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-trial.outcome6": {
+        "changed": true,
+        "votes": [
+          1,
+          1
+        ],
+        "material": {
+          "B": [
+            true,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-trial.outcome6": {
+        "changed": true,
+        "votes": [
+          -1,
+          -1
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      }
+    },
+    "overall": {
+      "wins": 22,
+      "ties": 66,
+      "losses": 20,
+      "missing": 0,
+      "groups": 27,
+      "net": 0.018518518518518517,
+      "interval_95": [
+        -0.12962962962962962,
+        0.17592592592592593
+      ]
+    },
+    "per_model": {
+      "gemma": {
+        "wins": 8,
+        "ties": 37,
+        "losses": 9,
+        "missing": 0,
+        "groups": 27,
+        "net": -0.018518518518518517,
+        "interval_95": [
+          -0.22222222222222218,
+          0.18518518518518517
+        ]
+      },
+      "oss": {
+        "wins": 14,
+        "ties": 29,
+        "losses": 11,
+        "missing": 0,
+        "groups": 27,
+        "net": 0.05555555555555555,
+        "interval_95": [
+          -0.18518518518518517,
+          0.2962962962962963
+        ]
+      }
+    },
+    "per_family": {
+      "G016": {
+        "wins": 0,
+        "ties": 4,
+        "losses": 0,
+        "missing": 0,
+        "groups": 1,
+        "net": 0.0,
+        "interval_95": null
+      },
+      "G017": {
+        "wins": 0,
+        "ties": 4,
+        "losses": 0,
+        "missing": 0,
+        "groups": 1,
+        "net": 0.0,
+        "interval_95": null
+      },
+      "G025": {
+        "wins": 1,
+        "ties": 0,
+        "losses": 3,
+        "missing": 0,
+        "groups": 1,
+        "net": -0.5,
+        "interval_95": null
+      },
+      "S014": {
+        "wins": 0,
+        "ties": 4,
+        "losses": 0,
+        "missing": 0,
+        "groups": 1,
+        "net": 0.0,
+        "interval_95": null
+      },
+      "V009": {
+        "wins": 2,
+        "ties": 2,
+        "losses": 0,
+        "missing": 0,
+        "groups": 1,
+        "net": 0.5,
+        "interval_95": null
+      },
+      "V010": {
+        "wins": 3,
+        "ties": 1,
+        "losses": 0,
+        "missing": 0,
+        "groups": 1,
+        "net": 0.75,
+        "interval_95": null
+      },
+      "V011": {
+        "wins": 0,
+        "ties": 2,
+        "losses": 2,
+        "missing": 0,
+        "groups": 1,
+        "net": -0.5,
+        "interval_95": null
+      },
+      "V013": {
+        "wins": 0,
+        "ties": 4,
+        "losses": 0,
+        "missing": 0,
+        "groups": 1,
+        "net": 0.0,
+        "interval_95": null
+      },
+      "combined": {
+        "wins": 4,
+        "ties": 0,
+        "losses": 0,
+        "missing": 0,
+        "groups": 1,
+        "net": 1.0,
+        "interval_95": null
+      },
+      "literal": {
+        "wins": 0,
+        "ties": 16,
+        "losses": 8,
+        "missing": 0,
+        "groups": 6,
+        "net": -0.3333333333333333,
+        "interval_95": [
+          -0.5,
+          -0.16666666666666669
+        ]
+      },
+      "trial.outcome": {
+        "wins": 6,
+        "ties": 12,
+        "losses": 6,
+        "missing": 0,
+        "groups": 6,
+        "net": 0.0,
+        "interval_95": [
+          -0.25,
+          0.25
+        ]
+      },
+      "trial.series": {
+        "wins": 6,
+        "ties": 17,
+        "losses": 1,
+        "missing": 0,
+        "groups": 6,
+        "net": 0.20833333333333334,
+        "interval_95": [
+          -0.04166666666666667,
+          0.4166666666666667
+        ]
+      }
+    }
+  },
+  "replay": {
+    "input": "40e2f933c75e26397377d7903a6a67d9aa2846bd7f97382f623dee2c631a82db",
+    "ratings": "ba2c29f59bd8fbb247ed3b86ee215a29d5baf26b1b04926913c63caea491b7c1",
+    "cases": {
+      "gemma-L02": {
+        "changed": true,
+        "votes": [
+          -1,
+          -1
+        ],
+        "material": {
+          "B": [
+            true,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-L02": {
+        "changed": true,
+        "votes": [
+          1,
+          1
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-T01": {
+        "changed": false,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            true
+          ],
+          "C": [
+            false,
+            true
+          ]
+        }
+      },
+      "oss-T01": {
+        "changed": true,
+        "votes": [
+          -1,
+          -1
+        ],
+        "material": {
+          "B": [
+            true,
+            true
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "gemma-T02": {
+        "changed": true,
+        "votes": [
+          1,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      },
+      "oss-T02": {
+        "changed": true,
+        "votes": [
+          0,
+          0
+        ],
+        "material": {
+          "B": [
+            false,
+            false
+          ],
+          "C": [
+            false,
+            false
+          ]
+        }
+      }
+    },
+    "overall": {
+      "wins": 3,
+      "ties": 5,
+      "losses": 4,
+      "missing": 0,
+      "groups": 3,
+      "net": -0.08333333333333333,
+      "interval_95": null
+    },
+    "per_model": {
+      "gemma": {
+        "wins": 1,
+        "ties": 3,
+        "losses": 2,
+        "missing": 0,
+        "groups": 3,
+        "net": -0.16666666666666666,
+        "interval_95": null
+      },
+      "oss": {
+        "wins": 2,
+        "ties": 2,
+        "losses": 2,
+        "missing": 0,
+        "groups": 3,
+        "net": 0.0,
+        "interval_95": null
+      }
+    },
+    "per_family": {
+      "correspondence": {
+        "wins": 2,
+        "ties": 0,
+        "losses": 2,
+        "missing": 0,
+        "groups": 1,
+        "net": 0.0,
+        "interval_95": null
+      },
+      "literal": {
+        "wins": 1,
+        "ties": 5,
+        "losses": 2,
+        "missing": 0,
+        "groups": 2,
+        "net": -0.125,
+        "interval_95": null
+      }
+    }
+  },
+  "runtime": "00072293946d7a8ade96166f20b802e06750f13619b780b34963a5bd26be968d",
+  "jobs": "0d59fadbedb812477ebf57a93f471547988f1f622a955f098a4513b74242312f",
+  "driver": "2938de468070a2b4a693ea649ab0cceb066a106175de55bf89f168d465df736e",
+  "costs": {
+    "gemma": {
+      "B": {
+        "requests": 27,
+        "seconds": 25.862,
+        "input_tokens": 4226,
+        "output_tokens": 296
+      },
+      "C": {
+        "requests": 27,
+        "seconds": 27.831,
+        "input_tokens": 4776,
+        "output_tokens": 302
+      },
+      "unique": {
+        "requests": 54,
+        "seconds": 53.693,
+        "input_tokens": 9002,
+        "output_tokens": 598
+      }
+    },
+    "oss": {
+      "B": {
+        "requests": 27,
+        "seconds": 46.172,
+        "input_tokens": 5476,
+        "output_tokens": 1936
+      },
+      "C": {
+        "requests": 27,
+        "seconds": 41.817,
+        "input_tokens": 5987,
+        "output_tokens": 2018
+      },
+      "unique": {
+        "requests": 54,
+        "seconds": 87.989,
+        "input_tokens": 11463,
+        "output_tokens": 3954
+      }
+    }
+  },
+  "verified_runtime": "20092cda43fca3434574a7a88d52f867b8c62a7d0b2795ecccff2bc537a40c74"
+}

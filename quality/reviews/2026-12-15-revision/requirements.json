@@ -1,0 +1,316 @@
+{
+  "C01": {
+    "version": 1,
+    "brief_id": "C01",
+    "words": {"min": 50, "max": 85, "required": true},
+    "literals": [],
+    "facts": [
+      {"id": "spill", "index": 0, "required": true, "actor": "I", "action": "spilled coffee", "scope": "bottom edges of the last 20 pages", "values": ["20 pages"]},
+      {"id": "legibility", "index": 1, "required": true, "scope": "text and Neil’s pencil notes", "status": "still legible", "values": ["Neil"]},
+      {"id": "copy", "index": 2, "required": true, "status": "same edition available secondhand", "values": ["$14"]},
+      {"id": "offer", "index": 3, "required": true, "actor": "I", "action": "offer to buy that copy at my expense and return his original either way"}
+    ]
+  },
+  "C02": {
+    "version": 1,
+    "brief_id": "C02",
+    "words": {"min": 50, "max": 85, "required": true},
+    "literals": [{"text": "ECHO ANNUAL GB", "min_count": 1}],
+    "facts": [
+      {"id": "renewal", "index": 0, "required": true, "referent": "annual renewal", "values": ["6 May", "£36"]},
+      {"id": "transactions", "index": 1, "required": true, "attribution": "bank screen", "status": "one posted and one pending payment of £36 each", "values": ["£36"]},
+      {"id": "label", "index": 2, "required": true, "scope": "both transactions", "values": ["ECHO ANNUAL GB"]},
+      {"id": "preference", "index": 3, "required": true, "action": "keep subscription active and recover only a duplicate payment", "certainty": "preference"}
+    ]
+  },
+  "C03": {
+    "version": 1,
+    "brief_id": "C03",
+    "words": {"min": 150, "max": 180, "required": true},
+    "paragraphs": {"min": 2, "required": true},
+    "literals": [],
+    "facts": [
+      {"id": "gift", "index": 0, "required": true, "actor": "I", "action": "offer Mira my red accordion and its hard case as a gift", "values": ["72-bass", "Mira"]},
+      {"id": "dances", "index": 1, "required": true, "action": "played at Friday dances before switching to a lighter instrument", "values": ["Twelve years", "Friday", "last spring"]},
+      {"id": "weight", "index": 2, "required": true, "comparison": "8 kg without the case versus 5 kg for Mira’s rental", "values": ["8 kg", "5 kg"]},
+      {"id": "key", "index": 3, "required": true, "condition": "during fast tunes", "status": "lowest white key occasionally sticks", "certainty": "cause and expense unknown"},
+      {"id": "trial", "index": 4, "required": true, "action": "option to try it before deciding, with me driving it both ways", "values": ["first two weekends in June"]}
+    ]
+  },
+  "C04": {
+    "version": 1,
+    "brief_id": "C04",
+    "words": {"min": 150, "max": 180, "required": true},
+    "paragraphs": {"min": 2, "required": true},
+    "literals": [{"text": "Only the team captain can submit a change.", "min_count": 1}],
+    "facts": [
+      {"id": "shift", "index": 0, "required": true, "status": "new shift on relay day, swap declined yesterday", "values": ["18 October", "yesterday"]},
+      {"id": "vacancy", "index": 1, "required": true, "scope": "my vacant leg includes the longest climb and finishes at the quarry gate", "values": ["third leg", "9 miles"]},
+      {"id": "roster", "index": 2, "required": true, "attribution": "organizer", "actor": "only the team captain", "action": "can submit a change"},
+      {"id": "charges", "index": 3, "required": true, "condition": "free through 30 September, then $25 per change until registration closes on 7 October", "values": ["30 September", "$25", "7 October"]},
+      {"id": "plan", "index": 4, "required": true, "actor": "I", "action": "collect names for captain Elena and cover any charge myself", "deadline": "26 September for names", "certainty": "plan", "values": ["26 September", "Elena"]}
+    ]
+  },
+  "E01": {
+    "version": 1,
+    "brief_id": "E01",
+    "words": {"min": 50, "max": 85, "required": true},
+    "literals": [],
+    "facts": [
+      {"id": "puzzle", "index": 0, "required": true, "status": "crossword completed in ink except for one square", "values": ["Sunday", "one square"]},
+      {"id": "across", "index": 1, "required": true, "referent": "final across entry", "certainty": "opening letter in doubt", "values": ["PEAR", "BEAR"]},
+      {"id": "down", "index": 2, "required": true, "referent": "down entry", "status": "surname unfamiliar to me"},
+      {"id": "pleasure", "index": 3, "required": true, "scope": "pleasure of a fruit and an animal sharing the square until the solution", "values": ["Monday"]}
+    ]
+  },
+  "E02": {
+    "version": 1,
+    "brief_id": "E02",
+    "words": {"min": 50, "max": 85, "required": true},
+    "literals": [{"text": "Mind the little step", "min_count": 1}],
+    "facts": [
+      {"id": "flat", "index": 0, "required": true, "referent": "flat in a block with a talking lift", "values": ["Third-floor"]},
+      {"id": "warning", "index": 1, "required": true, "attribution": "recorded announcement", "time": "on arrival at my floor"},
+      {"id": "step", "index": 2, "required": true, "status": "step gone", "time": "as long as I have lived here"},
+      {"id": "relief", "index": 3, "required": true, "time": "after late shifts, before unlocking my door", "action": "feel relief at the familiar warning"}
+    ]
+  },
+  "E03": {
+    "version": 1,
+    "brief_id": "E03",
+    "words": {"min": 150, "max": 180, "required": true},
+    "paragraphs": {"min": 2, "required": true},
+    "literals": [],
+    "facts": [
+      {"id": "job", "index": 0, "required": true, "actor": "I", "action": "changed painted number boards by hand behind the right-field fence", "values": ["Six summers"]},
+      {"id": "slit", "index": 1, "required": true, "comparison": "clear view of the umpire but almost none of the outfield through the narrow slit"},
+      {"id": "error", "index": 2, "required": true, "action": "hung a 6 upside down until the shortstop pointed up", "values": ["6", "half an inning"]},
+      {"id": "replacement", "index": 3, "required": true, "status": "electronic board operated from the press box ended my job", "values": ["this season"]},
+      {"id": "seats", "index": 4, "required": true, "action": "saw a diving stop in left field but lost track of the inning twice beside my daughter", "values": ["First game", "twice"]}
+    ]
+  },
+  "E04": {
+    "version": 1,
+    "brief_id": "E04",
+    "words": {"min": 150, "max": 180, "required": true},
+    "paragraphs": {"min": 2, "required": true},
+    "literals": [{"text": "I know the first half.", "min_count": 1, "max_count": 1}],
+    "facts": [
+      {"id": "plan", "index": 0, "required": true, "action": "planned shoelace practice with my son before breakfast each day", "values": ["January", "five minutes", "seven-year-old"]},
+      {"id": "abandonment", "index": 1, "required": true, "action": "abandoned practice after cold toast and knots I picked open with a fork", "values": ["four mornings"]},
+      {"id": "response", "index": 2, "required": true, "attribution": "my son", "condition": "in response to my offer to show him again"},
+      {"id": "discovery", "index": 3, "required": true, "status": "old trainer tied to the foot of his bed with two different colored laces threaded through it", "values": ["March", "two"]},
+      {"id": "routine", "index": 4, "required": true, "actor": "my son", "action": "practices slowly on that shoe at bedtime while I read aloud and still chooses slip-ons each morning"}
+    ]
+  },
+  "N01": {
+    "version": 1,
+    "brief_id": "N01",
+    "words": {"min": 50, "max": 85, "required": true},
+    "literals": [],
+    "facts": [
+      {"id": "departures", "index": 0, "required": true, "scope": "from Alder Quay for Finch Island on 12 June only", "values": ["Alder Quay", "Finch Island", "8", "10 a.m.", "12 June"]},
+      {"id": "boarding", "index": 1, "required": true, "status": "temporary boarding at Pier 4 instead of Pier 1", "values": ["Pier 4", "Pier 1"]},
+      {"id": "walk", "index": 2, "required": true, "action": "walk east from Pier 1 along the promenade", "values": ["Seven-minute", "Pier 1"]},
+      {"id": "other", "index": 3, "required": true, "scope": "all other departures", "status": "usual timetable and usual pier"}
+    ]
+  },
+  "N02": {
+    "version": 1,
+    "brief_id": "N02",
+    "words": {"min": 50, "max": 85, "required": true},
+    "literals": [{"text": "Plate recorded", "min_count": 1}],
+    "facts": [
+      {"id": "change", "index": 0, "required": true, "action": "car park machines going paperless", "values": ["Moss Street", "3 August"]},
+      {"id": "registration", "index": 1, "required": true, "action": "enter registration number", "deadline": "before payment"},
+      {"id": "confirmation", "index": 2, "required": true, "condition": "successful transaction", "status": "confirmation on screen in green lettering"},
+      {"id": "help", "index": 3, "required": true, "condition": "confirmation missing", "action": "use blue help button", "deadline": "before attempting another payment"}
+    ]
+  },
+  "N03": {
+    "version": 1,
+    "brief_id": "N03",
+    "words": {"min": 150, "max": 180, "required": true},
+    "paragraphs": {"min": 2, "required": true},
+    "literals": [],
+    "facts": [
+      {"id": "trial", "index": 0, "required": true, "actor": "county board", "action": "approved trial on Tuesday", "time": "begins 9 April", "values": ["Tuesday", "six-week", "North Street", "9 April"]},
+      {"id": "hours", "index": 1, "required": true, "scope": "Tuesday closing during the trial, other weekdays unchanged", "comparison": "from 4 to 7 p.m.", "values": ["Tuesday", "4", "7 p.m."]},
+      {"id": "access", "index": 2, "required": true, "scope": "evening walk-ins for birth certificate copies and deed searches, appointments still required for map collection access"},
+      {"id": "usage", "index": 3, "required": true, "attribution": "office log", "scope": "final six evening sessions before service ended", "denominator": "84 visitors after 4 p.m., including 51 seeking certificate copies", "values": ["six", "2022", "84", "4 p.m.", "51"]},
+      {"id": "review", "index": 4, "required": true, "actor": "board", "action": "review attendance and overtime costs", "certainty": "no funding decision yet for further evening sessions", "values": ["June"]}
+    ]
+  },
+  "N04": {
+    "version": 1,
+    "brief_id": "N04",
+    "words": {"min": 150, "max": 180, "required": true},
+    "paragraphs": {"min": 2, "required": true},
+    "literals": [{"text": "One count cannot establish a population trend.", "min_count": 1}],
+    "facts": [
+      {"id": "current-count", "index": 0, "required": true, "attribution": "Estuary Survey Unit", "scope": "sandpipers at low tide", "values": ["Estuary Survey Unit", "January", "1,260", "eight stretches", "Vale estuary"]},
+      {"id": "previous-count", "index": 1, "required": true, "scope": "previous January at low tide", "values": ["January", "980", "six stretches"]},
+      {"id": "access", "index": 2, "required": true, "status": "first inclusion this year following landowner permission", "values": ["two eastern mudflats"]},
+      {"id": "mudflats", "index": 3, "required": true, "scope": "combined count on the two newly covered mudflats", "values": ["two", "310"]},
+      {"id": "caution", "index": 4, "required": true, "attribution": "survey unit’s field report", "negation": "one count cannot establish a population trend"}
+    ]
+  },
+  "T01": {
+    "version": 1,
+    "brief_id": "T01",
+    "words": {"min": 50, "max": 85, "required": true},
+    "literals": [{"text": "A-B REPEAT", "min_count": 1}],
+    "facts": [
+      {"id": "start", "index": 0, "required": true, "status": "rehearsal already playing"},
+      {"id": "first-press", "index": 1, "required": true, "action": "press at the desired start", "status": "A flashes", "values": ["A-B REPEAT", "A"]},
+      {"id": "second-press", "index": 2, "required": true, "action": "press again at the desired end", "status": "passage repeats continuously"},
+      {"id": "third-press", "index": 3, "required": true, "action": "press a third time", "status": "normal playback from current position"}
+    ]
+  },
+  "T02": {
+    "version": 1,
+    "brief_id": "T02",
+    "words": {"min": 50, "max": 85, "required": true},
+    "paragraphs": {"min": 1, "max": 1, "required": true},
+    "literals": [],
+    "facts": [
+      {"id": "tension", "index": 0, "required": true, "action": "first release tension until cloth lies flat without stretching"},
+      {"id": "ruler", "index": 1, "required": true, "action": "place ruler across strip at right angles to long edges"},
+      {"id": "measure", "index": 2, "required": true, "scope": "both ends and middle, excluding fringe"},
+      {"id": "record", "index": 3, "required": true, "action": "record all three widths", "negation": "no averaging", "unit": "millimetres", "values": ["three", "millimetres"]}
+    ]
+  },
+  "T03": {
+    "version": 1,
+    "brief_id": "T03",
+    "words": {"min": 150, "max": 180, "required": true},
+    "paragraphs": {"min": 2, "max": 3, "required": true},
+    "literals": [{"text": "Canal Blue", "min_count": 1}],
+    "facts": [
+      {"id": "artwork", "index": 0, "required": true, "status": "black street names and dashed blue route both visible in normal view"},
+      {"id": "preview", "index": 1, "required": true, "action": "in plate preview hide black, leaving only Canal Blue", "status": "expect complete dashed route without lettering", "values": ["Canal Blue"]},
+      {"id": "names", "index": 2, "required": true, "condition": "any street names still showing", "action": "return to normal view and set those names’ fill to black"},
+      {"id": "route", "index": 3, "required": true, "condition": "any missing stretch of route", "action": "in normal view assign blue ink to that segment’s stroke, leaving its fill untouched"},
+      {"id": "recheck", "index": 4, "required": true, "time": "after edits", "action": "inspect plates individually, black for names only and blue for route only, then restore both"}
+    ]
+  },
+  "T04": {
+    "version": 1,
+    "brief_id": "T04",
+    "words": {"min": 150, "max": 180, "required": true},
+    "paragraphs": {"min": 2, "required": true},
+    "literals": [],
+    "facts": [
+      {"id": "setup", "index": 0, "required": true, "status": "clock stopped with displays facing timekeeper", "comparison": "left player 12 minutes, right player 9 minutes", "values": ["12 minutes", "9 minutes"]},
+      {"id": "left", "index": 1, "required": true, "action": "hold centre key to edit, tap either arrow to adjust flashing left minutes", "values": ["two seconds", "one minute per tap"]},
+      {"id": "right", "index": 2, "required": true, "action": "short centre press selects right minutes for arrows, another stores both times", "status": "clock stays stopped"},
+      {"id": "check", "index": 3, "required": true, "time": "before play", "action": "check both displays for correct minutes and zero seconds", "condition": "if minutes wrong reopen editing and step through both sides again", "values": ["zero seconds"]},
+      {"id": "play", "index": 4, "required": true, "actor": "right player", "action": "press right paddle to start left countdown", "status": "left player has first turn, right display unchanged"}
+    ]
+  },
+  "W01": {
+    "version": 1,
+    "brief_id": "W01",
+    "words": {"min": 50, "max": 85, "required": true},
+    "literals": [{"text": "LN-417", "min_count": 1}],
+    "facts": [
+      {"id": "rename", "index": 0, "required": true, "comparison": "linen colour formerly Drift, now Oyster", "values": ["Drift", "Oyster"]},
+      {"id": "unchanged", "index": 1, "required": true, "scope": "same cloth, dye and product code", "values": ["LN-417"]},
+      {"id": "swatches", "index": 2, "required": true, "status": "printed swatches still carry old name until June", "values": ["June"]},
+      {"id": "enquiries", "index": 3, "required": true, "condition": "enquiries for Drift", "action": "quote Oyster with old name in parentheses", "values": ["Drift", "Oyster"]}
+    ]
+  },
+  "W02": {
+    "version": 1,
+    "brief_id": "W02",
+    "words": {"min": 50, "max": 85, "required": true},
+    "literals": [],
+    "facts": [
+      {"id": "spread", "index": 0, "required": true, "scope": "next spread features a themed crossword and illustrator credit"},
+      {"id": "first-layout", "index": 1, "required": true, "status": "full-size grid with credit on facing page"},
+      {"id": "second-layout", "index": 2, "required": true, "status": "credit below grid", "comparison": "grid one centimetre narrower", "values": ["one centimetre"]},
+      {"id": "decision", "index": 3, "required": true, "action": "request layout choice", "deadline": "noon on Thursday", "values": ["noon", "Thursday"]}
+    ]
+  },
+  "W03": {
+    "version": 1,
+    "brief_id": "W03",
+    "words": {"min": 150, "max": 180, "required": true},
+    "paragraphs": {"min": 2, "required": true},
+    "literals": [{"text": "Inside the writing desk", "min_count": 1}],
+    "facts": [
+      {"id": "wide-view", "index": 0, "required": true, "scope": "loft, wide view of walnut writing desk against bare brick, empty desktop and headline space at left", "values": ["Tuesday morning"]},
+      {"id": "detail", "index": 1, "required": true, "scope": "second view of open drawer from above, close detail with brass runners visible", "referent": "caption for second view", "values": ["Inside the writing desk"]},
+      {"id": "choice", "index": 2, "required": true, "condition": "afternoon plan depends on matching stool arriving by noon", "certainty": "maker unable to confirm yet", "values": ["noon"]},
+      {"id": "with-stool", "index": 3, "required": true, "condition": "stool arrives", "scope": "desk and stool together by north window with no other furniture in frame"},
+      {"id": "booking", "index": 4, "required": true, "condition": "otherwise, side view of desk alone by same window with drawer closed", "actor": "photographer", "action": "keep room for either afternoon view and confirm availability", "deadline": "Friday", "values": ["Friday"]}
+    ]
+  },
+  "W04": {
+    "version": 1,
+    "brief_id": "W04",
+    "words": {"min": 150, "max": 180, "required": true},
+    "paragraphs": {"min": 2, "max": 3, "required": true},
+    "literals": [],
+    "facts": [
+      {"id": "closure", "index": 0, "required": true, "status": "Studio B unavailable 6–17 May inclusive", "certainty": "18 May reopening possible but unconfirmed", "values": ["Studio B", "6–17 May", "18 May"]},
+      {"id": "transfer", "index": 1, "required": true, "scope": "existing Studio B bookings during closure", "status": "same times reserved in Studio A without fresh request", "values": ["Studio B", "Studio A"]},
+      {"id": "equipment", "index": 2, "required": true, "status": "two microphones, room for two speakers, no video", "condition": "teams needing video or more speakers", "action": "contact room manager before their slot", "values": ["Studio A", "two microphones", "two speakers"]},
+      {"id": "bookings", "index": 3, "required": true, "scope": "new audio bookings use room calendar for Studio A", "comparison": "45 minutes maximum per new session, existing reservations keep full duration", "values": ["Studio A", "45 minutes"]},
+      {"id": "update", "index": 4, "required": true, "actor": "room manager", "action": "post reopening update on discussion board", "condition": "even if date still unknown", "values": ["15 May"]}
+    ]
+  },
+  "R01": {
+    "version": 1,
+    "brief_id": "R01",
+    "words": {"min": 50, "max": 85, "required": true},
+    "paragraphs": {"min": 1, "max": 1, "required": true},
+    "literals": [],
+    "facts": [
+      {"id": "recordings", "index": 0, "required": true, "scope": "blackbird recordings in urban courtyards", "values": ["12", "six mornings", "April"]},
+      {"id": "sites", "index": 1, "required": true, "comparison": "six courtyards with night lighting, six without", "values": ["Six", "six"]},
+      {"id": "first-call", "index": 2, "required": true, "referent": "median first call", "comparison": "earlier at lit sites", "values": ["11 minutes"]},
+      {"id": "traffic", "index": 3, "required": true, "comparison": "more early foot traffic at lit sites", "certainty": "effects of lighting and foot traffic inseparable in these observations"}
+    ]
+  },
+  "R02": {
+    "version": 1,
+    "brief_id": "R02",
+    "words": {"min": 50, "max": 85, "required": true},
+    "literals": [{"text": "Winter revival, 1928", "min_count": 1}],
+    "facts": [
+      {"id": "coats", "index": 0, "required": true, "scope": "blue stage coats", "values": ["Eight", "one collection"]},
+      {"id": "inscription", "index": 1, "required": true, "referent": "handwritten revival inscription", "values": ["three collars", "1928"]},
+      {"id": "photograph", "index": 2, "required": true, "attribution": "photograph from that revival", "status": "actors wearing coats with matching silver cuffs"},
+      {"id": "reuse", "index": 3, "required": true, "negation": "no surviving tailoring records", "certainty": "possible reuse of earlier garments"}
+    ]
+  },
+  "R03": {
+    "version": 1,
+    "brief_id": "R03",
+    "words": {"min": 150, "max": 180, "required": true},
+    "paragraphs": {"min": 2, "max": 3, "required": true},
+    "literals": [{"text": "landmark score", "min_count": 1}],
+    "facts": [
+      {"id": "assignment", "index": 0, "required": true, "action": "adults assigned by lot in equal groups to hear one recording of directions through an imaginary building", "values": ["64", "two recordings"]},
+      {"id": "pauses", "index": 1, "required": true, "scope": "same speaker, wording and total duration", "comparison": "pause just before each landmark in one recording, just after in the other", "values": ["two-second"]},
+      {"id": "score", "index": 2, "required": true, "scope": "immediate individual written recall without replay", "denominator": "number of eight landmarks named correctly regardless of order", "values": ["landmark score", "eight"]},
+      {"id": "means", "index": 3, "required": true, "comparison": "mean score 6.1 with pauses before landmarks and 5.4 with pauses after", "values": ["6.1", "5.4"]},
+      {"id": "limits", "index": 4, "required": true, "negation": "no scoring of turns or sequence, no later recall session and no attempt to follow directions in a real building"}
+    ]
+  },
+  "R04": {
+    "version": 1,
+    "brief_id": "R04",
+    "words": {"min": 150, "max": 180, "required": true},
+    "paragraphs": {"min": 2, "required": true},
+    "literals": [],
+    "facts": [
+      {"id": "notebooks", "index": 0, "required": true, "scope": "one diary on western shore and one at hilltop observatory", "values": ["Lake Orr", "1902–1931"]},
+      {"id": "shore-rule", "index": 1, "required": true, "actor": "shore diarist", "condition": "first spring day with open water from near shore to small island opposite"},
+      {"id": "hilltop-rule", "index": 2, "required": true, "actor": "hilltop observer", "condition": "first spring day with no ice visible anywhere on lake from lookout"},
+      {"id": "paired-years", "index": 3, "required": true, "denominator": "18 years with both dates", "comparison": "shore entry earlier in 15, same day in three", "values": ["18 years", "15", "three"]},
+      {"id": "gap", "index": 4, "required": true, "referent": "median gap across 18 paired dates", "certainty": "remaining years lack one or both dates with no explanation", "values": ["18", "four days"]}
+    ]
+  }
+}

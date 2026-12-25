@@ -8,9 +8,11 @@ RULE_OF_THREE_PATTERNS = [
 
 # Negative parallelism (S002)
 NEGATIVE_PARALLELISM_PATTERNS = [
-    r"not only\s+.+\s+but also",
-    r"it'?s not (just )?about\s+.+,?\s+(it'?s|but) (also )?about",
-    r"(while|although|though)\s+.+,\s+.+\s+(also|still|nevertheless)",
+    r"\bnot\s+only\s+(?:\S+\s+)+?but\s+(?:it\s+)?also\b",
+    r"\bit['\u2019]?s\s+not\s+(?:just\s+)?about\s+(?:\S+\s+)+?"
+    r"(?:it['\u2019]?s|but)\s+(?:also\s+)?about\b",
+    r"\b(?:while|although|though)\s+[^,\s][^,]*,\s+(?:\S+\s+)+?"
+    r"(?:also|still|nevertheless)\b",
 ]
 
 # Challenge conclusions (S003)
@@ -59,10 +61,10 @@ COPULA_AVOIDANCE_PATTERNS = [
 # Excessive hedging (G002)
 HEDGING_PATTERNS = [
     r"it\s+is\s+(important|worth|interesting|notable)\s+to\s+note\s+that",
-    r"it('s|\s+is)\s+worth\s+(noting|mentioning|pointing\s+out)",
+    r"it(['\u2019]s|\s+is)\s+worth\s+(noting|mentioning|pointing\s+out)",
     r"it\s+should\s+be\s+(noted|mentioned|pointed\s+out)",
     r"one\s+(might|could|may)\s+(argue|say|note)",
-    r"(arguably|perhaps|possibly|potentially)",
+    r"\b(?:arguably|perhaps|possibly|potentially)\b",
     r"to\s+some\s+(extent|degree)",
     r"in\s+(some|many|most)\s+(ways|respects|cases)",
 ]
@@ -102,13 +104,13 @@ NOMINALIZATION_PATTERNS = [
 
 # Passive voice overuse (G012)
 PASSIVE_VOICE_PATTERNS = [
-    r"\bit\s+(?:is|was|has been)\s+(?:suggested|argued|noted|"
+    r"\bit\s+(?:is|was|has\s+been)\s+(?:suggested|argued|noted|"
     r"observed|shown|found|demonstrated|established|"
     r"recognized|acknowledged|proposed|hypothesized)\s+that\b",
     r"\bit\s+(?:can|could|may|might|should)\s+be\s+(?:argued|"
     r"suggested|noted|seen|observed|said|shown|stated)\s+that\b",
     r"\b(?:is|are|was|were)\s+(?:considered|regarded|viewed|seen)"
-    r"\s+(?:as|to be)\b",
+    r"\s+(?:as|to\s+be)\b",
 ]
 
 # Citation name-dropping (S018)

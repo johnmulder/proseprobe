@@ -825,7 +825,8 @@ def load_annotations(
         }
         used_rules = (
             reviewed_rules
-            | {item.rule_id for item in (*expected, *negative_cases)}
+            | {item.rule_id for item in expected}
+            | {item.rule_id for item in negative_cases}
             | {rating.finding["rule_id"] for rating in usefulness}
         )
         contracts = _review_artifact(

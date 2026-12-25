@@ -1,0 +1,294 @@
+{
+  "V009": [
+    [
+      "In order to see the receipt, open Orders.",
+      "To see the receipt, open Orders."
+    ],
+    [
+      "Due to the fact that it froze, we lost the beans.",
+      "We lost the beans because it froze."
+    ],
+    [
+      "Walkers can rest in close proximity to the gate.",
+      "Walkers can rest near the gate."
+    ],
+    [
+      "We have the ability to waive the late fee.",
+      "We can waive the late fee."
+    ],
+    [
+      "During the course of the race, I lost my shoe.",
+      "She whispered, “During the course of the race, I lost my shoe.”"
+    ],
+    [
+      "Call us in the event that the bell fails.",
+      "The first line reads `in the event that`."
+    ]
+  ],
+  "V010": [
+    [
+      "We will merge together the two mailing lists.",
+      "We will merge the two mailing lists."
+    ],
+    [
+      "Please repeat again what you heard.",
+      "Please repeat what you heard."
+    ],
+    [
+      "Sign each and every page.",
+      "Sign each page."
+    ],
+    [
+      "The backup lets you revert back to the saved copy.",
+      "The backup lets you revert to the saved copy."
+    ],
+    [
+      "We studied the past history of streetcars.",
+      "Read the chapter “The Past History of Streetcars.”"
+    ],
+    [
+      "They merged together the folders.",
+      "The command is `merge together`."
+    ]
+  ],
+  "V011": [
+    [
+      "The trustees made a decision to reopen the café.",
+      "The trustees decided to reopen the café."
+    ],
+    [
+      "Please provide an explanation for the charge.",
+      "Please explain the charge."
+    ],
+    [
+      "We conducted an analysis of the sediment.",
+      "We analyzed the sediment."
+    ],
+    [
+      "She gave consideration to the offer.",
+      "She considered the offer."
+    ],
+    [
+      "We need to make a decision by Friday.",
+      "We need to make a decision tree by Friday."
+    ],
+    [
+      "We will conduct an analysis after lunch.",
+      "“We will conduct an analysis,” Jo said."
+    ]
+  ],
+  "V013": [
+    [
+      "The joint collaboration lasted a year.",
+      "The collaboration lasted a year."
+    ],
+    [
+      "Cost is a negative drawback.",
+      "Cost is a drawback."
+    ],
+    [
+      "A positive benefit is free parking.",
+      "Parking is free."
+    ],
+    [
+      "Finding the key was an unexpected surprise.",
+      "Finding the key was a surprise."
+    ],
+    [
+      "The guide covers the basic fundamentals.",
+      "Read “Basic Fundamentals” before class."
+    ],
+    [
+      "The move took advance planning.",
+      "The command is `advance planning`."
+    ]
+  ],
+  "G016": [
+    [
+      "There are two trains that leave before dawn.",
+      "Two trains leave before dawn."
+    ],
+    [
+      "There is a bus that stops at the library.",
+      "A bus stops at the library."
+    ],
+    [
+      "There were three clerks who stayed after closing.",
+      "Three clerks stayed after closing."
+    ],
+    [
+      "There was a student who found the key.",
+      "A student found the key."
+    ],
+    [
+      "There are six forms that need your signature.",
+      "There are no tickets left."
+    ],
+    [
+      "There is a leak that is soaking the carpet.",
+      "There is no easy way to tell her."
+    ]
+  ],
+  "G017": [
+    [
+      "It is clear that the rent went up in May.",
+      "The rent went up in May."
+    ],
+    [
+      "It is obvious that we need another desk.",
+      "We need another desk."
+    ],
+    [
+      "It is evident that both pipes froze.",
+      "Both pipes froze."
+    ],
+    [
+      "It is clear that your pass expires today.",
+      "Your pass expires today."
+    ],
+    [
+      "It is evident that our sample was small.",
+      "The sample was small."
+    ],
+    [
+      "It is obvious that the folder is empty.",
+      "The log contains `It is obvious that`."
+    ]
+  ],
+  "G025": [
+    [
+      "You will need to show your pass at the gate.",
+      "Show your pass at the gate."
+    ],
+    [
+      "You can proceed to save the file.",
+      "Save the file."
+    ],
+    [
+      "You will need to wash the jar first.",
+      "Wash the jar first."
+    ],
+    [
+      "You can proceed to select a slot.",
+      "Select a slot."
+    ],
+    [
+      "You will need to call by Friday.",
+      "“You will need to call by Friday,” he said."
+    ],
+    [
+      "You can proceed to print your ticket.",
+      "You can proceed to the next station."
+    ]
+  ],
+  "S014": [
+    [
+      "In conclusion, please return your keys by noon.",
+      "Please return your keys by noon."
+    ],
+    [
+      "To sum up, the train leaves at six.",
+      "The train leaves at six."
+    ],
+    [
+      "As we’ve seen, the roof leaks.",
+      "The roof leaks."
+    ],
+    [
+      "In closing, I thank the volunteers.",
+      "I thank the volunteers."
+    ],
+    [
+      "As we have seen, the tank is empty.",
+      "My part in closing the shop was small."
+    ],
+    [
+      "In conclusion, the claim failed.",
+      "For this lesson, copy “In conclusion” exactly."
+    ]
+  ],
+  "literal": [
+    [
+      "Separate the fields with underscores.",
+      "This study underscores the risk."
+    ],
+    [
+      "Use underscores in place of spaces.",
+      "The report underscores the need for shade."
+    ],
+    [
+      "My dog's harness slipped off near the pond.",
+      "We harness solar energy to heat water."
+    ],
+    [
+      "The wiring harness lies under the dashboard.",
+      "You can harness the power of data."
+    ],
+    [
+      "The stitching is unraveling at the cuff.",
+      "We are unraveling the mystery."
+    ],
+    [
+      "Her scarf was unraveling at the edge.",
+      "The team is unraveling the puzzle."
+    ]
+  ],
+  "trial.series": [
+    [
+      "The job involves writing reports, reviewing invoices, and to train interns.",
+      "The job involves writing reports, reviewing invoices, and training interns."
+    ],
+    [
+      "The role includes packing boxes, printing labels and to load trucks.",
+      "The role includes packing boxes, printing labels and loading trucks."
+    ],
+    [
+      "My shift means sorting letters, weighing parcels, and to answer calls.",
+      "My shift means sorting letters, weighing parcels, and answering calls."
+    ],
+    [
+      "Setup requires creating folders, copying files, and to install plugins.",
+      "Setup requires creating folders, copying files, and installing plugins."
+    ],
+    [
+      "The workshop covers testing links, checking images and to fix headings.",
+      "The workshop covers testing links, checking images and fixing headings."
+    ],
+    [
+      "The survey involved counting birds, recording calls, and to map nests.",
+      "The survey involved counting birds, recording calls, and mapping nests."
+    ]
+  ],
+  "trial.outcome": [
+    [
+      "The panel achieved a positive outcome in a timely manner.",
+      "The panel awarded six grants by noon."
+    ],
+    [
+      "Our migration delivered a successful result in a timely manner.",
+      "We moved every account before the site reopened."
+    ],
+    [
+      "The appeal produced a favorable outcome in a timely manner.",
+      "The school reinstated my scholarship on Monday."
+    ],
+    [
+      "The street repairs yielded a positive result in a timely manner.",
+      "Both lanes reopened before rush hour."
+    ],
+    [
+      "The test run produced a successful outcome in a timely manner.",
+      "The test run finished in 18 seconds with no failures."
+    ],
+    [
+      "The cleanup achieved a favorable result in a timely manner.",
+      "We cleared the trail by the end of the day."
+    ]
+  ],
+  "combined": [
+    [
+      "In order to save time, we made a decision to merge together the two queues.",
+      "To save time, we decided to merge the two queues."
+    ]
+  ]
+}

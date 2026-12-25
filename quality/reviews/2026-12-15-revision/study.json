@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "protocol": "../2026-12-15-reevaluation/evaluation-protocol.md",
+  "source": "../2026-12-15-decision/development.json",
+  "requirements": "requirements.json",
+  "worker_sha256": "7851cbeb7b61cd5ba073c01b4ea45b2fca4a125cd376a94dc20336b77da98bb3",
+  "archive": "step9",
+  "baseline": null,
+  "review_seed": 681,
+  "selection": [
+    {
+      "brief": "C01",
+      "model": "oss",
+      "seed": 681
+    },
+    {
+      "brief": "C04",
+      "model": "gemma",
+      "seed": 681
+    },
+    {
+      "brief": "E02",
+      "model": "gemma",
+      "seed": 681
+    },
+    {
+      "brief": "E03",
+      "model": "oss",
+      "seed": 681
+    },
+    {
+      "brief": "N01",
+      "model": "oss",
+      "seed": 681
+    },
+    {
+      "brief": "N03",
+      "model": "gemma",
+      "seed": 681
+    },
+    {
+      "brief": "R01",
+      "model": "gemma",
+      "seed": 681
+    },
+    {
+      "brief": "R03",
+      "model": "oss",
+      "seed": 681
+    },
+    {
+      "brief": "T02",
+      "model": "gemma",
+      "seed": 681
+    },
+    {
+      "brief": "T03",
+      "model": "oss",
+      "seed": 681
+    },
+    {
+      "brief": "W02",
+      "model": "oss",
+      "seed": 681
+    },
+    {
+      "brief": "W03",
+      "model": "gemma",
+      "seed": 681
+    }
+  ]
+}

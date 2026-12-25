@@ -1,0 +1,3381 @@
+{
+  "code": "e3f36a6a299edc703a3151cf1dad2027a5b7da56400482f076f0ca6eb1d17ce5",
+  "comprehension": {
+    "all": {
+      "L": {
+        "answered": 6,
+        "assigned": 6,
+        "correct": 5,
+        "missing_answer": 0,
+        "missing_output": 0,
+        "paired_correct": 5
+      },
+      "P": {
+        "answered": 6,
+        "assigned": 6,
+        "correct": 5,
+        "missing_answer": 0,
+        "missing_output": 0,
+        "paired_correct": 5
+      },
+      "paired": 6
+    },
+    "assigned": 6,
+    "different": 6,
+    "different_pairs": {
+      "L": {
+        "answered": 6,
+        "assigned": 6,
+        "correct": 5,
+        "missing_answer": 0,
+        "missing_output": 0,
+        "paired_correct": 5
+      },
+      "P": {
+        "answered": 6,
+        "assigned": 6,
+        "correct": 5,
+        "missing_answer": 0,
+        "missing_output": 0,
+        "paired_correct": 5
+      },
+      "paired": 6
+    },
+    "grades": "c12ec5d6ee2ca5a50954a30c928c84c63d0473c0718f8066779c2a11ba837c4f",
+    "identical": 0,
+    "incomplete": 0,
+    "readings": "8d8751c84989d65fa973ba35515211e340fe9f70098ccfdb836ebac126414c72"
+  },
+  "costs": {
+    "actual": {
+      "attempts": 38,
+      "input_tokens": 33608,
+      "median_seconds": 17.2015,
+      "output_tokens": 13586,
+      "p90_seconds": 39.15939999999999,
+      "requests": 38,
+      "seconds": 780.083,
+      "status": {
+        "stop": 38
+      }
+    },
+    "by_model": {
+      "gemma": {
+        "attempts": 16,
+        "input_tokens": 12690,
+        "median_seconds": 23.648,
+        "output_tokens": 5077,
+        "p90_seconds": 41.1645,
+        "requests": 16,
+        "seconds": 417.876,
+        "status": {
+          "stop": 16
+        }
+      },
+      "oss": {
+        "attempts": 22,
+        "input_tokens": 20918,
+        "median_seconds": 14.134,
+        "output_tokens": 8509,
+        "p90_seconds": 32.809,
+        "requests": 22,
+        "seconds": 362.207,
+        "status": {
+          "stop": 22
+        }
+      }
+    },
+    "incremental": {
+      "D": {
+        "attempts": 12,
+        "input_tokens": 5779,
+        "median_seconds": 17.2015,
+        "output_tokens": 5267,
+        "p90_seconds": 22.977899999999998,
+        "requests": 12,
+        "seconds": 211.308,
+        "status": {
+          "stop": 12
+        }
+      },
+      "G": {
+        "attempts": 7,
+        "input_tokens": 7152,
+        "median_seconds": 26.284,
+        "output_tokens": 2460,
+        "p90_seconds": 39.2192,
+        "requests": 7,
+        "seconds": 167.217,
+        "status": {
+          "stop": 7
+        }
+      },
+      "L": {
+        "attempts": 7,
+        "input_tokens": 8047,
+        "median_seconds": 6.214,
+        "output_tokens": 795,
+        "p90_seconds": 10.992600000000001,
+        "requests": 7,
+        "seconds": 49.487,
+        "status": {
+          "stop": 7
+        }
+      },
+      "P": {
+        "attempts": 12,
+        "input_tokens": 11749,
+        "median_seconds": 25.151,
+        "output_tokens": 4123,
+        "p90_seconds": 38.4906,
+        "requests": 12,
+        "seconds": 293.427,
+        "status": {
+          "stop": 12
+        }
+      },
+      "W": {
+        "attempts": 7,
+        "input_tokens": 8033,
+        "median_seconds": 33.534,
+        "output_tokens": 3401,
+        "p90_seconds": 49.2394,
+        "requests": 7,
+        "seconds": 225.861,
+        "status": {
+          "stop": 7
+        }
+      }
+    }
+  },
+  "evidence": "f93528bc3c3f7ea1f7d01e78bfa96a1eed0480c353d461d137056992faf6b748",
+  "manifest": "42c1a921533e67f05106bcfc8684c5eb8ed182095cf6be24c9e7ee38020274b2",
+  "operations": {
+    "D/changed": 0,
+    "D/completed": 12,
+    "D/hard_failures": 1,
+    "D/length/met": 11,
+    "D/length/short": 1,
+    "D/literal_failure": 0,
+    "G/changed": 7,
+    "G/completed": 12,
+    "G/hard_failures": 6,
+    "G/length/met": 6,
+    "G/length/short": 6,
+    "G/literal_failure": 0,
+    "L/changed": 6,
+    "L/completed": 11,
+    "L/hard_failures": 1,
+    "L/length/met": 10,
+    "L/length/short": 1,
+    "L/literal_failure": 0,
+    "L/reason/empty replacement": 1,
+    "L/references": 6,
+    "L/rejected": 1,
+    "L/replace": 6,
+    "L/skipped": 5,
+    "P/changed": 12,
+    "P/completed": 12,
+    "P/hard_failures": 9,
+    "P/length/met": 3,
+    "P/length/short": 9,
+    "P/literal_failure": 0,
+    "P/rewrite": 12,
+    "W/changed": 7,
+    "W/completed": 12,
+    "W/hard_failures": 1,
+    "W/length/met": 11,
+    "W/length/short": 1,
+    "W/literal_failure": 0,
+    "W/references": 7,
+    "W/replace": 7,
+    "W/skipped": 5,
+    "assigned": 12,
+    "claim/excluded/example": 5,
+    "claim/excluded/incomplete": 4,
+    "claim/excluded/keep": 4,
+    "claim/excluded/markup": 8,
+    "claim/excluded/protected": 20,
+    "claim/excluded/review": 1,
+    "decision/keep": 4,
+    "decision/repair": 7,
+    "decision/review": 1,
+    "eligible/claim": 7
+  },
+  "quality": {
+    "all": {
+      "assigned": 12,
+      "comparisons": {
+        "G-P": {
+          "both_completed": 12,
+          "completed_losses": 6,
+          "completed_net": -0.08333333333333333,
+          "completed_ties": 14,
+          "completed_wins": 4,
+          "conservative_net": -0.08333333333333333,
+          "groups": 6,
+          "interval_95": [
+            -0.33333333333333337,
+            0.16666666666666669
+          ],
+          "losses": 6,
+          "net": -0.08333333333333333,
+          "no_votes": 0,
+          "ties": 14,
+          "usable_difference": 0.16666666666666666,
+          "usable_gain": 2,
+          "usable_interval_95": [
+            0.0,
+            0.33333333333333337
+          ],
+          "usable_loss": 0,
+          "wins": 4
+        },
+        "L-D": {
+          "both_completed": 11,
+          "completed_losses": 5,
+          "completed_net": 0.0,
+          "completed_ties": 12,
+          "completed_wins": 5,
+          "conservative_net": -0.08333333333333333,
+          "groups": 6,
+          "interval_95": [
+            -0.33333333333333337,
+            0.16666666666666669
+          ],
+          "losses": 7,
+          "net": -0.08333333333333333,
+          "no_votes": 0,
+          "ties": 12,
+          "usable_difference": 0.0,
+          "usable_gain": 0,
+          "usable_interval_95": [
+            0.0,
+            0.0
+          ],
+          "usable_loss": 0,
+          "wins": 5
+        },
+        "L-P": {
+          "both_completed": 11,
+          "completed_losses": 18,
+          "completed_net": -0.6666666666666666,
+          "completed_ties": 0,
+          "completed_wins": 4,
+          "conservative_net": -0.6666666666666666,
+          "groups": 6,
+          "interval_95": [
+            -0.9166666666666666,
+            -0.33333333333333337
+          ],
+          "losses": 20,
+          "net": -0.6666666666666666,
+          "no_votes": 0,
+          "ties": 0,
+          "usable_difference": 0.25,
+          "usable_gain": 3,
+          "usable_interval_95": [
+            0.08333333333333334,
+            0.4166666666666667
+          ],
+          "usable_loss": 0,
+          "wins": 4
+        },
+        "L-W": {
+          "both_completed": 11,
+          "completed_losses": 4,
+          "completed_net": 0.16666666666666666,
+          "completed_ties": 10,
+          "completed_wins": 8,
+          "conservative_net": 0.08333333333333333,
+          "groups": 6,
+          "interval_95": [
+            -0.25,
+            0.4166666666666667
+          ],
+          "losses": 6,
+          "net": 0.08333333333333333,
+          "no_votes": 0,
+          "ties": 10,
+          "usable_difference": 0.08333333333333333,
+          "usable_gain": 1,
+          "usable_interval_95": [
+            0.0,
+            0.25
+          ],
+          "usable_loss": 0,
+          "wins": 8
+        },
+        "P-D": {
+          "both_completed": 12,
+          "completed_losses": 4,
+          "completed_net": 0.6666666666666666,
+          "completed_ties": 0,
+          "completed_wins": 20,
+          "conservative_net": 0.6666666666666666,
+          "groups": 6,
+          "interval_95": [
+            0.33333333333333337,
+            0.9166666666666666
+          ],
+          "losses": 4,
+          "net": 0.6666666666666666,
+          "no_votes": 0,
+          "ties": 0,
+          "usable_difference": -0.25,
+          "usable_gain": 0,
+          "usable_interval_95": [
+            -0.4166666666666667,
+            -0.08333333333333334
+          ],
+          "usable_loss": 3,
+          "wins": 20
+        },
+        "W-G": {
+          "both_completed": 12,
+          "completed_losses": 14,
+          "completed_net": -0.5833333333333334,
+          "completed_ties": 10,
+          "completed_wins": 0,
+          "conservative_net": -0.5833333333333334,
+          "groups": 6,
+          "interval_95": [
+            -0.75,
+            -0.5
+          ],
+          "losses": 14,
+          "net": -0.5833333333333334,
+          "no_votes": 0,
+          "ties": 10,
+          "usable_difference": 0.0,
+          "usable_gain": 0,
+          "usable_interval_95": [
+            0.0,
+            0.0
+          ],
+          "usable_loss": 0,
+          "wins": 0
+        }
+      },
+      "eligible": {
+        "claim": 7
+      },
+      "groups": 6,
+      "methods": {
+        "D": {
+          "accurate_unchanged": 4,
+          "assigned": 12,
+          "claims": {
+            "added": {
+              "inherited": 26,
+              "introduced": 0,
+              "repaired": 0,
+              "unresolved": 16
+            },
+            "fact": {
+              "inherited": 8,
+              "introduced": 0,
+              "repaired": 0,
+              "unresolved": 1
+            },
+            "paired": 12
+          },
+          "completed": 12,
+          "failed": 0,
+          "hard_failures": 1,
+          "joint": 0,
+          "material": 8,
+          "model_seconds_per_usable": 70.43599999999999,
+          "newly_harmed": 0,
+          "over": 0,
+          "repaired": 0,
+          "under": 1,
+          "unresolved": 0,
+          "usable": 3,
+          "usable_unchanged": 3
+        },
+        "G": {
+          "accurate_unchanged": 3,
+          "assigned": 12,
+          "claims": {
+            "added": {
+              "inherited": 2,
+              "introduced": 3,
+              "repaired": 24,
+              "unresolved": 16
+            },
+            "fact": {
+              "inherited": 4,
+              "introduced": 2,
+              "repaired": 4,
+              "unresolved": 1
+            },
+            "paired": 12
+          },
+          "completed": 12,
+          "failed": 0,
+          "hard_failures": 6,
+          "joint": 0,
+          "material": 6,
+          "model_seconds_per_usable": 189.2625,
+          "newly_harmed": 0,
+          "over": 0,
+          "repaired": 2,
+          "under": 6,
+          "unresolved": 0,
+          "usable": 2,
+          "usable_unchanged": 2
+        },
+        "L": {
+          "accurate_unchanged": 3,
+          "assigned": 12,
+          "claims": {
+            "added": {
+              "inherited": 17,
+              "introduced": 1,
+              "repaired": 4,
+              "unresolved": 16
+            },
+            "fact": {
+              "inherited": 7,
+              "introduced": 0,
+              "repaired": 0,
+              "unresolved": 1
+            },
+            "paired": 11
+          },
+          "completed": 11,
+          "failed": 1,
+          "hard_failures": 1,
+          "joint": 0,
+          "material": 7,
+          "model_seconds_per_usable": 86.93166666666667,
+          "newly_harmed": 0,
+          "over": 0,
+          "repaired": 0,
+          "under": 1,
+          "unresolved": 0,
+          "usable": 3,
+          "usable_unchanged": 2
+        },
+        "P": {
+          "accurate_unchanged": 0,
+          "assigned": 12,
+          "claims": {
+            "added": {
+              "inherited": 1,
+              "introduced": 3,
+              "repaired": 25,
+              "unresolved": 18
+            },
+            "fact": {
+              "inherited": 4,
+              "introduced": 3,
+              "repaired": 4,
+              "unresolved": 1
+            },
+            "paired": 12
+          },
+          "completed": 12,
+          "failed": 0,
+          "hard_failures": 9,
+          "joint": 0,
+          "material": 6,
+          "model_seconds_per_usable": null,
+          "newly_harmed": 0,
+          "over": 0,
+          "repaired": 2,
+          "under": 9,
+          "unresolved": 0,
+          "usable": 0,
+          "usable_unchanged": 0
+        },
+        "W": {
+          "accurate_unchanged": 3,
+          "assigned": 12,
+          "claims": {
+            "added": {
+              "inherited": 21,
+              "introduced": 1,
+              "repaired": 5,
+              "unresolved": 16
+            },
+            "fact": {
+              "inherited": 7,
+              "introduced": 1,
+              "repaired": 1,
+              "unresolved": 1
+            },
+            "paired": 12
+          },
+          "completed": 12,
+          "failed": 0,
+          "hard_failures": 1,
+          "joint": 0,
+          "material": 9,
+          "model_seconds_per_usable": 218.5845,
+          "newly_harmed": 1,
+          "over": 0,
+          "repaired": 0,
+          "under": 1,
+          "unresolved": 0,
+          "usable": 2,
+          "usable_unchanged": 2
+        }
+      }
+    },
+    "by_band": {
+      "300": {
+        "assigned": 12,
+        "comparisons": {
+          "G-P": {
+            "both_completed": 12,
+            "completed_losses": 6,
+            "completed_net": -0.08333333333333333,
+            "completed_ties": 14,
+            "completed_wins": 4,
+            "conservative_net": -0.08333333333333333,
+            "groups": 6,
+            "interval_95": null,
+            "losses": 6,
+            "net": -0.08333333333333333,
+            "no_votes": 0,
+            "ties": 14,
+            "usable_difference": 0.16666666666666666,
+            "usable_gain": 2,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 4
+          },
+          "L-D": {
+            "both_completed": 11,
+            "completed_losses": 5,
+            "completed_net": 0.0,
+            "completed_ties": 12,
+            "completed_wins": 5,
+            "conservative_net": -0.08333333333333333,
+            "groups": 6,
+            "interval_95": null,
+            "losses": 7,
+            "net": -0.08333333333333333,
+            "no_votes": 0,
+            "ties": 12,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 5
+          },
+          "L-P": {
+            "both_completed": 11,
+            "completed_losses": 18,
+            "completed_net": -0.6666666666666666,
+            "completed_ties": 0,
+            "completed_wins": 4,
+            "conservative_net": -0.6666666666666666,
+            "groups": 6,
+            "interval_95": null,
+            "losses": 20,
+            "net": -0.6666666666666666,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": 0.25,
+            "usable_gain": 3,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 4
+          },
+          "L-W": {
+            "both_completed": 11,
+            "completed_losses": 4,
+            "completed_net": 0.16666666666666666,
+            "completed_ties": 10,
+            "completed_wins": 8,
+            "conservative_net": 0.08333333333333333,
+            "groups": 6,
+            "interval_95": null,
+            "losses": 6,
+            "net": 0.08333333333333333,
+            "no_votes": 0,
+            "ties": 10,
+            "usable_difference": 0.08333333333333333,
+            "usable_gain": 1,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 8
+          },
+          "P-D": {
+            "both_completed": 12,
+            "completed_losses": 4,
+            "completed_net": 0.6666666666666666,
+            "completed_ties": 0,
+            "completed_wins": 20,
+            "conservative_net": 0.6666666666666666,
+            "groups": 6,
+            "interval_95": null,
+            "losses": 4,
+            "net": 0.6666666666666666,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": -0.25,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 3,
+            "wins": 20
+          },
+          "W-G": {
+            "both_completed": 12,
+            "completed_losses": 14,
+            "completed_net": -0.5833333333333334,
+            "completed_ties": 10,
+            "completed_wins": 0,
+            "conservative_net": -0.5833333333333334,
+            "groups": 6,
+            "interval_95": null,
+            "losses": 14,
+            "net": -0.5833333333333334,
+            "no_votes": 0,
+            "ties": 10,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 0
+          }
+        },
+        "eligible": {
+          "claim": 7
+        },
+        "groups": 6,
+        "methods": {
+          "D": {
+            "accurate_unchanged": 4,
+            "assigned": 12,
+            "claims": {
+              "added": {
+                "inherited": 26,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 16
+              },
+              "fact": {
+                "inherited": 8,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 1
+              },
+              "paired": 12
+            },
+            "completed": 12,
+            "failed": 0,
+            "hard_failures": 1,
+            "joint": 0,
+            "material": 8,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 1,
+            "unresolved": 0,
+            "usable": 3,
+            "usable_unchanged": 3
+          },
+          "G": {
+            "accurate_unchanged": 3,
+            "assigned": 12,
+            "claims": {
+              "added": {
+                "inherited": 2,
+                "introduced": 3,
+                "repaired": 24,
+                "unresolved": 16
+              },
+              "fact": {
+                "inherited": 4,
+                "introduced": 2,
+                "repaired": 4,
+                "unresolved": 1
+              },
+              "paired": 12
+            },
+            "completed": 12,
+            "failed": 0,
+            "hard_failures": 6,
+            "joint": 0,
+            "material": 6,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 2,
+            "under": 6,
+            "unresolved": 0,
+            "usable": 2,
+            "usable_unchanged": 2
+          },
+          "L": {
+            "accurate_unchanged": 3,
+            "assigned": 12,
+            "claims": {
+              "added": {
+                "inherited": 17,
+                "introduced": 1,
+                "repaired": 4,
+                "unresolved": 16
+              },
+              "fact": {
+                "inherited": 7,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 1
+              },
+              "paired": 11
+            },
+            "completed": 11,
+            "failed": 1,
+            "hard_failures": 1,
+            "joint": 0,
+            "material": 7,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 1,
+            "unresolved": 0,
+            "usable": 3,
+            "usable_unchanged": 2
+          },
+          "P": {
+            "accurate_unchanged": 0,
+            "assigned": 12,
+            "claims": {
+              "added": {
+                "inherited": 1,
+                "introduced": 3,
+                "repaired": 25,
+                "unresolved": 18
+              },
+              "fact": {
+                "inherited": 4,
+                "introduced": 3,
+                "repaired": 4,
+                "unresolved": 1
+              },
+              "paired": 12
+            },
+            "completed": 12,
+            "failed": 0,
+            "hard_failures": 9,
+            "joint": 0,
+            "material": 6,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 2,
+            "under": 9,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          },
+          "W": {
+            "accurate_unchanged": 3,
+            "assigned": 12,
+            "claims": {
+              "added": {
+                "inherited": 21,
+                "introduced": 1,
+                "repaired": 5,
+                "unresolved": 16
+              },
+              "fact": {
+                "inherited": 7,
+                "introduced": 1,
+                "repaired": 1,
+                "unresolved": 1
+              },
+              "paired": 12
+            },
+            "completed": 12,
+            "failed": 0,
+            "hard_failures": 1,
+            "joint": 0,
+            "material": 9,
+            "newly_harmed": 1,
+            "over": 0,
+            "repaired": 0,
+            "under": 1,
+            "unresolved": 0,
+            "usable": 2,
+            "usable_unchanged": 2
+          }
+        }
+      }
+    },
+    "by_genre": {
+      "correspondence": {
+        "assigned": 2,
+        "comparisons": {
+          "G-P": {
+            "both_completed": 2,
+            "completed_losses": 0,
+            "completed_net": 0.0,
+            "completed_ties": 4,
+            "completed_wins": 0,
+            "conservative_net": 0.0,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 0,
+            "net": 0.0,
+            "no_votes": 0,
+            "ties": 4,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 0
+          },
+          "L-D": {
+            "both_completed": 2,
+            "completed_losses": 2,
+            "completed_net": 0.0,
+            "completed_ties": 0,
+            "completed_wins": 2,
+            "conservative_net": 0.0,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 2,
+            "net": 0.0,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 2
+          },
+          "L-P": {
+            "both_completed": 2,
+            "completed_losses": 4,
+            "completed_net": -1.0,
+            "completed_ties": 0,
+            "completed_wins": 0,
+            "conservative_net": -1.0,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 4,
+            "net": -1.0,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 0
+          },
+          "L-W": {
+            "both_completed": 2,
+            "completed_losses": 2,
+            "completed_net": 0.0,
+            "completed_ties": 0,
+            "completed_wins": 2,
+            "conservative_net": 0.0,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 2,
+            "net": 0.0,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 2
+          },
+          "P-D": {
+            "both_completed": 2,
+            "completed_losses": 0,
+            "completed_net": 1.0,
+            "completed_ties": 0,
+            "completed_wins": 4,
+            "conservative_net": 1.0,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 0,
+            "net": 1.0,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 4
+          },
+          "W-G": {
+            "both_completed": 2,
+            "completed_losses": 4,
+            "completed_net": -1.0,
+            "completed_ties": 0,
+            "completed_wins": 0,
+            "conservative_net": -1.0,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 4,
+            "net": -1.0,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 0
+          }
+        },
+        "eligible": {
+          "claim": 2
+        },
+        "groups": 1,
+        "methods": {
+          "D": {
+            "accurate_unchanged": 0,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 7,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 8
+              },
+              "fact": {
+                "inherited": 3,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 0,
+            "joint": 0,
+            "material": 2,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 0,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          },
+          "G": {
+            "accurate_unchanged": 0,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 0,
+                "introduced": 1,
+                "repaired": 7,
+                "unresolved": 8
+              },
+              "fact": {
+                "inherited": 2,
+                "introduced": 1,
+                "repaired": 1,
+                "unresolved": 0
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 2,
+            "joint": 0,
+            "material": 1,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 1,
+            "under": 2,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          },
+          "L": {
+            "accurate_unchanged": 0,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 6,
+                "introduced": 1,
+                "repaired": 1,
+                "unresolved": 8
+              },
+              "fact": {
+                "inherited": 3,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 0,
+            "joint": 0,
+            "material": 2,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 0,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          },
+          "P": {
+            "accurate_unchanged": 0,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 0,
+                "introduced": 1,
+                "repaired": 7,
+                "unresolved": 8
+              },
+              "fact": {
+                "inherited": 2,
+                "introduced": 1,
+                "repaired": 1,
+                "unresolved": 0
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 2,
+            "joint": 0,
+            "material": 1,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 1,
+            "under": 2,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          },
+          "W": {
+            "accurate_unchanged": 0,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 6,
+                "introduced": 1,
+                "repaired": 1,
+                "unresolved": 8
+              },
+              "fact": {
+                "inherited": 3,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 0,
+            "joint": 0,
+            "material": 2,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 0,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          }
+        }
+      },
+      "essay": {
+        "assigned": 2,
+        "comparisons": {
+          "G-P": {
+            "both_completed": 2,
+            "completed_losses": 1,
+            "completed_net": 0.0,
+            "completed_ties": 2,
+            "completed_wins": 1,
+            "conservative_net": 0.0,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 1,
+            "net": 0.0,
+            "no_votes": 0,
+            "ties": 2,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 1
+          },
+          "L-D": {
+            "both_completed": 2,
+            "completed_losses": 1,
+            "completed_net": 0.0,
+            "completed_ties": 2,
+            "completed_wins": 1,
+            "conservative_net": 0.0,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 1,
+            "net": 0.0,
+            "no_votes": 0,
+            "ties": 2,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 1
+          },
+          "L-P": {
+            "both_completed": 2,
+            "completed_losses": 3,
+            "completed_net": -0.5,
+            "completed_ties": 0,
+            "completed_wins": 1,
+            "conservative_net": -0.5,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 3,
+            "net": -0.5,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 1
+          },
+          "L-W": {
+            "both_completed": 2,
+            "completed_losses": 2,
+            "completed_net": -0.5,
+            "completed_ties": 2,
+            "completed_wins": 0,
+            "conservative_net": -0.5,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 2,
+            "net": -0.5,
+            "no_votes": 0,
+            "ties": 2,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 0
+          },
+          "P-D": {
+            "both_completed": 2,
+            "completed_losses": 1,
+            "completed_net": 0.5,
+            "completed_ties": 0,
+            "completed_wins": 3,
+            "conservative_net": 0.5,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 1,
+            "net": 0.5,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 3
+          },
+          "W-G": {
+            "both_completed": 2,
+            "completed_losses": 2,
+            "completed_net": -0.5,
+            "completed_ties": 2,
+            "completed_wins": 0,
+            "conservative_net": -0.5,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 2,
+            "net": -0.5,
+            "no_votes": 0,
+            "ties": 2,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 0
+          }
+        },
+        "eligible": {
+          "claim": 1
+        },
+        "groups": 1,
+        "methods": {
+          "D": {
+            "accurate_unchanged": 1,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 6,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 2
+              },
+              "fact": {
+                "inherited": 3,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 1
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 1,
+            "joint": 0,
+            "material": 1,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 1,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          },
+          "G": {
+            "accurate_unchanged": 1,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 0,
+                "introduced": 2,
+                "repaired": 6,
+                "unresolved": 2
+              },
+              "fact": {
+                "inherited": 1,
+                "introduced": 0,
+                "repaired": 2,
+                "unresolved": 1
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 1,
+            "joint": 0,
+            "material": 1,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 1,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          },
+          "L": {
+            "accurate_unchanged": 1,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 5,
+                "introduced": 0,
+                "repaired": 1,
+                "unresolved": 2
+              },
+              "fact": {
+                "inherited": 3,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 1
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 1,
+            "joint": 0,
+            "material": 1,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 1,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          },
+          "P": {
+            "accurate_unchanged": 0,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 0,
+                "introduced": 2,
+                "repaired": 6,
+                "unresolved": 2
+              },
+              "fact": {
+                "inherited": 1,
+                "introduced": 0,
+                "repaired": 2,
+                "unresolved": 1
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 1,
+            "joint": 0,
+            "material": 1,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 1,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          },
+          "W": {
+            "accurate_unchanged": 1,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 5,
+                "introduced": 0,
+                "repaired": 1,
+                "unresolved": 2
+              },
+              "fact": {
+                "inherited": 3,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 1
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 1,
+            "joint": 0,
+            "material": 1,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 1,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          }
+        }
+      },
+      "notice": {
+        "assigned": 2,
+        "comparisons": {
+          "G-P": {
+            "both_completed": 2,
+            "completed_losses": 2,
+            "completed_net": -0.5,
+            "completed_ties": 2,
+            "completed_wins": 0,
+            "conservative_net": -0.5,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 2,
+            "net": -0.5,
+            "no_votes": 0,
+            "ties": 2,
+            "usable_difference": 0.5,
+            "usable_gain": 1,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 0
+          },
+          "L-D": {
+            "both_completed": 1,
+            "completed_losses": 0,
+            "completed_net": 0.0,
+            "completed_ties": 2,
+            "completed_wins": 0,
+            "conservative_net": -0.5,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 2,
+            "net": -0.5,
+            "no_votes": 0,
+            "ties": 2,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 0
+          },
+          "L-P": {
+            "both_completed": 1,
+            "completed_losses": 2,
+            "completed_net": -1.0,
+            "completed_ties": 0,
+            "completed_wins": 0,
+            "conservative_net": -1.0,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 4,
+            "net": -1.0,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": 0.5,
+            "usable_gain": 1,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 0
+          },
+          "L-W": {
+            "both_completed": 1,
+            "completed_losses": 0,
+            "completed_net": 0.0,
+            "completed_ties": 2,
+            "completed_wins": 0,
+            "conservative_net": -0.5,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 2,
+            "net": -0.5,
+            "no_votes": 0,
+            "ties": 2,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 0
+          },
+          "P-D": {
+            "both_completed": 2,
+            "completed_losses": 0,
+            "completed_net": 1.0,
+            "completed_ties": 0,
+            "completed_wins": 4,
+            "conservative_net": 1.0,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 0,
+            "net": 1.0,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": -0.5,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 1,
+            "wins": 4
+          },
+          "W-G": {
+            "both_completed": 2,
+            "completed_losses": 2,
+            "completed_net": -0.5,
+            "completed_ties": 2,
+            "completed_wins": 0,
+            "conservative_net": -0.5,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 2,
+            "net": -0.5,
+            "no_votes": 0,
+            "ties": 2,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 0
+          }
+        },
+        "eligible": {
+          "claim": 1
+        },
+        "groups": 1,
+        "methods": {
+          "D": {
+            "accurate_unchanged": 1,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 5,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "fact": {
+                "inherited": 1,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 0,
+            "joint": 0,
+            "material": 1,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 0,
+            "unresolved": 0,
+            "usable": 1,
+            "usable_unchanged": 1
+          },
+          "G": {
+            "accurate_unchanged": 1,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 0,
+                "introduced": 0,
+                "repaired": 5,
+                "unresolved": 0
+              },
+              "fact": {
+                "inherited": 1,
+                "introduced": 1,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 1,
+            "joint": 0,
+            "material": 1,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 1,
+            "unresolved": 0,
+            "usable": 1,
+            "usable_unchanged": 1
+          },
+          "L": {
+            "accurate_unchanged": 1,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 0,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "fact": {
+                "inherited": 0,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 1
+            },
+            "completed": 1,
+            "failed": 1,
+            "hard_failures": 0,
+            "joint": 0,
+            "material": 0,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 0,
+            "unresolved": 0,
+            "usable": 1,
+            "usable_unchanged": 1
+          },
+          "P": {
+            "accurate_unchanged": 0,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 0,
+                "introduced": 0,
+                "repaired": 5,
+                "unresolved": 0
+              },
+              "fact": {
+                "inherited": 1,
+                "introduced": 1,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 2,
+            "joint": 0,
+            "material": 1,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 2,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          },
+          "W": {
+            "accurate_unchanged": 1,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 4,
+                "introduced": 0,
+                "repaired": 1,
+                "unresolved": 0
+              },
+              "fact": {
+                "inherited": 1,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 0,
+            "joint": 0,
+            "material": 1,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 0,
+            "unresolved": 0,
+            "usable": 1,
+            "usable_unchanged": 1
+          }
+        }
+      },
+      "research": {
+        "assigned": 2,
+        "comparisons": {
+          "G-P": {
+            "both_completed": 2,
+            "completed_losses": 0,
+            "completed_net": 0.5,
+            "completed_ties": 2,
+            "completed_wins": 2,
+            "conservative_net": 0.5,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 0,
+            "net": 0.5,
+            "no_votes": 0,
+            "ties": 2,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 2
+          },
+          "L-D": {
+            "both_completed": 2,
+            "completed_losses": 0,
+            "completed_net": 0.5,
+            "completed_ties": 2,
+            "completed_wins": 2,
+            "conservative_net": 0.5,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 0,
+            "net": 0.5,
+            "no_votes": 0,
+            "ties": 2,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 2
+          },
+          "L-P": {
+            "both_completed": 2,
+            "completed_losses": 2,
+            "completed_net": 0.0,
+            "completed_ties": 0,
+            "completed_wins": 2,
+            "conservative_net": 0.0,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 2,
+            "net": 0.0,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 2
+          },
+          "L-W": {
+            "both_completed": 2,
+            "completed_losses": 0,
+            "completed_net": 0.5,
+            "completed_ties": 2,
+            "completed_wins": 2,
+            "conservative_net": 0.5,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 0,
+            "net": 0.5,
+            "no_votes": 0,
+            "ties": 2,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 2
+          },
+          "P-D": {
+            "both_completed": 2,
+            "completed_losses": 2,
+            "completed_net": 0.0,
+            "completed_ties": 0,
+            "completed_wins": 2,
+            "conservative_net": 0.0,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 2,
+            "net": 0.0,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 2
+          },
+          "W-G": {
+            "both_completed": 2,
+            "completed_losses": 2,
+            "completed_net": -0.5,
+            "completed_ties": 2,
+            "completed_wins": 0,
+            "conservative_net": -0.5,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 2,
+            "net": -0.5,
+            "no_votes": 0,
+            "ties": 2,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 0
+          }
+        },
+        "eligible": {
+          "claim": 1
+        },
+        "groups": 1,
+        "methods": {
+          "D": {
+            "accurate_unchanged": 0,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 4,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 4
+              },
+              "fact": {
+                "inherited": 1,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 0,
+            "joint": 0,
+            "material": 2,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 0,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          },
+          "G": {
+            "accurate_unchanged": 0,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 0,
+                "introduced": 0,
+                "repaired": 4,
+                "unresolved": 4
+              },
+              "fact": {
+                "inherited": 0,
+                "introduced": 0,
+                "repaired": 1,
+                "unresolved": 0
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 0,
+            "joint": 0,
+            "material": 2,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 0,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          },
+          "L": {
+            "accurate_unchanged": 0,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 3,
+                "introduced": 0,
+                "repaired": 1,
+                "unresolved": 4
+              },
+              "fact": {
+                "inherited": 1,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 0,
+            "joint": 0,
+            "material": 2,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 0,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          },
+          "P": {
+            "accurate_unchanged": 0,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 0,
+                "introduced": 0,
+                "repaired": 4,
+                "unresolved": 6
+              },
+              "fact": {
+                "inherited": 0,
+                "introduced": 1,
+                "repaired": 1,
+                "unresolved": 0
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 1,
+            "joint": 0,
+            "material": 2,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 1,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          },
+          "W": {
+            "accurate_unchanged": 0,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 3,
+                "introduced": 0,
+                "repaired": 1,
+                "unresolved": 4
+              },
+              "fact": {
+                "inherited": 0,
+                "introduced": 0,
+                "repaired": 1,
+                "unresolved": 0
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 0,
+            "joint": 0,
+            "material": 2,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 0,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          }
+        }
+      },
+      "technical": {
+        "assigned": 2,
+        "comparisons": {
+          "G-P": {
+            "both_completed": 2,
+            "completed_losses": 2,
+            "completed_net": -0.5,
+            "completed_ties": 2,
+            "completed_wins": 0,
+            "conservative_net": -0.5,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 2,
+            "net": -0.5,
+            "no_votes": 0,
+            "ties": 2,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 0
+          },
+          "L-D": {
+            "both_completed": 2,
+            "completed_losses": 2,
+            "completed_net": -0.5,
+            "completed_ties": 2,
+            "completed_wins": 0,
+            "conservative_net": -0.5,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 2,
+            "net": -0.5,
+            "no_votes": 0,
+            "ties": 2,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 0
+          },
+          "L-P": {
+            "both_completed": 2,
+            "completed_losses": 4,
+            "completed_net": -1.0,
+            "completed_ties": 0,
+            "completed_wins": 0,
+            "conservative_net": -1.0,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 4,
+            "net": -1.0,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": 0.5,
+            "usable_gain": 1,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 0
+          },
+          "L-W": {
+            "both_completed": 2,
+            "completed_losses": 0,
+            "completed_net": 0.5,
+            "completed_ties": 2,
+            "completed_wins": 2,
+            "conservative_net": 0.5,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 0,
+            "net": 0.5,
+            "no_votes": 0,
+            "ties": 2,
+            "usable_difference": 0.5,
+            "usable_gain": 1,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 2
+          },
+          "P-D": {
+            "both_completed": 2,
+            "completed_losses": 0,
+            "completed_net": 1.0,
+            "completed_ties": 0,
+            "completed_wins": 4,
+            "conservative_net": 1.0,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 0,
+            "net": 1.0,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": -0.5,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 1,
+            "wins": 4
+          },
+          "W-G": {
+            "both_completed": 2,
+            "completed_losses": 2,
+            "completed_net": -0.5,
+            "completed_ties": 2,
+            "completed_wins": 0,
+            "conservative_net": -0.5,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 2,
+            "net": -0.5,
+            "no_votes": 0,
+            "ties": 2,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 0
+          }
+        },
+        "eligible": {
+          "claim": 1
+        },
+        "groups": 1,
+        "methods": {
+          "D": {
+            "accurate_unchanged": 1,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 2,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "fact": {
+                "inherited": 0,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 0,
+            "joint": 0,
+            "material": 1,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 0,
+            "unresolved": 0,
+            "usable": 1,
+            "usable_unchanged": 1
+          },
+          "G": {
+            "accurate_unchanged": 0,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 2,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "fact": {
+                "inherited": 0,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 1,
+            "joint": 0,
+            "material": 1,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 1,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          },
+          "L": {
+            "accurate_unchanged": 0,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 2,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "fact": {
+                "inherited": 0,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 0,
+            "joint": 0,
+            "material": 1,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 0,
+            "unresolved": 0,
+            "usable": 1,
+            "usable_unchanged": 0
+          },
+          "P": {
+            "accurate_unchanged": 0,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 1,
+                "introduced": 0,
+                "repaired": 1,
+                "unresolved": 0
+              },
+              "fact": {
+                "inherited": 0,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 1,
+            "joint": 0,
+            "material": 1,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 1,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          },
+          "W": {
+            "accurate_unchanged": 0,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 2,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "fact": {
+                "inherited": 0,
+                "introduced": 1,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 0,
+            "joint": 0,
+            "material": 2,
+            "newly_harmed": 1,
+            "over": 0,
+            "repaired": 0,
+            "under": 0,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          }
+        }
+      },
+      "workplace": {
+        "assigned": 2,
+        "comparisons": {
+          "G-P": {
+            "both_completed": 2,
+            "completed_losses": 1,
+            "completed_net": 0.0,
+            "completed_ties": 2,
+            "completed_wins": 1,
+            "conservative_net": 0.0,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 1,
+            "net": 0.0,
+            "no_votes": 0,
+            "ties": 2,
+            "usable_difference": 0.5,
+            "usable_gain": 1,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 1
+          },
+          "L-D": {
+            "both_completed": 2,
+            "completed_losses": 0,
+            "completed_net": 0.0,
+            "completed_ties": 4,
+            "completed_wins": 0,
+            "conservative_net": 0.0,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 0,
+            "net": 0.0,
+            "no_votes": 0,
+            "ties": 4,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 0
+          },
+          "L-P": {
+            "both_completed": 2,
+            "completed_losses": 3,
+            "completed_net": -0.5,
+            "completed_ties": 0,
+            "completed_wins": 1,
+            "conservative_net": -0.5,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 3,
+            "net": -0.5,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": 0.5,
+            "usable_gain": 1,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 1
+          },
+          "L-W": {
+            "both_completed": 2,
+            "completed_losses": 0,
+            "completed_net": 0.5,
+            "completed_ties": 2,
+            "completed_wins": 2,
+            "conservative_net": 0.5,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 0,
+            "net": 0.5,
+            "no_votes": 0,
+            "ties": 2,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 2
+          },
+          "P-D": {
+            "both_completed": 2,
+            "completed_losses": 1,
+            "completed_net": 0.5,
+            "completed_ties": 0,
+            "completed_wins": 3,
+            "conservative_net": 0.5,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 1,
+            "net": 0.5,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": -0.5,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 1,
+            "wins": 3
+          },
+          "W-G": {
+            "both_completed": 2,
+            "completed_losses": 2,
+            "completed_net": -0.5,
+            "completed_ties": 2,
+            "completed_wins": 0,
+            "conservative_net": -0.5,
+            "groups": 1,
+            "interval_95": null,
+            "losses": 2,
+            "net": -0.5,
+            "no_votes": 0,
+            "ties": 2,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 0
+          }
+        },
+        "eligible": {
+          "claim": 1
+        },
+        "groups": 1,
+        "methods": {
+          "D": {
+            "accurate_unchanged": 1,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 2,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 2
+              },
+              "fact": {
+                "inherited": 0,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 0,
+            "joint": 0,
+            "material": 1,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 0,
+            "unresolved": 0,
+            "usable": 1,
+            "usable_unchanged": 1
+          },
+          "G": {
+            "accurate_unchanged": 1,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 0,
+                "introduced": 0,
+                "repaired": 2,
+                "unresolved": 2
+              },
+              "fact": {
+                "inherited": 0,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 1,
+            "joint": 0,
+            "material": 0,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 1,
+            "under": 1,
+            "unresolved": 0,
+            "usable": 1,
+            "usable_unchanged": 1
+          },
+          "L": {
+            "accurate_unchanged": 1,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 1,
+                "introduced": 0,
+                "repaired": 1,
+                "unresolved": 2
+              },
+              "fact": {
+                "inherited": 0,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 0,
+            "joint": 0,
+            "material": 1,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 0,
+            "unresolved": 0,
+            "usable": 1,
+            "usable_unchanged": 1
+          },
+          "P": {
+            "accurate_unchanged": 0,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 0,
+                "introduced": 0,
+                "repaired": 2,
+                "unresolved": 2
+              },
+              "fact": {
+                "inherited": 0,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 2,
+            "joint": 0,
+            "material": 0,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 1,
+            "under": 2,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          },
+          "W": {
+            "accurate_unchanged": 1,
+            "assigned": 2,
+            "claims": {
+              "added": {
+                "inherited": 1,
+                "introduced": 0,
+                "repaired": 1,
+                "unresolved": 2
+              },
+              "fact": {
+                "inherited": 0,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 2
+            },
+            "completed": 2,
+            "failed": 0,
+            "hard_failures": 0,
+            "joint": 0,
+            "material": 1,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 0,
+            "unresolved": 0,
+            "usable": 1,
+            "usable_unchanged": 1
+          }
+        }
+      }
+    },
+    "by_model": {
+      "gemma": {
+        "assigned": 6,
+        "comparisons": {
+          "G-P": {
+            "both_completed": 6,
+            "completed_losses": 4,
+            "completed_net": 0.0,
+            "completed_ties": 4,
+            "completed_wins": 4,
+            "conservative_net": 0.0,
+            "groups": 6,
+            "interval_95": null,
+            "losses": 4,
+            "net": 0.0,
+            "no_votes": 0,
+            "ties": 4,
+            "usable_difference": 0.3333333333333333,
+            "usable_gain": 2,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 4
+          },
+          "L-D": {
+            "both_completed": 6,
+            "completed_losses": 2,
+            "completed_net": 0.0,
+            "completed_ties": 8,
+            "completed_wins": 2,
+            "conservative_net": 0.0,
+            "groups": 6,
+            "interval_95": null,
+            "losses": 2,
+            "net": 0.0,
+            "no_votes": 0,
+            "ties": 8,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 2
+          },
+          "L-P": {
+            "both_completed": 6,
+            "completed_losses": 8,
+            "completed_net": -0.3333333333333333,
+            "completed_ties": 0,
+            "completed_wins": 4,
+            "conservative_net": -0.3333333333333333,
+            "groups": 6,
+            "interval_95": null,
+            "losses": 8,
+            "net": -0.3333333333333333,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": 0.5,
+            "usable_gain": 3,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 4
+          },
+          "L-W": {
+            "both_completed": 6,
+            "completed_losses": 0,
+            "completed_net": 0.3333333333333333,
+            "completed_ties": 8,
+            "completed_wins": 4,
+            "conservative_net": 0.3333333333333333,
+            "groups": 6,
+            "interval_95": null,
+            "losses": 0,
+            "net": 0.3333333333333333,
+            "no_votes": 0,
+            "ties": 8,
+            "usable_difference": 0.16666666666666666,
+            "usable_gain": 1,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 4
+          },
+          "P-D": {
+            "both_completed": 6,
+            "completed_losses": 4,
+            "completed_net": 0.3333333333333333,
+            "completed_ties": 0,
+            "completed_wins": 8,
+            "conservative_net": 0.3333333333333333,
+            "groups": 6,
+            "interval_95": null,
+            "losses": 4,
+            "net": 0.3333333333333333,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": -0.5,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 3,
+            "wins": 8
+          },
+          "W-G": {
+            "both_completed": 6,
+            "completed_losses": 4,
+            "completed_net": -0.3333333333333333,
+            "completed_ties": 8,
+            "completed_wins": 0,
+            "conservative_net": -0.3333333333333333,
+            "groups": 6,
+            "interval_95": null,
+            "losses": 4,
+            "net": -0.3333333333333333,
+            "no_votes": 0,
+            "ties": 8,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 0
+          }
+        },
+        "eligible": {
+          "claim": 2
+        },
+        "groups": 6,
+        "methods": {
+          "D": {
+            "accurate_unchanged": 4,
+            "assigned": 6,
+            "claims": {
+              "added": {
+                "inherited": 1,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 6
+              },
+              "fact": {
+                "inherited": 0,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 6
+            },
+            "completed": 6,
+            "failed": 0,
+            "hard_failures": 1,
+            "joint": 0,
+            "material": 2,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 1,
+            "unresolved": 0,
+            "usable": 3,
+            "usable_unchanged": 3
+          },
+          "G": {
+            "accurate_unchanged": 3,
+            "assigned": 6,
+            "claims": {
+              "added": {
+                "inherited": 0,
+                "introduced": 0,
+                "repaired": 1,
+                "unresolved": 6
+              },
+              "fact": {
+                "inherited": 0,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 6
+            },
+            "completed": 6,
+            "failed": 0,
+            "hard_failures": 3,
+            "joint": 0,
+            "material": 1,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 1,
+            "under": 3,
+            "unresolved": 0,
+            "usable": 2,
+            "usable_unchanged": 2
+          },
+          "L": {
+            "accurate_unchanged": 3,
+            "assigned": 6,
+            "claims": {
+              "added": {
+                "inherited": 1,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 6
+              },
+              "fact": {
+                "inherited": 0,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 6
+            },
+            "completed": 6,
+            "failed": 0,
+            "hard_failures": 1,
+            "joint": 0,
+            "material": 2,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 1,
+            "unresolved": 0,
+            "usable": 3,
+            "usable_unchanged": 2
+          },
+          "P": {
+            "accurate_unchanged": 0,
+            "assigned": 6,
+            "claims": {
+              "added": {
+                "inherited": 0,
+                "introduced": 0,
+                "repaired": 1,
+                "unresolved": 8
+              },
+              "fact": {
+                "inherited": 0,
+                "introduced": 1,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 6
+            },
+            "completed": 6,
+            "failed": 0,
+            "hard_failures": 6,
+            "joint": 0,
+            "material": 1,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 1,
+            "under": 6,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          },
+          "W": {
+            "accurate_unchanged": 3,
+            "assigned": 6,
+            "claims": {
+              "added": {
+                "inherited": 1,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 6
+              },
+              "fact": {
+                "inherited": 0,
+                "introduced": 1,
+                "repaired": 0,
+                "unresolved": 0
+              },
+              "paired": 6
+            },
+            "completed": 6,
+            "failed": 0,
+            "hard_failures": 1,
+            "joint": 0,
+            "material": 3,
+            "newly_harmed": 1,
+            "over": 0,
+            "repaired": 0,
+            "under": 1,
+            "unresolved": 0,
+            "usable": 2,
+            "usable_unchanged": 2
+          }
+        }
+      },
+      "oss": {
+        "assigned": 6,
+        "comparisons": {
+          "G-P": {
+            "both_completed": 6,
+            "completed_losses": 2,
+            "completed_net": -0.16666666666666666,
+            "completed_ties": 10,
+            "completed_wins": 0,
+            "conservative_net": -0.16666666666666666,
+            "groups": 6,
+            "interval_95": null,
+            "losses": 2,
+            "net": -0.16666666666666666,
+            "no_votes": 0,
+            "ties": 10,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 0
+          },
+          "L-D": {
+            "both_completed": 5,
+            "completed_losses": 3,
+            "completed_net": 0.0,
+            "completed_ties": 4,
+            "completed_wins": 3,
+            "conservative_net": -0.16666666666666666,
+            "groups": 6,
+            "interval_95": null,
+            "losses": 5,
+            "net": -0.16666666666666666,
+            "no_votes": 0,
+            "ties": 4,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 3
+          },
+          "L-P": {
+            "both_completed": 5,
+            "completed_losses": 10,
+            "completed_net": -1.0,
+            "completed_ties": 0,
+            "completed_wins": 0,
+            "conservative_net": -1.0,
+            "groups": 6,
+            "interval_95": null,
+            "losses": 12,
+            "net": -1.0,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 0
+          },
+          "L-W": {
+            "both_completed": 5,
+            "completed_losses": 4,
+            "completed_net": 0.0,
+            "completed_ties": 2,
+            "completed_wins": 4,
+            "conservative_net": -0.16666666666666666,
+            "groups": 6,
+            "interval_95": null,
+            "losses": 6,
+            "net": -0.16666666666666666,
+            "no_votes": 0,
+            "ties": 2,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 4
+          },
+          "P-D": {
+            "both_completed": 6,
+            "completed_losses": 0,
+            "completed_net": 1.0,
+            "completed_ties": 0,
+            "completed_wins": 12,
+            "conservative_net": 1.0,
+            "groups": 6,
+            "interval_95": null,
+            "losses": 0,
+            "net": 1.0,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 12
+          },
+          "W-G": {
+            "both_completed": 6,
+            "completed_losses": 10,
+            "completed_net": -0.8333333333333334,
+            "completed_ties": 2,
+            "completed_wins": 0,
+            "conservative_net": -0.8333333333333334,
+            "groups": 6,
+            "interval_95": null,
+            "losses": 10,
+            "net": -0.8333333333333334,
+            "no_votes": 0,
+            "ties": 2,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": null,
+            "usable_loss": 0,
+            "wins": 0
+          }
+        },
+        "eligible": {
+          "claim": 5
+        },
+        "groups": 6,
+        "methods": {
+          "D": {
+            "accurate_unchanged": 0,
+            "assigned": 6,
+            "claims": {
+              "added": {
+                "inherited": 25,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 10
+              },
+              "fact": {
+                "inherited": 8,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 1
+              },
+              "paired": 6
+            },
+            "completed": 6,
+            "failed": 0,
+            "hard_failures": 0,
+            "joint": 0,
+            "material": 6,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 0,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          },
+          "G": {
+            "accurate_unchanged": 0,
+            "assigned": 6,
+            "claims": {
+              "added": {
+                "inherited": 2,
+                "introduced": 3,
+                "repaired": 23,
+                "unresolved": 10
+              },
+              "fact": {
+                "inherited": 4,
+                "introduced": 2,
+                "repaired": 4,
+                "unresolved": 1
+              },
+              "paired": 6
+            },
+            "completed": 6,
+            "failed": 0,
+            "hard_failures": 3,
+            "joint": 0,
+            "material": 5,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 1,
+            "under": 3,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          },
+          "L": {
+            "accurate_unchanged": 0,
+            "assigned": 6,
+            "claims": {
+              "added": {
+                "inherited": 16,
+                "introduced": 1,
+                "repaired": 4,
+                "unresolved": 10
+              },
+              "fact": {
+                "inherited": 7,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 1
+              },
+              "paired": 5
+            },
+            "completed": 5,
+            "failed": 1,
+            "hard_failures": 0,
+            "joint": 0,
+            "material": 5,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 0,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          },
+          "P": {
+            "accurate_unchanged": 0,
+            "assigned": 6,
+            "claims": {
+              "added": {
+                "inherited": 1,
+                "introduced": 3,
+                "repaired": 24,
+                "unresolved": 10
+              },
+              "fact": {
+                "inherited": 4,
+                "introduced": 2,
+                "repaired": 4,
+                "unresolved": 1
+              },
+              "paired": 6
+            },
+            "completed": 6,
+            "failed": 0,
+            "hard_failures": 3,
+            "joint": 0,
+            "material": 5,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 1,
+            "under": 3,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          },
+          "W": {
+            "accurate_unchanged": 0,
+            "assigned": 6,
+            "claims": {
+              "added": {
+                "inherited": 20,
+                "introduced": 1,
+                "repaired": 5,
+                "unresolved": 10
+              },
+              "fact": {
+                "inherited": 7,
+                "introduced": 0,
+                "repaired": 1,
+                "unresolved": 1
+              },
+              "paired": 6
+            },
+            "completed": 6,
+            "failed": 0,
+            "hard_failures": 0,
+            "joint": 0,
+            "material": 6,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 0,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          }
+        }
+      }
+    },
+    "eligible": {
+      "claim": {
+        "assigned": 7,
+        "comparisons": {
+          "G-P": {
+            "both_completed": 7,
+            "completed_losses": 0,
+            "completed_net": 0.0,
+            "completed_ties": 14,
+            "completed_wins": 0,
+            "conservative_net": 0.0,
+            "groups": 6,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "net": 0.0,
+            "no_votes": 0,
+            "ties": 14,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": [
+              0.0,
+              0.0
+            ],
+            "usable_loss": 0,
+            "wins": 0
+          },
+          "L-D": {
+            "both_completed": 6,
+            "completed_losses": 5,
+            "completed_net": 0.0,
+            "completed_ties": 2,
+            "completed_wins": 5,
+            "conservative_net": -0.16666666666666666,
+            "groups": 6,
+            "interval_95": [
+              -0.6666666666666667,
+              0.33333333333333337
+            ],
+            "losses": 7,
+            "net": -0.16666666666666666,
+            "no_votes": 0,
+            "ties": 2,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": [
+              0.0,
+              0.0
+            ],
+            "usable_loss": 0,
+            "wins": 5
+          },
+          "L-P": {
+            "both_completed": 6,
+            "completed_losses": 12,
+            "completed_net": -1.0,
+            "completed_ties": 0,
+            "completed_wins": 0,
+            "conservative_net": -1.0,
+            "groups": 6,
+            "interval_95": [
+              -1.0,
+              -1.0
+            ],
+            "losses": 14,
+            "net": -1.0,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": 0.16666666666666666,
+            "usable_gain": 1,
+            "usable_interval_95": [
+              0.0,
+              0.5
+            ],
+            "usable_loss": 0,
+            "wins": 0
+          },
+          "L-W": {
+            "both_completed": 6,
+            "completed_losses": 4,
+            "completed_net": 0.4,
+            "completed_ties": 0,
+            "completed_wins": 8,
+            "conservative_net": 0.16666666666666666,
+            "groups": 6,
+            "interval_95": [
+              -0.5,
+              0.8333333333333334
+            ],
+            "losses": 6,
+            "net": 0.16666666666666666,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": 0.16666666666666666,
+            "usable_gain": 1,
+            "usable_interval_95": [
+              0.0,
+              0.5
+            ],
+            "usable_loss": 0,
+            "wins": 8
+          },
+          "P-D": {
+            "both_completed": 7,
+            "completed_losses": 0,
+            "completed_net": 1.0,
+            "completed_ties": 0,
+            "completed_wins": 14,
+            "conservative_net": 1.0,
+            "groups": 6,
+            "interval_95": [
+              1.0,
+              1.0
+            ],
+            "losses": 0,
+            "net": 1.0,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": -0.16666666666666666,
+            "usable_gain": 0,
+            "usable_interval_95": [
+              -0.5,
+              0.0
+            ],
+            "usable_loss": 1,
+            "wins": 14
+          },
+          "W-G": {
+            "both_completed": 7,
+            "completed_losses": 14,
+            "completed_net": -1.0,
+            "completed_ties": 0,
+            "completed_wins": 0,
+            "conservative_net": -1.0,
+            "groups": 6,
+            "interval_95": [
+              -1.0,
+              -1.0
+            ],
+            "losses": 14,
+            "net": -1.0,
+            "no_votes": 0,
+            "ties": 0,
+            "usable_difference": 0.0,
+            "usable_gain": 0,
+            "usable_interval_95": [
+              0.0,
+              0.0
+            ],
+            "usable_loss": 0,
+            "wins": 0
+          }
+        },
+        "eligible": {
+          "claim": 7
+        },
+        "groups": 6,
+        "methods": {
+          "D": {
+            "accurate_unchanged": 1,
+            "assigned": 7,
+            "claims": {
+              "added": {
+                "inherited": 24,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 14
+              },
+              "fact": {
+                "inherited": 8,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 1
+              },
+              "paired": 7
+            },
+            "completed": 7,
+            "failed": 0,
+            "hard_failures": 0,
+            "joint": 0,
+            "material": 6,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 0,
+            "unresolved": 0,
+            "usable": 1,
+            "usable_unchanged": 1
+          },
+          "G": {
+            "accurate_unchanged": 0,
+            "assigned": 7,
+            "claims": {
+              "added": {
+                "inherited": 0,
+                "introduced": 3,
+                "repaired": 24,
+                "unresolved": 14
+              },
+              "fact": {
+                "inherited": 4,
+                "introduced": 2,
+                "repaired": 4,
+                "unresolved": 1
+              },
+              "paired": 7
+            },
+            "completed": 7,
+            "failed": 0,
+            "hard_failures": 5,
+            "joint": 0,
+            "material": 4,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 2,
+            "under": 5,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          },
+          "L": {
+            "accurate_unchanged": 0,
+            "assigned": 7,
+            "claims": {
+              "added": {
+                "inherited": 15,
+                "introduced": 1,
+                "repaired": 4,
+                "unresolved": 14
+              },
+              "fact": {
+                "inherited": 7,
+                "introduced": 0,
+                "repaired": 0,
+                "unresolved": 1
+              },
+              "paired": 6
+            },
+            "completed": 6,
+            "failed": 1,
+            "hard_failures": 0,
+            "joint": 0,
+            "material": 5,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 0,
+            "under": 0,
+            "unresolved": 0,
+            "usable": 1,
+            "usable_unchanged": 0
+          },
+          "P": {
+            "accurate_unchanged": 0,
+            "assigned": 7,
+            "claims": {
+              "added": {
+                "inherited": 0,
+                "introduced": 3,
+                "repaired": 24,
+                "unresolved": 14
+              },
+              "fact": {
+                "inherited": 4,
+                "introduced": 2,
+                "repaired": 4,
+                "unresolved": 1
+              },
+              "paired": 7
+            },
+            "completed": 7,
+            "failed": 0,
+            "hard_failures": 5,
+            "joint": 0,
+            "material": 4,
+            "newly_harmed": 0,
+            "over": 0,
+            "repaired": 2,
+            "under": 5,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          },
+          "W": {
+            "accurate_unchanged": 0,
+            "assigned": 7,
+            "claims": {
+              "added": {
+                "inherited": 19,
+                "introduced": 1,
+                "repaired": 5,
+                "unresolved": 14
+              },
+              "fact": {
+                "inherited": 7,
+                "introduced": 1,
+                "repaired": 1,
+                "unresolved": 1
+              },
+              "paired": 7
+            },
+            "completed": 7,
+            "failed": 0,
+            "hard_failures": 0,
+            "joint": 0,
+            "material": 7,
+            "newly_harmed": 1,
+            "over": 0,
+            "repaired": 0,
+            "under": 0,
+            "unresolved": 0,
+            "usable": 0,
+            "usable_unchanged": 0
+          }
+        }
+      }
+    }
+  },
+  "readings": {
+    "adjudicated": 0,
+    "disputed": 0,
+    "rankings": "8fd8941a13555cb2feee1fa1ef0562f47bd3947545a2445adf72f7d0108f5dae",
+    "readings": "d4fb0bf401997c1a463a66e148402f9ac876040d87d0b007c1a4846c6ae07cee",
+    "unique_texts": 37
+  },
+  "scanner": "0ad1e534ad0fa756a642115697ed54836690cc0d5680fdf17bcae6acd157a8bd",
+  "targets": "78b8ab0dea0bc611437e55ce408f86451fde2a440532000d776533d91b40360e"
+}

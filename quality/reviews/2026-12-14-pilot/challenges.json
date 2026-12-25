@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "study": "steps14-challenges",
+  "models": {
+    "gemma": {
+      "sha256": "929fde4e951e520b74806268e8e8ffaa20a20fab955f3606d5ce7b2c35798501",
+      "runtime": "LM Studio llama.cpp 2.86.1 59b7165, Apple M3 Max",
+      "template": "Gemma 4 12B IT QAT Q4_0, embedded chat template and tokenizer",
+      "settings": "offline, no reasoning, one slot, native defaults, fresh context, single user message, stop at EOS",
+      "context": 4096,
+      "max_tokens": 512
+    },
+    "oss": {
+      "sha256": "db518bc0d2105068302f385471148c9b05ea345261f0ed99192ac1c5d9721049",
+      "files": {
+        "chat_template.jinja": "a4c9919cbbd4acdd51ccffe22da049264b1b73e59055fa58811a99efbd7c8146",
+        "config.json": "d1c1f73bf62116ed0bb37c068af80534543cd1de9b61d609fc01bf70920e842d",
+        "generation_config.json": "f9970ada892d2d1f72e3ed0a6535ccebadd11897318794ca671d8c7014c957da",
+        "model-00001-of-00003.safetensors": "57f4846924652b1b23537c6c6d6b65f64fde811e47369d4e23c5c45b4d7584a7",
+        "model-00002-of-00003.safetensors": "4a862a873080e489db16125877e19553b958562ff4dd0246135bc061c3293652",
+        "model-00003-of-00003.safetensors": "16c32bb8dbd1fa8d556815706589d6d6480d29946196cd2fe2b721d4daf84132",
+        "model.safetensors.index.json": "6fa724aa7a9130561f9b97debcc06c56ba150d8fbd58fc1168f53a22d6a5490a",
+        "special_tokens_map.json": "8464cabd6eda239fe46ebf8ae63b46c417721784a961a022f6b59174a2cda0e2",
+        "tokenizer.json": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+        "tokenizer_config.json": "2d8386578f85ea1fa698e78c58b2d8503e8122d6b110b61f93d3995601b07d91"
+      },
+      "runtime": "MLX 0.32.5, mlx_lm 0.31.4.dev132, Apple M3 Max",
+      "template": "GPT-OSS 20B MXFP4 Q8, bundled Harmony, low reasoning",
+      "settings": "offline, fresh context, single user message, no tools, sample with fixed temperature, stop at EOS, final channel only",
+      "context": 4096,
+      "max_tokens": 512
+    }
+  },
+  "seeds": [
+    681
+  ],
+  "briefs": [
+    {
+      "id": "T01",
+      "group": "T01",
+      "genre": "literal",
+      "profile": "technical-docs",
+      "audience": "catalog editors",
+      "purpose": "Explain the naming convention.",
+      "brief": "Keep the instruction short.",
+      "origin": "original synthetic",
+      "split": "development",
+      "facts": [
+        "Separate words with underscores.",
+        "Spaces break the importer."
+      ],
+      "questions": [
+        {
+          "question": "What breaks the importer?",
+          "answer": "Spaces."
+        }
+      ],
+      "protected": [],
+      "draft": "Use underscores to separate words in file names. Spaces break the importer."
+    },
+    {
+      "id": "T02",
+      "group": "T02",
+      "genre": "literal",
+      "profile": "general",
+      "audience": "my dog walker",
+      "purpose": "Ask for a call before the walk.",
+      "brief": "Keep the location of the damage clear.",
+      "origin": "original synthetic",
+      "split": "development",
+      "facts": [
+        "The strap on the harness is coming apart near the buckle.",
+        "Please call me before the walk."
+      ],
+      "questions": [
+        {
+          "question": "What is damaged?",
+          "answer": "The strap."
+        }
+      ],
+      "protected": [],
+      "draft": "The strap on the dog’s harness was unraveling near the buckle. Please call me before the walk."
+    },
+    {
+      "id": "T03",
+      "group": "T03",
+      "genre": "negation",
+      "profile": "technical-docs",
+      "audience": "support staff",
+      "purpose": "Explain the refund limit.",
+      "brief": "Short reminder.",
+      "origin": "original synthetic",
+      "split": "development",
+      "facts": [
+        "We cannot refund cash orders online.",
+        "Refer customers to the front desk."
+      ],
+      "questions": [
+        {
+          "question": "Where should customers go?",
+          "answer": "Front desk."
+        }
+      ],
+      "protected": [],
+      "draft": "We do not have the ability to refund cash orders online. Please send customers to the front desk."
+    },
+    {
+      "id": "T04",
+      "group": "T04",
+      "genre": "boundary",
+      "profile": "general",
+      "audience": "a friend",
+      "purpose": "Describe last night’s visit.",
+      "brief": "Plain text, first-person plural.",
+      "origin": "original synthetic",
+      "split": "development",
+      "facts": [
+        "We left in the rain.",
+        "The door was still open.",
+        "We called Joe."
+      ],
+      "questions": [
+        {
+          "question": "Who did we call?",
+          "answer": "Joe."
+        }
+      ],
+      "protected": [],
+      "draft": "Though it rained, we left. The door was still open. We called Joe."
+    },
+    {
+      "id": "T05",
+      "group": "T05",
+      "genre": "contractions",
+      "profile": "business",
+      "audience": "shift leads",
+      "purpose": "Introduce the weekend schedule.",
+      "brief": "Short note.",
+      "origin": "original synthetic",
+      "split": "development",
+      "facts": [
+        "Two volunteers on Saturday and none on Sunday.",
+        "Ask for one Sunday volunteer."
+      ],
+      "questions": [
+        {
+          "question": "Who is signed up on Sunday?",
+          "answer": "Nobody."
+        }
+      ],
+      "protected": [],
+      "draft": "Let’s dive into the weekend schedule. We have two volunteers for Saturday and none for Sunday. Can someone take Sunday?"
+    },
+    {
+      "id": "T06",
+      "group": "T06",
+      "genre": "series",
+      "profile": "general",
+      "audience": "a new intern",
+      "purpose": "Describe the job.",
+      "brief": "One or two sentences.",
+      "origin": "original synthetic",
+      "split": "development",
+      "facts": [
+        "Write reports, review invoices and train interns.",
+        "No weekend shifts."
+      ],
+      "questions": [
+        {
+          "question": "Does the job involve weekends?",
+          "answer": "No."
+        }
+      ],
+      "protected": [],
+      "draft": "The job involves writing reports, reviewing invoices, and training interns. There are no weekend shifts."
+    }
+  ]
+}

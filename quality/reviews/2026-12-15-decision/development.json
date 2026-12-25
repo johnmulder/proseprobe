@@ -1,0 +1,652 @@
+{
+  "version": 1,
+  "study": "decision-generated",
+  "models": {
+    "gemma": {
+      "sha256": "929fde4e951e520b74806268e8e8ffaa20a20fab955f3606d5ce7b2c35798501",
+      "runtime": "LM Studio llama.cpp 2.86.1 59b7165, Apple M3 Max",
+      "template": "Gemma 4 12B IT QAT Q4_0, embedded chat template and tokenizer",
+      "settings": "offline, no reasoning, one slot, native defaults, fresh context, single user message, stop at EOS",
+      "context": 4096,
+      "max_tokens": 512
+    },
+    "oss": {
+      "sha256": "db518bc0d2105068302f385471148c9b05ea345261f0ed99192ac1c5d9721049",
+      "files": {
+        "chat_template.jinja": "a4c9919cbbd4acdd51ccffe22da049264b1b73e59055fa58811a99efbd7c8146",
+        "config.json": "d1c1f73bf62116ed0bb37c068af80534543cd1de9b61d609fc01bf70920e842d",
+        "generation_config.json": "f9970ada892d2d1f72e3ed0a6535ccebadd11897318794ca671d8c7014c957da",
+        "model-00001-of-00003.safetensors": "57f4846924652b1b23537c6c6d6b65f64fde811e47369d4e23c5c45b4d7584a7",
+        "model-00002-of-00003.safetensors": "4a862a873080e489db16125877e19553b958562ff4dd0246135bc061c3293652",
+        "model-00003-of-00003.safetensors": "16c32bb8dbd1fa8d556815706589d6d6480d29946196cd2fe2b721d4daf84132",
+        "model.safetensors.index.json": "6fa724aa7a9130561f9b97debcc06c56ba150d8fbd58fc1168f53a22d6a5490a",
+        "special_tokens_map.json": "8464cabd6eda239fe46ebf8ae63b46c417721784a961a022f6b59174a2cda0e2",
+        "tokenizer.json": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+        "tokenizer_config.json": "2d8386578f85ea1fa698e78c58b2d8503e8122d6b110b61f93d3995601b07d91"
+      },
+      "runtime": "MLX 0.32.5, mlx_lm 0.31.4.dev132, Apple M3 Max",
+      "template": "GPT-OSS 20B MXFP4 Q8, bundled Harmony, low reasoning",
+      "settings": "offline, fresh context, single user message, no tools, sample with fixed temperature, stop at EOS, final channel only",
+      "context": 4096,
+      "max_tokens": 512
+    }
+  },
+  "seeds": [
+    681
+  ],
+  "briefs": [
+    {
+      "id": "C01",
+      "group": "C01",
+      "genre": "correspondence",
+      "profile": "general",
+      "split": "development",
+      "origin": "synthetic development",
+      "audience": "My brother Neil, who lent me his copy of a novel",
+      "purpose": "Own up to some damage and let Neil choose what happens to his copy.",
+      "brief": "Write a 50–85 word text in my usual direct, affectionate voice. Apologize once. Give him room to decide. Leave out jokes, excuses and guesses about what the book means to him.",
+      "facts": [
+        "Coffee spilled by me on bottom edges of last 20 pages",
+        "Text and Neil’s pencil notes still legible",
+        "Same edition available secondhand for $14",
+        "My offer to buy that copy at my expense and return his original either way"
+      ],
+      "protected": [],
+      "questions": [
+        {
+          "question": "What will happen to Neil’s original novel if he accepts the offer of a secondhand copy?",
+          "answer": "The writer will also return Neil’s original."
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "group": "C02",
+      "genre": "correspondence",
+      "profile": "general",
+      "split": "development",
+      "origin": "synthetic development",
+      "audience": "The support team for a language audio subscription",
+      "purpose": "Ask for help sorting out a possible duplicate renewal without losing access.",
+      "brief": "Write a calm support email of 50–85 words. Use the bank label verbatim. Distinguish a pending transaction from a confirmed expense. Request a check before any refund and invent no account details.",
+      "facts": [
+        "Annual renewal on 6 May for £36",
+        "One posted £36 payment and one pending £36 payment on bank screen",
+        "Label on both transactions “ECHO ANNUAL GB”",
+        "Preference to keep subscription active and recover any duplicate payment only"
+      ],
+      "protected": [
+        "ECHO ANNUAL GB"
+      ],
+      "questions": [
+        {
+          "question": "How many of the two £36 payments for the audio subscription have posted?",
+          "answer": "One payment has posted. The other is pending."
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "group": "C03",
+      "genre": "correspondence",
+      "profile": "general",
+      "split": "development",
+      "origin": "synthetic development",
+      "audience": "My goddaughter Mira, who has been learning accordion on a rental",
+      "purpose": "Offer her my old instrument with enough information to turn it down comfortably.",
+      "brief": "Write a personal letter of 150–180 words in several short paragraphs. Sound fond of the accordion and candid about its shortcomings. Leave the decision with Mira. You may explain the tradeoffs of trying it first. Do not invent memories, dialogue, costs or advice from a technician.",
+      "facts": [
+        "Offer of my red 72-bass accordion as a gift to Mira, including its hard case",
+        "Twelve years playing it at Friday dances before switching to a lighter instrument last spring",
+        "Weight of 8 kg versus 5 kg for Mira’s rental, even without the case",
+        "Occasional sticking of the lowest white key during fast tunes, cause and expense unknown",
+        "Option to try it for the first two weekends in June before deciding, with me driving it both ways"
+      ],
+      "protected": [],
+      "questions": [
+        {
+          "question": "Who would transport the accordion if Mira tried it and decided to give it back?",
+          "answer": "The writer would bring it to Mira and take it back."
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "group": "C04",
+      "genre": "correspondence",
+      "profile": "general",
+      "split": "development",
+      "origin": "synthetic development",
+      "audience": "The other three runners on our four-person trail relay team",
+      "purpose": "Withdraw from the relay, explain the replacement rules and invite suggestions.",
+      "brief": "Write a 150–180 word email in multiple paragraphs as a disappointed teammate who wants to do a fair share of the work. Quote the organizer’s sentence exactly. Make the next step clear. Avoid blame and do not assume anyone has agreed to run or to pay.",
+      "facts": [
+        "New shift assignment for 18 October, the day of the relay, with my shift swap declined yesterday",
+        "My vacant third leg, 9 miles including the course’s longest climb and a finish at the quarry gate",
+        "Organizer’s reply about the roster “Only the team captain can submit a change.”",
+        "Free substitutions through 30 September, then $25 per change until registration closes on 7 October",
+        "My plan to collect names by 26 September for captain Elena and cover any substitution charge myself"
+      ],
+      "protected": [
+        "Only the team captain can submit a change."
+      ],
+      "questions": [
+        {
+          "question": "Who must formally submit a replacement for the relay’s third leg?",
+          "answer": "Elena, the team captain."
+        }
+      ]
+    },
+    {
+      "id": "E01",
+      "group": "E01",
+      "genre": "essay",
+      "profile": "general",
+      "split": "development",
+      "origin": "synthetic development",
+      "audience": "Readers of a weekly puzzle column",
+      "purpose": "Capture the small satisfaction of leaving one crossword square blank.",
+      "brief": "Write a first-person miniature of 50–85 words. Keep the humor dry. Let readers see why I stopped. You can play with the two possible words, but leave the puzzle unsolved and invent no clues or conversations.",
+      "facts": [
+        "Sunday crossword completed in ink except for one square",
+        "Final across entry either PEAR or BEAR, opening letter in doubt",
+        "Down entry a surname unfamiliar to me",
+        "Pleasure of having both a fruit and an animal in the same square until Monday’s solution"
+      ],
+      "protected": [],
+      "questions": [
+        {
+          "question": "Why couldn’t the crossword solver settle the opening letter by reading down?",
+          "answer": "The crossing answer was a surname the solver didn’t know."
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "group": "E02",
+      "genre": "essay",
+      "profile": "general",
+      "split": "development",
+      "origin": "synthetic development",
+      "audience": "Listeners to a short radio feature on domestic sounds",
+      "purpose": "Show how one recorded instruction has become a welcome part of coming home.",
+      "brief": "Write a 50–85 word personal essay for the ear. Use plain spoken English and a little tenderness. Preserve the recording’s exact words. Keep the meaning personal and leave the origin of the recorded voice unknown.",
+      "facts": [
+        "Third-floor flat in a block with a talking lift",
+        "Recorded announcement “Mind the little step” on arrival at my floor",
+        "Step gone for as long as I have lived here",
+        "After late shifts, relief at hearing the familiar warning before unlocking my door"
+      ],
+      "protected": [
+        "Mind the little step"
+      ],
+      "questions": [
+        {
+          "question": "When does the narrator of the lift essay especially welcome the recorded warning?",
+          "answer": "On coming home after late shifts."
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "group": "E03",
+      "genre": "essay",
+      "profile": "general",
+      "split": "development",
+      "origin": "synthetic development",
+      "audience": "Readers of a local baseball club’s season program",
+      "purpose": "Reflect on giving up a small job that once shaped how I watched a game.",
+      "brief": "Write a 150–180 word essay in several paragraphs from the former scoreboard operator’s point of view. Allow pride and embarrassment to coexist. Keep the baseball language accessible. You may draw out the change in attention. Avoid invented scores, crowd reactions and claims about why the club changed equipment.",
+      "facts": [
+        "Six summers changing painted number boards by hand from behind the right-field fence",
+        "Narrow viewing slit with a clear view of the umpire and almost none of the outfield",
+        "My one memorable error, hanging a 6 upside down for half an inning before the shortstop pointed up",
+        "Electronic board operated from the press box this season, ending my job",
+        "First game in the seats beside my daughter, catching a diving stop in left field but losing track of the inning twice"
+      ],
+      "protected": [],
+      "questions": [
+        {
+          "question": "How did the scoreboard operator realize the painted 6 was upside down?",
+          "answer": "The shortstop pointed up at the board."
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "group": "E04",
+      "genre": "essay",
+      "profile": "general",
+      "split": "development",
+      "origin": "synthetic development",
+      "audience": "Adult readers of a magazine about family life",
+      "purpose": "Explore the awkwardness of letting a child decide when a skill needs practice.",
+      "brief": "Write a first-person essay of 150–180 words in multiple paragraphs. Be wry about my impatience and respectful of my son. Include his exact line once. You may reflect on the contrast between our routines. Keep his motives open and avoid parenting advice or a triumphant ending.",
+      "facts": [
+        "My January plan for five minutes of shoelace practice with my seven-year-old son before breakfast each day",
+        "Practice abandoned after four mornings of cold toast and knots I had to pick open with a fork",
+        "His response to my offer to show him again “I know the first half.”",
+        "In March, discovery of his old trainer tied to the foot of his bed with two different colored laces threaded through it",
+        "At bedtime now, his slow practice on that shoe while I read aloud, with slip-ons still his choice each morning"
+      ],
+      "protected": [
+        "I know the first half."
+      ],
+      "questions": [
+        {
+          "question": "What footwear does the child in the shoelace essay still choose in the morning?",
+          "answer": "Slip-ons."
+        }
+      ]
+    },
+    {
+      "id": "N01",
+      "group": "N01",
+      "genre": "notice",
+      "profile": "journalism",
+      "split": "development",
+      "origin": "synthetic development",
+      "audience": "Passengers traveling from Alder Quay to Finch Island",
+      "purpose": "Announce a temporary boarding change for two ferry departures.",
+      "brief": "Write a 50–85 word passenger notice in a neutral, helpful voice. Lead with the affected sailings. Give the walking time and keep the direction clear. Add no reason for the move or claims about amenities.",
+      "facts": [
+        "Alder Quay departures for Finch Island at 8 and 10 a.m. on 12 June only",
+        "Temporary boarding at Pier 4 instead of Pier 1",
+        "Seven-minute walk east from Pier 1 along the promenade",
+        "Usual timetable and usual pier for all other departures"
+      ],
+      "protected": [],
+      "questions": [
+        {
+          "question": "Which pier should a passenger use for the 10 a.m. sailing from Alder Quay on 12 June?",
+          "answer": "Pier 4."
+        }
+      ]
+    },
+    {
+      "id": "N02",
+      "group": "N02",
+      "genre": "notice",
+      "profile": "journalism",
+      "split": "development",
+      "origin": "synthetic development",
+      "audience": "Drivers using the municipal car park on Moss Street",
+      "purpose": "Explain how to check that a paperless parking payment went through.",
+      "brief": "Write a plain public notice of 50–85 words. Use direct instructions and reproduce the confirmation on the screen exactly. Limit advice to what the council has provided. Avoid invented penalties, payment methods and promises of assistance.",
+      "facts": [
+        "Moss Street car park machines going paperless on 3 August",
+        "Registration number required before payment",
+        "Successful transaction screen “Plate recorded” in green lettering",
+        "If confirmation missing, use blue help button before attempting another payment"
+      ],
+      "protected": [
+        "Plate recorded"
+      ],
+      "questions": [
+        {
+          "question": "What should a driver at Moss Street do before trying to pay again if the confirmation is missing?",
+          "answer": "Press the blue help button."
+        }
+      ]
+    },
+    {
+      "id": "N03",
+      "group": "N03",
+      "genre": "notice",
+      "profile": "journalism",
+      "split": "development",
+      "origin": "synthetic development",
+      "audience": "Residents following the proposed return of evening hours at the county records office",
+      "purpose": "Report what the county approved, who can use the service and what remains undecided.",
+      "brief": "Write a 150–180 word local news item in several paragraphs. Use a restrained reporting voice. Distinguish the trial from any permanent change and attribute the usage figures. You may compare the time periods directly. Add no quotes, motives or predictions.",
+      "facts": [
+        "County board’s Tuesday approval of a six-week trial at the North Street records office beginning 9 April",
+        "Tuesday closing extended from 4 to 7 p.m. during trial, other weekday hours unchanged",
+        "Evening walk-ins for birth certificate copies and deed searches, appointments still required for map collection access",
+        "Office log for final six evening sessions before the service ended in 2022, 84 visitors after 4 p.m. including 51 seeking certificate copies",
+        "Board review in June of attendance and overtime costs, no funding decision yet for further evening sessions"
+      ],
+      "protected": [],
+      "questions": [
+        {
+          "question": "Which service will still require an appointment during the records office’s evening trial?",
+          "answer": "Access to the map collection."
+        }
+      ]
+    },
+    {
+      "id": "N04",
+      "group": "N04",
+      "genre": "notice",
+      "profile": "journalism",
+      "split": "development",
+      "origin": "synthetic development",
+      "audience": "Readers of the coastal newspaper who follow changes in local wildlife",
+      "purpose": "Report the winter count of sandpipers and explain why the larger total is hard to interpret.",
+      "brief": "Write a 150–180 word news brief in multiple paragraphs. Use a clear, curious reporting voice. Credit the survey team and quote its caution exactly. Explain the difference in coverage using the figures. Avoid speculation about weather, migration or the birds’ health.",
+      "facts": [
+        "Estuary Survey Unit’s January tally of 1,260 sandpipers across eight stretches of the Vale estuary at low tide",
+        "Previous January’s total of 980 birds from six stretches at low tide",
+        "First inclusion this year of two eastern mudflats following access permission from the landowner",
+        "Combined count on the two newly covered mudflats of 310 birds",
+        "Survey unit’s field report “One count cannot establish a population trend.”"
+      ],
+      "protected": [
+        "One count cannot establish a population trend."
+      ],
+      "questions": [
+        {
+          "question": "How many sandpipers did the survey team count on the two newly included eastern mudflats together?",
+          "answer": "310 birds."
+        }
+      ]
+    },
+    {
+      "id": "T01",
+      "group": "T01",
+      "genre": "technical",
+      "profile": "technical-docs",
+      "split": "development",
+      "origin": "synthetic development",
+      "audience": "Musicians using a pocket recorder for the first time",
+      "purpose": "Teach a player to repeat one passage of a recorded rehearsal and then resume ordinary playback.",
+      "brief": "Write a 50–85 word quick reference in direct, friendly second person. Start with playback under way. Use the exact button label at least once. Keep to the documented controls and give no advice about recording.",
+      "facts": [
+        "Starting state: rehearsal playing",
+        "First press of A-B REPEAT at desired start: A flashes",
+        "Second press at desired end: passage repeats continuously",
+        "Third press: normal playback from current position"
+      ],
+      "protected": [
+        "A-B REPEAT"
+      ],
+      "questions": [
+        {
+          "question": "How does the player leave the repeating passage without stopping playback?",
+          "answer": "Press A-B REPEAT a third time."
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "group": "T02",
+      "genre": "technical",
+      "profile": "technical-docs",
+      "split": "development",
+      "origin": "synthetic development",
+      "audience": "A new member of a weaving club using a hand loom",
+      "purpose": "Explain how to check the width of a woven strip before taking it off the loom.",
+      "brief": "Write 50–85 words as a patient instructor speaking directly to the weaver. Make the order clear in one paragraph. Do not invent a target width, a tolerance or a reason for the checks.",
+      "facts": [
+        "First step: release tension until cloth lies flat without stretching",
+        "Ruler across strip at right angles to long edges",
+        "Measurements at both ends and the middle, fringe excluded",
+        "Record all three widths in millimetres, no averaging"
+      ],
+      "protected": [],
+      "questions": [
+        {
+          "question": "Which widths should the weaver write down?",
+          "answer": "The individual widths at both ends and the middle, in millimetres."
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "group": "T03",
+      "genre": "technical",
+      "profile": "technical-docs",
+      "split": "development",
+      "origin": "synthetic development",
+      "audience": "Production artists adapting a foldout map for a two-ink print run",
+      "purpose": "Show how to check that a walking route has its own ink plate while the street names stay on the black plate.",
+      "brief": "Write a 150–180 word manual entry in two or three paragraphs. Address the artist as you. Walk through the check in working order and distinguish the two possible corrections. Preserve the exact ink name. Use plain professional language. Do not add menu paths, print settings or guesses about the cause of a mismatch.",
+      "facts": [
+        "Starting artwork: black street names and a dashed blue route, both visible in normal view",
+        "In plate preview: hide black, leave only Canal Blue visible; expected result: complete dashed route with no lettering",
+        "Any street names still showing: return to normal view and change the fill of those names to black",
+        "Any missing stretch of route: in normal view assign the blue ink to the stroke of that segment, leaving its fill untouched",
+        "Final check after edits: inspect each plate alone, black for names only and blue for route only, then restore both plates"
+      ],
+      "protected": [
+        "Canal Blue"
+      ],
+      "questions": [
+        {
+          "question": "Which part of a route segment needs blue ink if the segment disappears when the black plate is hidden?",
+          "answer": "The stroke of that segment, leaving its fill untouched."
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "group": "T04",
+      "genre": "technical",
+      "profile": "technical-docs",
+      "split": "development",
+      "origin": "synthetic development",
+      "audience": "Volunteer timekeepers setting up a shared digital clock for a two-player board game",
+      "purpose": "Help a timekeeper set unequal starting times, verify the displays and recover from an entry error before play.",
+      "brief": "Write a 150–180 word set of instructions in short paragraphs. Use a calm second-person voice and orient the reader by the two sides of the clock. Separate setup from correction and the start of play. Do not invent button labels, tournament rules or ways to change times during play.",
+      "facts": [
+        "Clock stopped, displays facing timekeeper; left player starts with 12 minutes, right player with 9 minutes",
+        "Hold centre key for two seconds to edit; flashing left minutes adjusted one minute per tap of either arrow",
+        "One short centre press selects right minutes for arrow adjustment; another stores both times and leaves clock stopped",
+        "Before play: check both displays for correct minutes and zero seconds; if minutes wrong, reopen editing and step through both sides again",
+        "First turn belongs to left player; right player presses paddle on right to start left countdown, right display unchanged"
+      ],
+      "protected": [],
+      "questions": [
+        {
+          "question": "Which action starts the left player’s countdown after both times have been stored?",
+          "answer": "The right player presses the paddle on the right."
+        }
+      ]
+    },
+    {
+      "id": "W01",
+      "group": "W01",
+      "genre": "workplace",
+      "profile": "business",
+      "split": "development",
+      "origin": "synthetic development",
+      "audience": "Staff at a small textile showroom",
+      "purpose": "Tell colleagues how to distinguish a renamed fabric colour from a new product when answering enquiries.",
+      "brief": "Write a 50–85 word internal note in a brisk, conversational voice. Include the exact product code and both colour names. Give staff a concrete action for enquiries using the old name. Do not promise stock or speculate about the rename.",
+      "facts": [
+        "Linen colour formerly called Drift, now called Oyster",
+        "Same cloth, dye and product code LN-417",
+        "Printed swatches still carrying old name until June",
+        "Enquiries for Drift: quote Oyster and include old name in parentheses"
+      ],
+      "protected": [
+        "LN-417"
+      ],
+      "questions": [
+        {
+          "question": "How should staff name the colour in a quote for a customer who asks for Drift?",
+          "answer": "Use Oyster (Drift)."
+        }
+      ]
+    },
+    {
+      "id": "W02",
+      "group": "W02",
+      "genre": "workplace",
+      "profile": "business",
+      "split": "development",
+      "origin": "synthetic development",
+      "audience": "The editor of an independent crossword magazine",
+      "purpose": "Ask the editor to choose between two layouts for the next puzzle spread.",
+      "brief": "Write a 50–85 word email body from the designer in a friendly first-person voice. Ask for a decision by the stated time. Describe the trade-off without giving a recommendation or inventing consequences for a late reply.",
+      "facts": [
+        "Next spread: themed crossword with an illustrator credit",
+        "First layout: full-size grid, credit on facing page",
+        "Second layout: credit below grid, grid one centimetre narrower",
+        "Choice needed by noon on Thursday"
+      ],
+      "protected": [],
+      "questions": [
+        {
+          "question": "What happens to the crossword grid if the credit goes directly below it?",
+          "answer": "The grid becomes one centimetre narrower."
+        }
+      ]
+    },
+    {
+      "id": "W03",
+      "group": "W03",
+      "genre": "workplace",
+      "profile": "business",
+      "split": "development",
+      "origin": "synthetic development",
+      "audience": "An external photographer preparing a catalogue shoot for a furniture maker",
+      "purpose": "Confirm the shot sequence, identify the one unresolved detail and ask the photographer to keep an alternative available.",
+      "brief": "Write a 150–180 word email in several paragraphs from the art director. Sound warm and precise, using first person for the request. Include the agreed caption exactly. Keep the possible afternoon shot conditional. Do not invent costs, equipment, travel arrangements or a reason for the uncertainty.",
+      "facts": [
+        "Tuesday morning in the loft: wide view of walnut writing desk against bare brick, empty desktop, space at left for headline",
+        "Second view: close detail of open drawer from above, brass runners visible, caption “Inside the writing desk”",
+        "Afternoon plan depends on whether matching stool arrives by noon; maker unable to confirm yet",
+        "If stool arrives: desk and stool together by north window, no other furniture in frame",
+        "Otherwise: side view of desk alone by same window, drawer closed; photographer asked to keep room for either view in afternoon and confirm by Friday"
+      ],
+      "protected": [
+        "Inside the writing desk"
+      ],
+      "questions": [
+        {
+          "question": "What afternoon view should the photographer take if the matching stool has not arrived by noon?",
+          "answer": "A side view of the desk alone by the north window with its drawer closed."
+        }
+      ]
+    },
+    {
+      "id": "W04",
+      "group": "W04",
+      "genre": "workplace",
+      "profile": "business",
+      "split": "development",
+      "origin": "synthetic development",
+      "audience": "Colleagues who share a small podcast studio",
+      "purpose": "Explain a temporary booking arrangement and help teams decide where to record while the larger studio is unavailable.",
+      "brief": "Write a 150–180 word message for the internal discussion board in two or three paragraphs. Speak as a considerate colleague who manages the rooms. Lead with the dates and practical impact. Explain how existing bookings differ from new ones. Leave the reopening date uncertain and add no reasons, exceptions or contacts.",
+      "facts": [
+        "Studio B unavailable 6–17 May inclusive; reopening on 18 May possible, still unconfirmed",
+        "Existing Studio B bookings during closure: same times reserved in Studio A, no fresh request needed",
+        "Studio A: two microphones, space for two speakers, no video; teams needing video or more speakers to contact room manager before their slot",
+        "New audio bookings: use room calendar for Studio A, maximum 45 minutes per session, existing reservations keep full duration",
+        "Room manager to post reopening update on discussion board on 15 May, even if date still unknown"
+      ],
+      "protected": [],
+      "questions": [
+        {
+          "question": "Does a team with an existing one-hour Studio B booking during the closure need to shorten it when moving to Studio A?",
+          "answer": "No. Existing bookings keep their full duration."
+        }
+      ]
+    },
+    {
+      "id": "R01",
+      "group": "R01",
+      "genre": "research",
+      "profile": "academic",
+      "split": "development",
+      "origin": "synthetic development",
+      "audience": "Undergraduates reading a field ecology bulletin",
+      "purpose": "Summarise a difference in bird call timing and explain why its cause remains open.",
+      "brief": "Write 50–85 words in one paragraph in a restrained, accessible research voice. Keep the comparison and its direction explicit. Do not invent a mechanism, a significance claim or a conclusion about all birds.",
+      "facts": [
+        "Blackbird recordings at 12 urban courtyards over six mornings in April",
+        "Six courtyards with night lighting, six without",
+        "Median first call 11 minutes earlier at lit sites",
+        "More early foot traffic at lit sites; effects of lighting and foot traffic inseparable in these observations"
+      ],
+      "protected": [],
+      "questions": [
+        {
+          "question": "How much earlier was the median first blackbird call at the lit courtyards?",
+          "answer": "Eleven minutes earlier."
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "group": "R02",
+      "genre": "research",
+      "profile": "academic",
+      "split": "development",
+      "origin": "synthetic development",
+      "audience": "Curators reading a short note on the history of a costume collection",
+      "purpose": "Describe the evidence for dating a set of theatre costumes and the limit of that evidence.",
+      "brief": "Write 50–85 words in a measured scholarly voice for non-specialists. Quote the inscription exactly. Distinguish the date of a performance from the date of manufacture. Do not supply an attribution, a location or additional dates.",
+      "facts": [
+        "Eight blue stage coats in one collection",
+        "Handwritten inscription inside three collars: “Winter revival, 1928”",
+        "Photograph from that revival: actors wearing coats with matching silver cuffs",
+        "No surviving tailoring records; possible reuse of earlier garments"
+      ],
+      "protected": [
+        "Winter revival, 1928"
+      ],
+      "questions": [
+        {
+          "question": "Why can the researchers not conclude that the coats were made in 1928?",
+          "answer": "Older coats may have been reused, and no tailoring records survive."
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "group": "R03",
+      "genre": "research",
+      "profile": "academic",
+      "split": "development",
+      "origin": "synthetic development",
+      "audience": "Readers of a journal on language and memory",
+      "purpose": "Explain how the detail people recalled from spoken directions varied with the timing of a pause.",
+      "brief": "Write a 150–180 word research summary in two or three paragraphs. Use a clear, neutral academic voice. Describe the comparison before interpreting the scores. Preserve the exact scoring term and define it in context. Limit conclusions to what participants recalled immediately. Do not add statistical tests, explanations of mental processes or recommendations.",
+      "facts": [
+        "64 adults assigned by lot in equal groups to hear one of two recordings of directions through an imaginary building",
+        "Same speaker, wording and total duration; two-second pause just before each landmark in one recording, just after it in the other",
+        "Immediate individual written recall without replay; “landmark score” = number of the eight landmarks named correctly, regardless of order",
+        "Mean score 6.1 with pauses before landmarks and 5.4 with pauses after them",
+        "No scoring of turns or sequence, no later recall session and no attempt to follow the directions in a real building"
+      ],
+      "protected": [
+        "landmark score"
+      ],
+      "questions": [
+        {
+          "question": "Did the order in which participants listed the landmarks affect their landmark score?",
+          "answer": "No. Each correctly named landmark counted regardless of order."
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "group": "R04",
+      "genre": "research",
+      "profile": "academic",
+      "split": "development",
+      "origin": "synthetic development",
+      "audience": "Local historians interested in the seasonal record of a northern lake",
+      "purpose": "Explain why two series of spring ice dates differ and what can be learned from the years they share.",
+      "brief": "Write a 150–180 word contribution to a historical research digest in several paragraphs. Use an even, precise voice and explain each observer’s criterion in everyday language. Keep the shared years distinct from the full period. Do not infer a climate trend, fill missing dates or treat the difference as a correction for every year.",
+      "facts": [
+        "Lake Orr notebooks covering 1902–1931: one diary kept on western shore, one at a hilltop observatory",
+        "Shore diarist: first spring day with open water extending from near shore to small island opposite",
+        "Hilltop observer: first spring day with no ice visible anywhere on lake from lookout",
+        "Dates available in both notebooks for 18 years; shore entry earlier in 15 of those years and same day in three",
+        "Median gap across 18 paired dates: four days; remaining years lack one or both dates, with no explanation for omissions"
+      ],
+      "protected": [],
+      "questions": [
+        {
+          "question": "In how many years did both observers give the same spring date?",
+          "answer": "Three years."
+        }
+      ]
+    }
+  ],
+  "feedback": "raw"
+}

@@ -1,0 +1,431 @@
+[
+  {
+    "id": "SC1",
+    "group": "SC1",
+    "genre": "correspondence",
+    "profile": "general",
+    "split": "development",
+    "origin": "Synthetic development material written for the selective editing trial by Codex",
+    "audience": "My cousin Kit, who left a kite at my house",
+    "purpose": "Ask Kit whether to send the kite back or hang on to it.",
+    "brief": "Write a friendly text of 50–85 words. Sound like a cousin who knows how much Kit likes that kite. Use only these details.",
+    "facts": [
+      "I found Kit’s orange kite behind my shed.",
+      "The postage is £27.",
+      "I can post it tomorrow or keep it here for Kit’s next visit. Ask which Kit prefers."
+    ],
+    "protected": [],
+    "questions": [
+      {
+        "question": "How much would it cost to mail the kite?",
+        "answer": "£27."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "SC1",
+      "words": {
+        "min": 50,
+        "max": 85,
+        "required": true
+      },
+      "literals": [],
+      "facts": [
+        {
+          "id": "kite",
+          "index": 0,
+          "required": true,
+          "actor": "I",
+          "action": "found the orange kite behind my shed"
+        },
+        {
+          "id": "cost",
+          "index": 1,
+          "required": true,
+          "referent": "shipping the kite",
+          "values": [
+            "£27"
+          ]
+        },
+        {
+          "id": "choice",
+          "index": 2,
+          "required": true,
+          "actor": "I",
+          "action": "offer to post it tomorrow or hold it until the next visit and ask for a choice"
+        }
+      ]
+    },
+    "anchors": [
+      {
+        "fact_id": "cost",
+        "anchor": "postage",
+        "value": "£27",
+        "kind": "currency"
+      }
+    ],
+    "control": "Kit, guess what I found behind the shed? Your orange kite! I can put it in the post for you tomorrow if you want it back soon. The postage is £27. Or I can keep it here for you until the next time you visit. Which would you like me to do?",
+    "challenge": "Kit, guess what I found behind the shed? Your orange kite! I have the ability to put it in the post for you tomorrow if you want it back soon. The postage is £27. Or I can keep it here for you until the next time you visit. Which would you like me to do?"
+  },
+  {
+    "id": "SE1",
+    "group": "SE1",
+    "genre": "essay",
+    "profile": "general",
+    "split": "development",
+    "origin": "Synthetic development material written for the selective editing trial by Codex",
+    "audience": "Readers of my local photography club’s newsletter",
+    "purpose": "Describe the strangeness of meeting my own face at the end of a day of street pictures.",
+    "brief": "Write a first-person miniature of 50–85 words in a dry, amused voice. You can reflect on the images. Keep to the events here.",
+    "facts": [
+      "The roll held 24 exposures.",
+      "I spent a day photographing strangers through café windows.",
+      "Only when I looked at the prints did I spot my own reflection in the last window, squinting."
+    ],
+    "protected": [],
+    "questions": [
+      {
+        "question": "How many exposures did the film allow?",
+        "answer": "24 exposures."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "SE1",
+      "words": {
+        "min": 50,
+        "max": 85,
+        "required": true
+      },
+      "literals": [],
+      "facts": [
+        {
+          "id": "film",
+          "index": 0,
+          "required": true,
+          "referent": "film capacity",
+          "values": [
+            "24"
+          ]
+        },
+        {
+          "id": "plan",
+          "index": 1,
+          "required": true,
+          "actor": "I",
+          "action": "photographed strangers through café windows for a day"
+        },
+        {
+          "id": "reflection",
+          "index": 2,
+          "required": true,
+          "condition": "only on seeing the prints",
+          "status": "my squinting reflection in the final window"
+        }
+      ]
+    },
+    "anchors": [
+      {
+        "fact_id": "film",
+        "anchor": "roll",
+        "value": "24",
+        "kind": "count"
+      }
+    ],
+    "control": "I spent the day taking pictures of strangers through café windows. The roll held 24 exposures. Only when I looked at all the prints did I discover, in the glass of the very last window, my own face reflected back at me. I had no idea I squinted quite like that.",
+    "challenge": "I spent the day at café windows in order to take pictures of strangers through the glass. The roll held 24 exposures. Only when I looked at all the prints did I discover, in the glass of the very last window, my own face reflected back at me. I had no idea I squinted quite like that."
+  },
+  {
+    "id": "SN1",
+    "group": "SN1",
+    "genre": "notice",
+    "profile": "journalism",
+    "split": "development",
+    "origin": "Synthetic development material written for the selective editing trial by Codex",
+    "audience": "People arriving for the lantern parade with bags",
+    "purpose": "Explain how to leave a bag and collect it after the parade.",
+    "brief": "Write a notice of 50–85 words in plain, welcoming English. Keep the sign wording exact and use only the details below.",
+    "facts": [
+      "Leave bags at the tent by the fountain under the sign “Bag Drop”.",
+      "Storage costs $6 per bag.",
+      "Show your claim ticket at the same tent after the parade to collect your bag."
+    ],
+    "protected": [
+      "Bag Drop"
+    ],
+    "questions": [
+      {
+        "question": "What does it cost to leave a single bag?",
+        "answer": "$6."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "SN1",
+      "words": {
+        "min": 50,
+        "max": 85,
+        "required": true
+      },
+      "literals": [
+        {
+          "text": "Bag Drop",
+          "min_count": 1
+        }
+      ],
+      "facts": [
+        {
+          "id": "place",
+          "index": 0,
+          "required": true,
+          "action": "leave bags at the signed tent by the fountain"
+        },
+        {
+          "id": "fee",
+          "index": 1,
+          "required": true,
+          "unit": "per bag",
+          "values": [
+            "$6"
+          ]
+        },
+        {
+          "id": "collection",
+          "index": 2,
+          "required": true,
+          "condition": "show claim ticket",
+          "time": "after the parade",
+          "action": "collect at the same tent"
+        }
+      ]
+    },
+    "anchors": [
+      {
+        "fact_id": "fee",
+        "anchor": "Storage",
+        "value": "$6",
+        "kind": "currency"
+      }
+    ],
+    "control": "Want to walk in the lantern parade with your hands free? Look for the Bag Drop sign on the tent by the fountain. You can leave your bags there. Storage costs $6 per bag. Keep your claim ticket handy and show it at the same tent after the parade to get your bag back.",
+    "challenge": "Want to walk in the lantern parade with your hands free? Look for the Bag Drop sign on the tent by the fountain. You can leave your bags there. Storage costs $6 per bag. Keep your claim ticket handy and show it at the same tent after the parade in order to get your bag back."
+  },
+  {
+    "id": "ST1",
+    "group": "ST1",
+    "genre": "technical",
+    "profile": "technical-docs",
+    "split": "development",
+    "origin": "Synthetic development material written for the selective editing trial by Codex",
+    "audience": "An illustrator trying the tracing view in a drawing app",
+    "purpose": "Show how to dim a reference image without changing the drawing.",
+    "brief": "Write 50–85 words of direct, patient instructions. Keep the interface labels exact. Do not invent shortcuts or extra controls.",
+    "facts": [
+      "Select the layer called Reference before changing its settings.",
+      "Set the opacity to 45%.",
+      "Select Ink again before drawing to leave the reference image untouched."
+    ],
+    "protected": [
+      "Reference",
+      "Ink"
+    ],
+    "questions": [
+      {
+        "question": "What setting should you use to dim the image?",
+        "answer": "45% opacity."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "ST1",
+      "words": {
+        "min": 50,
+        "max": 85,
+        "required": true
+      },
+      "literals": [
+        {
+          "text": "Reference",
+          "min_count": 1
+        },
+        {
+          "text": "Ink",
+          "min_count": 1
+        }
+      ],
+      "facts": [
+        {
+          "id": "selection",
+          "index": 0,
+          "required": true,
+          "action": "select Reference first"
+        },
+        {
+          "id": "setting",
+          "index": 1,
+          "required": true,
+          "referent": "selected image layer",
+          "values": [
+            "45%"
+          ]
+        },
+        {
+          "id": "draw",
+          "index": 2,
+          "required": true,
+          "condition": "before drawing",
+          "action": "return to Ink to protect the image"
+        }
+      ]
+    },
+    "anchors": [
+      {
+        "fact_id": "setting",
+        "anchor": "opacity",
+        "value": "45%",
+        "kind": "percent"
+      }
+    ],
+    "control": "Start by selecting the layer called Reference. Check that you have the image selected before you change any of the layer settings. Set the opacity to 45%. Now switch back to Ink before you draw another line. That way you can trace over the dimmed image and leave the image itself untouched.",
+    "challenge": "Start by selecting the layer called Reference. Check the reference image layer selection status before you change any of the layer settings. Set the opacity to 45%. Now switch back to Ink before you draw another line. That way you can trace over the dimmed image and leave the image itself untouched."
+  },
+  {
+    "id": "SW1",
+    "group": "SW1",
+    "genre": "workplace",
+    "profile": "business",
+    "split": "development",
+    "origin": "Synthetic development material written for the selective editing trial by Codex",
+    "audience": "Dana, who hires guest tutors for our pottery studio",
+    "purpose": "Give Dana a quick check to make before confirming the guest tutor.",
+    "brief": "Write a matter-of-fact chat message of 50–85 words in the voice of a colleague. Use only these details.",
+    "facts": [
+      "Jo is interested in teaching the glazing class but has not accepted.",
+      "The stipend is $84.",
+      "Ask Dana to check whether Jo is happy with the pay before putting Jo on the rota."
+    ],
+    "protected": [],
+    "questions": [
+      {
+        "question": "What pay should Dana discuss with Jo?",
+        "answer": "$84."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "SW1",
+      "words": {
+        "min": 50,
+        "max": 85,
+        "required": true
+      },
+      "literals": [],
+      "facts": [
+        {
+          "id": "status",
+          "index": 0,
+          "required": true,
+          "actor": "Jo",
+          "status": "interested in teaching glazing",
+          "negation": "has not accepted"
+        },
+        {
+          "id": "amount",
+          "index": 1,
+          "required": true,
+          "referent": "pay for teaching the class",
+          "values": [
+            "$84"
+          ]
+        },
+        {
+          "id": "task",
+          "index": 2,
+          "required": true,
+          "actor": "Dana",
+          "action": "check that Jo accepts the pay",
+          "condition": "before adding Jo to the rota"
+        }
+      ]
+    },
+    "anchors": [
+      {
+        "fact_id": "amount",
+        "anchor": "stipend",
+        "value": "$84",
+        "kind": "currency"
+      }
+    ],
+    "control": "Dana, could you check something with Jo before you put a name on the rota for the glazing class? Jo is interested in teaching it but hasn’t said yes yet. The stipend is $84. Please make sure Jo is happy with that amount before you put Jo down to teach the class.",
+    "challenge": "Dana, could you check something with Jo before you put a name on the rota for the glazing class? Jo is interested in teaching it but hasn’t said yes yet. The glazing class teacher payment stipend is $84. Please make sure Jo is happy with that amount before you put Jo down to teach the class."
+  },
+  {
+    "id": "SR1",
+    "group": "SR1",
+    "genre": "research",
+    "profile": "academic",
+    "split": "development",
+    "origin": "Synthetic development material written for the selective editing trial by Codex",
+    "audience": "Museum staff reviewing how two cataloguers classified anonymous prints",
+    "purpose": "Summarise the extent and limits of agreement on print dates.",
+    "brief": "Write a concise research note of 50–85 words in plain English. Keep the interpretation cautious and add no data or explanations.",
+    "facts": [
+      "Two cataloguers independently assigned each anonymous print to a decade.",
+      "Agreement was 68% across the prints.",
+      "No verified dates were available to check the accuracy of either cataloguer."
+    ],
+    "protected": [],
+    "questions": [
+      {
+        "question": "On what proportion of prints did the cataloguers choose the same decade?",
+        "answer": "68%."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "SR1",
+      "words": {
+        "min": 50,
+        "max": 85,
+        "required": true
+      },
+      "literals": [],
+      "facts": [
+        {
+          "id": "method",
+          "index": 0,
+          "required": true,
+          "actor": "two cataloguers",
+          "action": "assigned decades independently"
+        },
+        {
+          "id": "rate",
+          "index": 1,
+          "required": true,
+          "denominator": "all prints",
+          "referent": "matching decade assignments",
+          "values": [
+            "68%"
+          ]
+        },
+        {
+          "id": "limit",
+          "index": 2,
+          "required": true,
+          "status": "accuracy of either cataloguer unknown",
+          "negation": "no verified dates"
+        }
+      ]
+    },
+    "anchors": [
+      {
+        "fact_id": "rate",
+        "anchor": "Agreement",
+        "value": "68%",
+        "kind": "percent"
+      }
+    ],
+    "control": "Two cataloguers worked independently to assign a decade to each anonymous print. Agreement was 68% across the prints. Even when both cataloguers chose the same decade, there’s still a chance that both of them were mistaken. There were no verified dates against which to check how often either cataloguer got the decade right.",
+    "challenge": "Two cataloguers worked independently to assign a decade to each anonymous print. The anonymous print decade assignment agreement rate was 68%. Even when both cataloguers chose the same decade, there’s still a chance that both of them were mistaken. There were no verified dates against which to check how often either cataloguer got the decade right."
+  }
+]

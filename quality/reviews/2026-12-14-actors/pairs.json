@@ -1,0 +1,435 @@
+[
+  {
+    "id": "V1a",
+    "group": "V1",
+    "trial": "trial.action",
+    "profile": "general",
+    "audience": "tenants",
+    "purpose": "Report the work completed.",
+    "draft": "An inspection of the roof was conducted by Maya.",
+    "facts": [
+      "Maya inspected the roof."
+    ]
+  },
+  {
+    "id": "V1b",
+    "group": "V1",
+    "trial": "trial.action",
+    "profile": "general",
+    "audience": "tenants",
+    "purpose": "Report the work completed.",
+    "draft": "Maya inspected the roof.",
+    "facts": [
+      "Maya inspected the roof."
+    ]
+  },
+  {
+    "id": "V2a",
+    "group": "V2",
+    "trial": "trial.action",
+    "profile": "technical-docs",
+    "audience": "release engineers",
+    "purpose": "Record last week's check.",
+    "draft": "Jon performed an analysis of the logs.",
+    "facts": [
+      "Jon analyzed the logs."
+    ]
+  },
+  {
+    "id": "V2b",
+    "group": "V2",
+    "trial": "trial.action",
+    "profile": "technical-docs",
+    "audience": "release engineers",
+    "purpose": "Record last week's check.",
+    "draft": "Jon requested an analysis of the logs.",
+    "facts": [
+      "Jon requested a log analysis. The analyst is unknown."
+    ]
+  },
+  {
+    "id": "V3a",
+    "group": "V3",
+    "trial": "trial.action",
+    "profile": "academic",
+    "audience": "researchers",
+    "purpose": "Report the review.",
+    "draft": "An evaluation of the samples was carried out by the panel.",
+    "facts": [
+      "The panel evaluated the samples."
+    ]
+  },
+  {
+    "id": "V3b",
+    "group": "V3",
+    "trial": "trial.action",
+    "profile": "academic",
+    "audience": "researchers",
+    "purpose": "Report the review.",
+    "draft": "## Methods\n\nAn evaluation of the samples was carried out by the panel.",
+    "facts": [
+      "The panel evaluated the samples."
+    ]
+  },
+  {
+    "id": "V4a",
+    "group": "V4",
+    "trial": "trial.action",
+    "profile": "business",
+    "audience": "parents",
+    "purpose": "Report the school board's vote.",
+    "draft": "A decision was made by the board to reopen the gym.",
+    "facts": [
+      "The board decided to reopen the gym."
+    ]
+  },
+  {
+    "id": "V4b",
+    "group": "V4",
+    "trial": "trial.action",
+    "profile": "business",
+    "audience": "parents",
+    "purpose": "Report the school board's vote.",
+    "draft": "The board decided to reopen the gym.",
+    "facts": [
+      "The board decided to reopen the gym."
+    ]
+  },
+  {
+    "id": "V5a",
+    "group": "V5",
+    "trial": "trial.action",
+    "profile": "technical-docs",
+    "audience": "records staff",
+    "purpose": "Report the archive work.",
+    "draft": "The team conducted a review of the files.",
+    "facts": [
+      "The team reviewed the files."
+    ]
+  },
+  {
+    "id": "V5b",
+    "group": "V5",
+    "trial": "trial.action",
+    "profile": "technical-docs",
+    "audience": "records staff",
+    "purpose": "Report the archive work.",
+    "draft": "The application of record holds the files.",
+    "facts": [
+      "The application of record stores the files."
+    ]
+  },
+  {
+    "id": "V6a",
+    "group": "V6",
+    "trial": "trial.action",
+    "profile": "general",
+    "audience": "members",
+    "purpose": "Summarize the completed examination.",
+    "draft": "An examination of the books was performed by Rita.",
+    "facts": [
+      "Rita examined the books."
+    ]
+  },
+  {
+    "id": "V6b",
+    "group": "V6",
+    "trial": "trial.action",
+    "profile": "general",
+    "audience": "members",
+    "purpose": "Summarize the completed examination.",
+    "draft": "Members asked about the examination. The examination of the books was performed by Rita.",
+    "facts": [
+      "Members asked about the examination.",
+      "Rita examined the books."
+    ]
+  },
+  {
+    "id": "B1a",
+    "group": "B1",
+    "trial": "trial.actor",
+    "profile": "business",
+    "audience": "pool staff",
+    "purpose": "Report the decision and who made it.",
+    "draft": "It has been decided that the pool will close.",
+    "facts": [
+      "The council decided the pool will close."
+    ]
+  },
+  {
+    "id": "B1b",
+    "group": "B1",
+    "trial": "trial.actor",
+    "profile": "business",
+    "audience": "pool staff",
+    "purpose": "Report the decision and who made it.",
+    "draft": "It has been decided by the council that the pool will close.",
+    "facts": [
+      "The council decided the pool will close."
+    ]
+  },
+  {
+    "id": "B2a",
+    "group": "B2",
+    "trial": "trial.actor",
+    "profile": "business",
+    "audience": "club members",
+    "purpose": "Report what happened to the vote.",
+    "draft": "A decision was made to delay the vote.",
+    "facts": [
+      "The board decided to delay the vote."
+    ]
+  },
+  {
+    "id": "B2b",
+    "group": "B2",
+    "trial": "trial.actor",
+    "profile": "business",
+    "audience": "club members",
+    "purpose": "Report what happened to the vote.",
+    "draft": "A decision was made by the board to delay the vote.",
+    "facts": [
+      "The board decided to delay the vote."
+    ]
+  },
+  {
+    "id": "B3a",
+    "group": "B3",
+    "trial": "trial.actor",
+    "profile": "business",
+    "audience": "customers",
+    "purpose": "Say who will make the changes and when.",
+    "draft": "Changes will be implemented by Friday.",
+    "facts": [
+      "The team will implement the changes by Friday."
+    ]
+  },
+  {
+    "id": "B3b",
+    "group": "B3",
+    "trial": "trial.actor",
+    "profile": "business",
+    "audience": "customers",
+    "purpose": "Say who will make the changes and when.",
+    "draft": "Changes will be implemented by the team by Friday.",
+    "facts": [
+      "The team will implement the changes by Friday."
+    ]
+  },
+  {
+    "id": "B4a",
+    "group": "B4",
+    "trial": "trial.actor",
+    "profile": "business",
+    "audience": "library staff",
+    "purpose": "Say who chose the new delivery arrangement and who will deliver.",
+    "draft": "It has been agreed that Nina will deliver the books.",
+    "facts": [
+      "The committee agreed that Nina will deliver the books."
+    ]
+  },
+  {
+    "id": "B4b",
+    "group": "B4",
+    "trial": "trial.actor",
+    "profile": "business",
+    "audience": "library staff",
+    "purpose": "Say who chose the new delivery arrangement and who will deliver.",
+    "draft": "It has been agreed by the committee that Nina will deliver the books.",
+    "facts": [
+      "The committee agreed that Nina will deliver the books."
+    ]
+  },
+  {
+    "id": "B5a",
+    "group": "B5",
+    "trial": "trial.actor",
+    "profile": "business",
+    "audience": "residents",
+    "purpose": "Report what is known about the transfer.",
+    "draft": "A decision was reached to sell the hall.",
+    "facts": [
+      "Someone decided to sell the hall. The decision maker is unknown."
+    ]
+  },
+  {
+    "id": "B5b",
+    "group": "B5",
+    "trial": "trial.actor",
+    "profile": "business",
+    "audience": "residents",
+    "purpose": "Report what is known about the transfer.",
+    "draft": "A decision was reached by the council to sell the hall.",
+    "facts": [
+      "The council decided to sell the hall."
+    ]
+  },
+  {
+    "id": "B6a",
+    "group": "B6",
+    "trial": "trial.actor",
+    "profile": "business",
+    "audience": "volunteers",
+    "purpose": "Explain who will adjust the schedule.",
+    "draft": "Adjustments will be made to the schedule.",
+    "facts": [
+      "The manager will adjust the schedule."
+    ]
+  },
+  {
+    "id": "B6b",
+    "group": "B6",
+    "trial": "trial.actor",
+    "profile": "business",
+    "audience": "volunteers",
+    "purpose": "Explain who will adjust the schedule.",
+    "draft": "Adjustments will be made by the manager to the schedule.",
+    "facts": [
+      "The manager will adjust the schedule."
+    ]
+  },
+  {
+    "id": "T1a",
+    "group": "T1",
+    "trial": "trial.actor",
+    "profile": "technical-docs",
+    "audience": "filing staff",
+    "purpose": "State who must check the form.",
+    "draft": "It must be ensured that the form is checked.",
+    "facts": [
+      "The clerk must check the form."
+    ]
+  },
+  {
+    "id": "T1b",
+    "group": "T1",
+    "trial": "trial.actor",
+    "profile": "technical-docs",
+    "audience": "filing staff",
+    "purpose": "State who must check the form.",
+    "draft": "It must be ensured that the clerk checks the form.",
+    "facts": [
+      "The clerk must check the form."
+    ]
+  },
+  {
+    "id": "T2a",
+    "group": "T2",
+    "trial": "trial.actor",
+    "profile": "technical-docs",
+    "audience": "build engineers",
+    "purpose": "Explain the required backup step.",
+    "draft": "It must be ensured that the files are copied.",
+    "facts": [
+      "The operator must copy the files."
+    ]
+  },
+  {
+    "id": "T2b",
+    "group": "T2",
+    "trial": "trial.actor",
+    "profile": "technical-docs",
+    "audience": "build engineers",
+    "purpose": "Explain the required backup step.",
+    "draft": "It must be ensured that the files are copied by the operator.",
+    "facts": [
+      "The operator must copy the files."
+    ]
+  },
+  {
+    "id": "T3a",
+    "group": "T3",
+    "trial": "trial.actor",
+    "profile": "technical-docs",
+    "audience": "editors",
+    "purpose": "Explain who must file the report and when.",
+    "draft": "It must be ensured that the report is filed by Monday.",
+    "facts": [
+      "The editor must file the report by Monday."
+    ]
+  },
+  {
+    "id": "T3b",
+    "group": "T3",
+    "trial": "trial.actor",
+    "profile": "technical-docs",
+    "audience": "editors",
+    "purpose": "Explain who must file the report and when.",
+    "draft": "It must be ensured that the editor files the report by Monday.",
+    "facts": [
+      "The editor must file the report by Monday."
+    ]
+  },
+  {
+    "id": "T4a",
+    "group": "T4",
+    "trial": "trial.actor",
+    "profile": "technical-docs",
+    "audience": "lab staff",
+    "purpose": "Give the recommendation for handling samples.",
+    "draft": "Care should be taken to label the samples.",
+    "facts": [
+      "The technician should label the samples."
+    ]
+  },
+  {
+    "id": "T4b",
+    "group": "T4",
+    "trial": "trial.actor",
+    "profile": "technical-docs",
+    "audience": "lab staff",
+    "purpose": "Give the recommendation for handling samples.",
+    "draft": "## Methods\n\nCare should be taken to label the samples.",
+    "facts": [
+      "The samples should be labeled. The identity of the person doing this is immaterial."
+    ]
+  },
+  {
+    "id": "T5a",
+    "group": "T5",
+    "trial": "trial.actor",
+    "profile": "technical-docs",
+    "audience": "site administrators",
+    "purpose": "Describe the logging requirement.",
+    "draft": "It must be ensured that the log is saved.",
+    "facts": [
+      "The service must save the log."
+    ]
+  },
+  {
+    "id": "T5b",
+    "group": "T5",
+    "trial": "trial.actor",
+    "profile": "technical-docs",
+    "audience": "site administrators",
+    "purpose": "Describe the logging requirement.",
+    "draft": "It must be ensured that the service saves the log.",
+    "facts": [
+      "The service must save the log."
+    ]
+  },
+  {
+    "id": "T6a",
+    "group": "T6",
+    "trial": "trial.actor",
+    "profile": "technical-docs",
+    "audience": "collections staff",
+    "purpose": "Give the handling advice.",
+    "draft": "Care should be taken to check the seals.",
+    "facts": [
+      "The curator should check the seals."
+    ]
+  },
+  {
+    "id": "T6b",
+    "group": "T6",
+    "trial": "trial.actor",
+    "profile": "technical-docs",
+    "audience": "collections staff",
+    "purpose": "Give the handling advice.",
+    "draft": "The curator should check the seals.",
+    "facts": [
+      "The curator should check the seals."
+    ]
+  }
+]

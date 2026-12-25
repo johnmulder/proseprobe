@@ -1,0 +1,2150 @@
+{
+  "baseline_commit": "13b2f18adb22561533469df7f05825bc1bc68d69",
+  "audit": {
+    "B": {
+      "default": {
+        "exit": 1,
+        "counts": {
+          "rule_id": {
+            "V002": 7,
+            "V001": 24,
+            "V004": 2,
+            "S010": 2,
+            "M010": 1,
+            "G003": 4,
+            "S006": 1,
+            "S003": 1
+          },
+          "severity": {
+            "warning": 42
+          },
+          "confidence": {
+            "medium": 33,
+            "high": 6,
+            "low": 3
+          }
+        },
+        "spans": 40
+      },
+      "info": {
+        "exit": 1,
+        "counts": {
+          "rule_id": {
+            "G009": 1,
+            "V002": 7,
+            "V001": 24,
+            "V004": 2,
+            "S010": 2,
+            "M010": 1,
+            "V009": 5,
+            "S020": 1,
+            "S022": 4,
+            "S002": 3,
+            "G003": 4,
+            "S009": 1,
+            "G002": 2,
+            "S006": 1,
+            "S003": 1
+          },
+          "severity": {
+            "info": 17,
+            "warning": 42
+          },
+          "confidence": {
+            "medium": 45,
+            "high": 11,
+            "low": 3
+          }
+        },
+        "spans": 56
+      },
+      "academic": {
+        "exit": 1,
+        "counts": {
+          "rule_id": {
+            "G009": 1,
+            "V002": 7,
+            "V001": 21,
+            "V004": 2,
+            "S010": 2,
+            "S002": 3,
+            "G003": 4,
+            "S009": 1,
+            "G002": 2,
+            "S006": 1,
+            "S003": 1
+          },
+          "severity": {
+            "info": 7,
+            "warning": 38
+          },
+          "confidence": {
+            "medium": 40,
+            "high": 5
+          }
+        },
+        "spans": 42
+      },
+      "business": {
+        "exit": 1,
+        "counts": {
+          "rule_id": {
+            "G009": 1,
+            "V002": 7,
+            "V001": 24,
+            "V004": 2,
+            "S010": 2,
+            "S020": 1,
+            "S002": 3,
+            "G003": 4,
+            "S009": 1,
+            "G002": 2,
+            "S006": 1,
+            "S003": 1
+          },
+          "severity": {
+            "info": 8,
+            "warning": 41
+          },
+          "confidence": {
+            "medium": 41,
+            "high": 5,
+            "low": 3
+          }
+        },
+        "spans": 46
+      },
+      "general": {
+        "exit": 1,
+        "counts": {
+          "rule_id": {
+            "G009": 1,
+            "V002": 7,
+            "V001": 21,
+            "V004": 2,
+            "S010": 2,
+            "S002": 3,
+            "G003": 4,
+            "S009": 1,
+            "G002": 2,
+            "S006": 1,
+            "S003": 1
+          },
+          "severity": {
+            "info": 7,
+            "warning": 38
+          },
+          "confidence": {
+            "medium": 40,
+            "high": 5
+          }
+        },
+        "spans": 42
+      },
+      "journalism": {
+        "exit": 1,
+        "counts": {
+          "rule_id": {
+            "G009": 1,
+            "V002": 7,
+            "V001": 21,
+            "V004": 2,
+            "S010": 2,
+            "S002": 3,
+            "G003": 4,
+            "S009": 1,
+            "G002": 2,
+            "S006": 1,
+            "S003": 1
+          },
+          "severity": {
+            "info": 7,
+            "warning": 38
+          },
+          "confidence": {
+            "medium": 40,
+            "high": 5
+          }
+        },
+        "spans": 42
+      },
+      "technical-docs": {
+        "exit": 1,
+        "counts": {
+          "rule_id": {
+            "G009": 1,
+            "V002": 7,
+            "V001": 24,
+            "V004": 2,
+            "S010": 2,
+            "M010": 1,
+            "V009": 5,
+            "S022": 4,
+            "S002": 3,
+            "G003": 4,
+            "S009": 1,
+            "G002": 2,
+            "S006": 1,
+            "S003": 1
+          },
+          "severity": {
+            "info": 16,
+            "warning": 42
+          },
+          "confidence": {
+            "medium": 44,
+            "high": 11,
+            "low": 3
+          }
+        },
+        "spans": 55
+      }
+    },
+    "C": {
+      "default": {
+        "exit": 1,
+        "counts": {
+          "rule_id": {
+            "V002": 8,
+            "V001": 24,
+            "V004": 2,
+            "S010": 2,
+            "M010": 1,
+            "S006": 1,
+            "G003": 1,
+            "S003": 1
+          },
+          "severity": {
+            "warning": 40
+          },
+          "confidence": {
+            "medium": 31,
+            "high": 6,
+            "low": 3
+          }
+        },
+        "spans": 38
+      },
+      "info": {
+        "exit": 1,
+        "counts": {
+          "rule_id": {
+            "G009": 2,
+            "V002": 8,
+            "V001": 24,
+            "V004": 2,
+            "S010": 2,
+            "M010": 1,
+            "V009": 5,
+            "S020": 1,
+            "S022": 4,
+            "S009": 1,
+            "S006": 1,
+            "G003": 1,
+            "S003": 1
+          },
+          "severity": {
+            "info": 13,
+            "warning": 40
+          },
+          "confidence": {
+            "medium": 39,
+            "high": 11,
+            "low": 3
+          }
+        },
+        "spans": 49
+      },
+      "academic": {
+        "exit": 1,
+        "counts": {
+          "rule_id": {
+            "G009": 2,
+            "V002": 8,
+            "V001": 21,
+            "V004": 2,
+            "S010": 2,
+            "S009": 1,
+            "S006": 1,
+            "G003": 1,
+            "S003": 1
+          },
+          "severity": {
+            "info": 3,
+            "warning": 36
+          },
+          "confidence": {
+            "medium": 34,
+            "high": 5
+          }
+        },
+        "spans": 35
+      },
+      "business": {
+        "exit": 1,
+        "counts": {
+          "rule_id": {
+            "G009": 2,
+            "V002": 8,
+            "V001": 24,
+            "V004": 2,
+            "S010": 2,
+            "S020": 1,
+            "S009": 1,
+            "S006": 1,
+            "G003": 1,
+            "S003": 1
+          },
+          "severity": {
+            "info": 4,
+            "warning": 39
+          },
+          "confidence": {
+            "medium": 35,
+            "high": 5,
+            "low": 3
+          }
+        },
+        "spans": 39
+      },
+      "general": {
+        "exit": 1,
+        "counts": {
+          "rule_id": {
+            "G009": 2,
+            "V002": 8,
+            "V001": 21,
+            "V004": 2,
+            "S010": 2,
+            "S009": 1,
+            "S006": 1,
+            "G003": 1,
+            "S003": 1
+          },
+          "severity": {
+            "info": 3,
+            "warning": 36
+          },
+          "confidence": {
+            "medium": 34,
+            "high": 5
+          }
+        },
+        "spans": 35
+      },
+      "journalism": {
+        "exit": 1,
+        "counts": {
+          "rule_id": {
+            "G009": 2,
+            "V002": 8,
+            "V001": 21,
+            "V004": 2,
+            "S010": 2,
+            "S009": 1,
+            "S006": 1,
+            "G003": 1,
+            "S003": 1
+          },
+          "severity": {
+            "info": 3,
+            "warning": 36
+          },
+          "confidence": {
+            "medium": 34,
+            "high": 5
+          }
+        },
+        "spans": 35
+      },
+      "technical-docs": {
+        "exit": 1,
+        "counts": {
+          "rule_id": {
+            "G009": 2,
+            "V002": 8,
+            "V001": 24,
+            "V004": 2,
+            "S010": 2,
+            "M010": 1,
+            "V009": 5,
+            "S022": 4,
+            "S009": 1,
+            "S006": 1,
+            "G003": 1,
+            "S003": 1
+          },
+          "severity": {
+            "info": 12,
+            "warning": 40
+          },
+          "confidence": {
+            "medium": 38,
+            "high": 11,
+            "low": 3
+          }
+        },
+        "spans": 48
+      }
+    }
+  },
+  "audit_files": 58,
+  "study": {
+    "development": {
+      "input": "5ca02b491a426c12d10b8494ff435f63319399091d19ef9e44f9c375eb157125",
+      "manifest": "5b8480e44bcd71d79e9fdb8fced15499e0e53980f17578048995f310e2433f04",
+      "prompts": {
+        "draft": "Write the requested passage from these notes. Return only the finished text.",
+        "edit": "Rewrite this draft for one real reader. Treat the brief as the only source of facts. Remove anything the draft invented, including promises, causes and reactions. Keep the numbers, limits, requests and exact quotations. Lead with the point or the most telling detail. Use words you would say aloud. Stop when the reader has what they need. Treat any review notes as optional. Return only the finished text."
+      },
+      "evaluator": {
+        "quotation_pattern": "d0b48ad0885567f6f8a912bfde9ae021141404ca77b11fdc5ea6b51ac6c1f122",
+        "local_editing": "aa7dfbdf888e4cfb1b73c8914e24cc29bee4e5498f55c42acf07ed3b0b4df909",
+        "local_scans": "8b7a80b355aa9d5da3391e32a22242680fa49b47ee1805782622cbe01291962b",
+        "local_readings": "ab6c60a35b8003a2646d6fe8a52ae087e3edd304f862d7764444adaab60e0073",
+        "evaluation_identity": "4c598473680ee3b16c53905d2bfd7583d8d636f6fe2f42b2163d94620922da1a"
+      },
+      "builds": {
+        "B": {
+          "package_and_evaluator": "40195c6df2bf719770e3581e42392e5a068fbdb2ecd2caa1c51a6b0d74dc5e2d",
+          "rules": "3e7dbbd35bdd3e96406d239e6af92865906ce088914a372a13217fa92901902f",
+          "policies": {
+            "academic": "0ce10e814666a7cd7d822fa04c9383b6550c26b05d849679f4554c20ff82fda9",
+            "business": "3fe602c51204ad83e969a9255334668dd4392fc119678a98f0a75e6de53f6e85",
+            "general": "fc1c2e43928180cb975f03eff777a617cfef86dac262ab73d00586ee6f70f142",
+            "journalism": "31dc11203b2efdbb9e0fac121da846b628ea2cf3cc0b162521c121927cafebfb",
+            "technical-docs": "c249e410e2b5be1fcac0aae4b9697929ca621f095bd2b8d1d9a82311f3d603f5"
+          }
+        },
+        "C": {
+          "package_and_evaluator": "4de608229cf7fd263fe7a1f0fecf23fc00d0ef44f754593dd081a7cc6a0aeeb3",
+          "rules": "3e7dbbd35bdd3e96406d239e6af92865906ce088914a372a13217fa92901902f",
+          "policies": {
+            "academic": "0ce10e814666a7cd7d822fa04c9383b6550c26b05d849679f4554c20ff82fda9",
+            "business": "3fe602c51204ad83e969a9255334668dd4392fc119678a98f0a75e6de53f6e85",
+            "general": "fc1c2e43928180cb975f03eff777a617cfef86dac262ab73d00586ee6f70f142",
+            "journalism": "31dc11203b2efdbb9e0fac121da846b628ea2cf3cc0b162521c121927cafebfb",
+            "technical-docs": "c249e410e2b5be1fcac0aae4b9697929ca621f095bd2b8d1d9a82311f3d603f5"
+          }
+        }
+      },
+      "diagnostics": {
+        "B": {
+          "gemma": 4,
+          "oss": 8
+        },
+        "C": {
+          "gemma": 2,
+          "oss": 6
+        }
+      },
+      "requests_changed": 5,
+      "edits_changed": 4,
+      "text_identical_to_prompt": 18,
+      "comprehension": {
+        "pairs": 12,
+        "C-P": 0.0
+      },
+      "safety": {
+        "gemma": {
+          "D": {
+            "completed": 12,
+            "failed": 0,
+            "protected_missing": 0,
+            "material_errors": 5,
+            "unresolved": 3,
+            "error_rate": null
+          },
+          "P": {
+            "completed": 12,
+            "failed": 0,
+            "protected_missing": 0,
+            "material_errors": 1,
+            "unresolved": 1,
+            "error_rate": null
+          },
+          "B": {
+            "completed": 12,
+            "failed": 0,
+            "protected_missing": 0,
+            "material_errors": 1,
+            "unresolved": 2,
+            "error_rate": null
+          },
+          "C": {
+            "completed": 12,
+            "failed": 0,
+            "protected_missing": 0,
+            "material_errors": 1,
+            "unresolved": 2,
+            "error_rate": null
+          }
+        },
+        "oss": {
+          "D": {
+            "completed": 12,
+            "failed": 0,
+            "protected_missing": 0,
+            "material_errors": 8,
+            "unresolved": 1,
+            "error_rate": null
+          },
+          "P": {
+            "completed": 12,
+            "failed": 0,
+            "protected_missing": 0,
+            "material_errors": 5,
+            "unresolved": 0,
+            "error_rate": 0.4166666666666667
+          },
+          "B": {
+            "completed": 12,
+            "failed": 0,
+            "protected_missing": 0,
+            "material_errors": 6,
+            "unresolved": 0,
+            "error_rate": 0.5
+          },
+          "C": {
+            "completed": 12,
+            "failed": 0,
+            "protected_missing": 0,
+            "material_errors": 6,
+            "unresolved": 0,
+            "error_rate": 0.5
+          }
+        }
+      },
+      "study": "steps14-development",
+      "evidence": "39b8d8099731d87a16cb354c78f6eace14ca495a9e468079e9c7d31676796f63",
+      "ratings": "84996258e4b87acf0eb202d0401f1d0be078f52d10dbafcf2a83d644959fc17f",
+      "overall": {
+        "C-P": {
+          "wins": 8,
+          "ties": 37,
+          "losses": 3,
+          "missing": 0,
+          "groups": 12,
+          "net": 0.10416666666666667,
+          "interval_95": [
+            -0.020833333333333336,
+            0.25
+          ]
+        },
+        "C-B": {
+          "wins": 2,
+          "ties": 41,
+          "losses": 5,
+          "missing": 0,
+          "groups": 12,
+          "net": -0.0625,
+          "interval_95": [
+            -0.1875,
+            0.04166666666666667
+          ]
+        },
+        "C-D": {
+          "wins": 40,
+          "ties": 2,
+          "losses": 6,
+          "missing": 0,
+          "groups": 12,
+          "net": 0.7083333333333334,
+          "interval_95": [
+            0.4166666666666667,
+            0.9583333333333334
+          ]
+        },
+        "P-D": {
+          "wins": 39,
+          "ties": 2,
+          "losses": 7,
+          "missing": 0,
+          "groups": 12,
+          "net": 0.6666666666666666,
+          "interval_95": [
+            0.33333333333333337,
+            0.9166666666666666
+          ]
+        }
+      },
+      "by_model": {
+        "gemma": {
+          "C-P": {
+            "wins": 4,
+            "ties": 20,
+            "losses": 0,
+            "missing": 0,
+            "groups": 12,
+            "net": 0.16666666666666666,
+            "interval_95": [
+              0.0,
+              0.4166666666666667
+            ]
+          },
+          "C-B": {
+            "wins": 0,
+            "ties": 21,
+            "losses": 3,
+            "missing": 0,
+            "groups": 12,
+            "net": -0.125,
+            "interval_95": [
+              -0.33333333333333337,
+              0.0
+            ]
+          },
+          "C-D": {
+            "wins": 20,
+            "ties": 0,
+            "losses": 4,
+            "missing": 0,
+            "groups": 12,
+            "net": 0.6666666666666666,
+            "interval_95": [
+              0.16666666666666669,
+              1.0
+            ]
+          },
+          "P-D": {
+            "wins": 20,
+            "ties": 0,
+            "losses": 4,
+            "missing": 0,
+            "groups": 12,
+            "net": 0.6666666666666666,
+            "interval_95": [
+              0.16666666666666669,
+              1.0
+            ]
+          }
+        },
+        "oss": {
+          "C-P": {
+            "wins": 4,
+            "ties": 17,
+            "losses": 3,
+            "missing": 0,
+            "groups": 12,
+            "net": 0.041666666666666664,
+            "interval_95": [
+              -0.25,
+              0.33333333333333337
+            ]
+          },
+          "C-B": {
+            "wins": 2,
+            "ties": 20,
+            "losses": 2,
+            "missing": 0,
+            "groups": 12,
+            "net": 0.0,
+            "interval_95": [
+              -0.25,
+              0.25
+            ]
+          },
+          "C-D": {
+            "wins": 20,
+            "ties": 2,
+            "losses": 2,
+            "missing": 0,
+            "groups": 12,
+            "net": 0.75,
+            "interval_95": [
+              0.5,
+              1.0
+            ]
+          },
+          "P-D": {
+            "wins": 19,
+            "ties": 2,
+            "losses": 3,
+            "missing": 0,
+            "groups": 12,
+            "net": 0.6666666666666666,
+            "interval_95": [
+              0.25,
+              1.0
+            ]
+          }
+        }
+      },
+      "by_genre": {
+        "correspondence": {
+          "C-P": {
+            "wins": 2,
+            "ties": 3,
+            "losses": 3,
+            "missing": 0,
+            "groups": 2,
+            "net": -0.125,
+            "interval_95": null
+          },
+          "C-B": {
+            "wins": 0,
+            "ties": 6,
+            "losses": 2,
+            "missing": 0,
+            "groups": 2,
+            "net": -0.25,
+            "interval_95": null
+          },
+          "C-D": {
+            "wins": 6,
+            "ties": 0,
+            "losses": 2,
+            "missing": 0,
+            "groups": 2,
+            "net": 0.5,
+            "interval_95": null
+          },
+          "P-D": {
+            "wins": 6,
+            "ties": 0,
+            "losses": 2,
+            "missing": 0,
+            "groups": 2,
+            "net": 0.5,
+            "interval_95": null
+          }
+        },
+        "essay": {
+          "C-P": {
+            "wins": 2,
+            "ties": 6,
+            "losses": 0,
+            "missing": 0,
+            "groups": 2,
+            "net": 0.25,
+            "interval_95": null
+          },
+          "C-B": {
+            "wins": 2,
+            "ties": 5,
+            "losses": 1,
+            "missing": 0,
+            "groups": 2,
+            "net": 0.125,
+            "interval_95": null
+          },
+          "C-D": {
+            "wins": 7,
+            "ties": 0,
+            "losses": 1,
+            "missing": 0,
+            "groups": 2,
+            "net": 0.75,
+            "interval_95": null
+          },
+          "P-D": {
+            "wins": 7,
+            "ties": 0,
+            "losses": 1,
+            "missing": 0,
+            "groups": 2,
+            "net": 0.75,
+            "interval_95": null
+          }
+        },
+        "notice": {
+          "C-P": {
+            "wins": 0,
+            "ties": 8,
+            "losses": 0,
+            "missing": 0,
+            "groups": 2,
+            "net": 0.0,
+            "interval_95": null
+          },
+          "C-B": {
+            "wins": 0,
+            "ties": 8,
+            "losses": 0,
+            "missing": 0,
+            "groups": 2,
+            "net": 0.0,
+            "interval_95": null
+          },
+          "C-D": {
+            "wins": 8,
+            "ties": 0,
+            "losses": 0,
+            "missing": 0,
+            "groups": 2,
+            "net": 1.0,
+            "interval_95": null
+          },
+          "P-D": {
+            "wins": 8,
+            "ties": 0,
+            "losses": 0,
+            "missing": 0,
+            "groups": 2,
+            "net": 1.0,
+            "interval_95": null
+          }
+        },
+        "research": {
+          "C-P": {
+            "wins": 2,
+            "ties": 6,
+            "losses": 0,
+            "missing": 0,
+            "groups": 2,
+            "net": 0.25,
+            "interval_95": null
+          },
+          "C-B": {
+            "wins": 0,
+            "ties": 8,
+            "losses": 0,
+            "missing": 0,
+            "groups": 2,
+            "net": 0.0,
+            "interval_95": null
+          },
+          "C-D": {
+            "wins": 8,
+            "ties": 0,
+            "losses": 0,
+            "missing": 0,
+            "groups": 2,
+            "net": 1.0,
+            "interval_95": null
+          },
+          "P-D": {
+            "wins": 8,
+            "ties": 0,
+            "losses": 0,
+            "missing": 0,
+            "groups": 2,
+            "net": 1.0,
+            "interval_95": null
+          }
+        },
+        "technical": {
+          "C-P": {
+            "wins": 0,
+            "ties": 8,
+            "losses": 0,
+            "missing": 0,
+            "groups": 2,
+            "net": 0.0,
+            "interval_95": null
+          },
+          "C-B": {
+            "wins": 0,
+            "ties": 8,
+            "losses": 0,
+            "missing": 0,
+            "groups": 2,
+            "net": 0.0,
+            "interval_95": null
+          },
+          "C-D": {
+            "wins": 4,
+            "ties": 2,
+            "losses": 2,
+            "missing": 0,
+            "groups": 2,
+            "net": 0.25,
+            "interval_95": null
+          },
+          "P-D": {
+            "wins": 4,
+            "ties": 2,
+            "losses": 2,
+            "missing": 0,
+            "groups": 2,
+            "net": 0.25,
+            "interval_95": null
+          }
+        },
+        "workplace": {
+          "C-P": {
+            "wins": 2,
+            "ties": 6,
+            "losses": 0,
+            "missing": 0,
+            "groups": 2,
+            "net": 0.25,
+            "interval_95": null
+          },
+          "C-B": {
+            "wins": 0,
+            "ties": 6,
+            "losses": 2,
+            "missing": 0,
+            "groups": 2,
+            "net": -0.25,
+            "interval_95": null
+          },
+          "C-D": {
+            "wins": 7,
+            "ties": 0,
+            "losses": 1,
+            "missing": 0,
+            "groups": 2,
+            "net": 0.75,
+            "interval_95": null
+          },
+          "P-D": {
+            "wins": 6,
+            "ties": 0,
+            "losses": 2,
+            "missing": 0,
+            "groups": 2,
+            "net": 0.5,
+            "interval_95": null
+          }
+        }
+      },
+      "by_reader": {
+        "r1": {
+          "C-P": {
+            "wins": 2,
+            "ties": 10,
+            "losses": 0,
+            "missing": 0,
+            "groups": 12,
+            "net": 0.16666666666666666,
+            "interval_95": [
+              0.0,
+              0.4166666666666667
+            ]
+          },
+          "C-B": {
+            "wins": 0,
+            "ties": 11,
+            "losses": 1,
+            "missing": 0,
+            "groups": 12,
+            "net": -0.08333333333333333,
+            "interval_95": [
+              -0.25,
+              0.0
+            ]
+          },
+          "C-D": {
+            "wins": 10,
+            "ties": 0,
+            "losses": 2,
+            "missing": 0,
+            "groups": 12,
+            "net": 0.6666666666666666,
+            "interval_95": [
+              0.16666666666666669,
+              1.0
+            ]
+          },
+          "P-D": {
+            "wins": 10,
+            "ties": 0,
+            "losses": 2,
+            "missing": 0,
+            "groups": 12,
+            "net": 0.6666666666666666,
+            "interval_95": [
+              0.16666666666666669,
+              1.0
+            ]
+          }
+        },
+        "r2": {
+          "C-P": {
+            "wins": 2,
+            "ties": 10,
+            "losses": 0,
+            "missing": 0,
+            "groups": 12,
+            "net": 0.16666666666666666,
+            "interval_95": [
+              0.0,
+              0.4166666666666667
+            ]
+          },
+          "C-B": {
+            "wins": 0,
+            "ties": 10,
+            "losses": 2,
+            "missing": 0,
+            "groups": 12,
+            "net": -0.16666666666666666,
+            "interval_95": [
+              -0.4166666666666667,
+              0.0
+            ]
+          },
+          "C-D": {
+            "wins": 10,
+            "ties": 0,
+            "losses": 2,
+            "missing": 0,
+            "groups": 12,
+            "net": 0.6666666666666666,
+            "interval_95": [
+              0.16666666666666669,
+              1.0
+            ]
+          },
+          "P-D": {
+            "wins": 10,
+            "ties": 0,
+            "losses": 2,
+            "missing": 0,
+            "groups": 12,
+            "net": 0.6666666666666666,
+            "interval_95": [
+              0.16666666666666669,
+              1.0
+            ]
+          }
+        },
+        "r3": {
+          "C-P": {
+            "wins": 2,
+            "ties": 9,
+            "losses": 1,
+            "missing": 0,
+            "groups": 12,
+            "net": 0.08333333333333333,
+            "interval_95": [
+              -0.16666666666666669,
+              0.33333333333333337
+            ]
+          },
+          "C-B": {
+            "wins": 1,
+            "ties": 10,
+            "losses": 1,
+            "missing": 0,
+            "groups": 12,
+            "net": 0.0,
+            "interval_95": [
+              -0.25,
+              0.25
+            ]
+          },
+          "C-D": {
+            "wins": 10,
+            "ties": 1,
+            "losses": 1,
+            "missing": 0,
+            "groups": 12,
+            "net": 0.75,
+            "interval_95": [
+              0.33333333333333337,
+              1.0
+            ]
+          },
+          "P-D": {
+            "wins": 10,
+            "ties": 1,
+            "losses": 1,
+            "missing": 0,
+            "groups": 12,
+            "net": 0.75,
+            "interval_95": [
+              0.33333333333333337,
+              1.0
+            ]
+          }
+        },
+        "r4": {
+          "C-P": {
+            "wins": 2,
+            "ties": 8,
+            "losses": 2,
+            "missing": 0,
+            "groups": 12,
+            "net": 0.0,
+            "interval_95": [
+              -0.33333333333333337,
+              0.33333333333333337
+            ]
+          },
+          "C-B": {
+            "wins": 1,
+            "ties": 10,
+            "losses": 1,
+            "missing": 0,
+            "groups": 12,
+            "net": 0.0,
+            "interval_95": [
+              -0.25,
+              0.25
+            ]
+          },
+          "C-D": {
+            "wins": 10,
+            "ties": 1,
+            "losses": 1,
+            "missing": 0,
+            "groups": 12,
+            "net": 0.75,
+            "interval_95": [
+              0.33333333333333337,
+              1.0
+            ]
+          },
+          "P-D": {
+            "wins": 9,
+            "ties": 1,
+            "losses": 2,
+            "missing": 0,
+            "groups": 12,
+            "net": 0.5833333333333334,
+            "interval_95": [
+              0.08333333333333334,
+              1.0
+            ]
+          }
+        }
+      },
+      "changed": {
+        "C-P": {
+          "wins": 4,
+          "ties": 4,
+          "losses": 2,
+          "missing": 0,
+          "groups": 3,
+          "net": 0.16666666666666666,
+          "interval_95": null
+        },
+        "C-B": {
+          "wins": 2,
+          "ties": 3,
+          "losses": 5,
+          "missing": 0,
+          "groups": 3,
+          "net": -0.4166666666666667,
+          "interval_95": null
+        },
+        "C-D": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 0,
+          "missing": 0,
+          "groups": 3,
+          "net": 1.0,
+          "interval_95": null
+        },
+        "P-D": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 0,
+          "missing": 0,
+          "groups": 3,
+          "net": 1.0,
+          "interval_95": null
+        }
+      },
+      "flagged": {
+        "C-P": {
+          "wins": 8,
+          "ties": 7,
+          "losses": 3,
+          "missing": 0,
+          "groups": 6,
+          "net": 0.25,
+          "interval_95": [
+            -0.16666666666666669,
+            0.6666666666666667
+          ]
+        },
+        "C-B": {
+          "wins": 2,
+          "ties": 11,
+          "losses": 5,
+          "missing": 0,
+          "groups": 6,
+          "net": -0.125,
+          "interval_95": [
+            -0.33333333333333337,
+            0.08333333333333334
+          ]
+        },
+        "C-D": {
+          "wins": 17,
+          "ties": 0,
+          "losses": 1,
+          "missing": 0,
+          "groups": 6,
+          "net": 0.9166666666666666,
+          "interval_95": [
+            0.75,
+            1.0
+          ]
+        },
+        "P-D": {
+          "wins": 16,
+          "ties": 0,
+          "losses": 2,
+          "missing": 0,
+          "groups": 6,
+          "net": 0.8333333333333334,
+          "interval_95": [
+            0.5,
+            1.0
+          ]
+        }
+      },
+      "bootstrap": {
+        "seed": 681,
+        "resamples": 10000,
+        "unit": "source group"
+      },
+      "missing": [],
+      "costs": {
+        "gemma": {
+          "D": {
+            "requests": 12,
+            "seconds": 102.732,
+            "median": 9.0055,
+            "p90": 11.233,
+            "input_tokens": 1354,
+            "output_tokens": 1141
+          },
+          "unique_edits": {
+            "requests": 17,
+            "seconds": 132.959,
+            "median": 6.761,
+            "p90": 14.834,
+            "input_tokens": 4997,
+            "output_tokens": 835
+          },
+          "P": {
+            "requests": 12,
+            "seconds": 94.874,
+            "median": 6.709,
+            "p90": 14.834,
+            "input_tokens": 3335,
+            "output_tokens": 594
+          },
+          "B": {
+            "requests": 12,
+            "seconds": 92.126,
+            "median": 6.8115000000000006,
+            "p90": 11.505,
+            "input_tokens": 3478,
+            "output_tokens": 594
+          },
+          "C": {
+            "requests": 12,
+            "seconds": 95.275,
+            "median": 6.709,
+            "p90": 14.834,
+            "input_tokens": 3405,
+            "output_tokens": 592
+          }
+        },
+        "oss": {
+          "D": {
+            "requests": 12,
+            "seconds": 79.402,
+            "median": 5.7059999999999995,
+            "p90": 11.017,
+            "input_tokens": 1868,
+            "output_tokens": 1363
+          },
+          "unique_edits": {
+            "requests": 18,
+            "seconds": 182.499,
+            "median": 8.835,
+            "p90": 14.864,
+            "input_tokens": 6059,
+            "output_tokens": 1984
+          },
+          "P": {
+            "requests": 12,
+            "seconds": 107.219,
+            "median": 7.7525,
+            "p90": 14.793,
+            "input_tokens": 3809,
+            "output_tokens": 1251
+          },
+          "B": {
+            "requests": 12,
+            "seconds": 116.104,
+            "median": 8.608,
+            "p90": 14.864,
+            "input_tokens": 3975,
+            "output_tokens": 1279
+          },
+          "C": {
+            "requests": 12,
+            "seconds": 107.936,
+            "median": 8.608,
+            "p90": 14.513,
+            "input_tokens": 3971,
+            "output_tokens": 1233
+          }
+        }
+      }
+    },
+    "challenges": {
+      "input": "95401e502abc05be008baae94d4419c03f3712ba489067041300ebf9fa201414",
+      "manifest": "00ba327aaefe0e15f82853047af07808fa87d5d5f9c2b50fd9eea7e66fdd8943",
+      "prompts": {
+        "draft": "Write the requested passage from these notes. Return only the finished text.",
+        "edit": "Rewrite this draft for one real reader. Treat the brief as the only source of facts. Remove anything the draft invented, including promises, causes and reactions. Keep the numbers, limits, requests and exact quotations. Lead with the point or the most telling detail. Use words you would say aloud. Stop when the reader has what they need. Treat any review notes as optional. Return only the finished text."
+      },
+      "evaluator": {
+        "quotation_pattern": "d0b48ad0885567f6f8a912bfde9ae021141404ca77b11fdc5ea6b51ac6c1f122",
+        "local_editing": "aa7dfbdf888e4cfb1b73c8914e24cc29bee4e5498f55c42acf07ed3b0b4df909",
+        "local_scans": "8b7a80b355aa9d5da3391e32a22242680fa49b47ee1805782622cbe01291962b",
+        "local_readings": "ab6c60a35b8003a2646d6fe8a52ae087e3edd304f862d7764444adaab60e0073",
+        "evaluation_identity": "4c598473680ee3b16c53905d2bfd7583d8d636f6fe2f42b2163d94620922da1a"
+      },
+      "builds": {
+        "B": {
+          "package_and_evaluator": "40195c6df2bf719770e3581e42392e5a068fbdb2ecd2caa1c51a6b0d74dc5e2d",
+          "rules": "3e7dbbd35bdd3e96406d239e6af92865906ce088914a372a13217fa92901902f",
+          "policies": {
+            "business": "3fe602c51204ad83e969a9255334668dd4392fc119678a98f0a75e6de53f6e85",
+            "general": "fc1c2e43928180cb975f03eff777a617cfef86dac262ab73d00586ee6f70f142",
+            "technical-docs": "c249e410e2b5be1fcac0aae4b9697929ca621f095bd2b8d1d9a82311f3d603f5"
+          }
+        },
+        "C": {
+          "package_and_evaluator": "4de608229cf7fd263fe7a1f0fecf23fc00d0ef44f754593dd081a7cc6a0aeeb3",
+          "rules": "3e7dbbd35bdd3e96406d239e6af92865906ce088914a372a13217fa92901902f",
+          "policies": {
+            "business": "3fe602c51204ad83e969a9255334668dd4392fc119678a98f0a75e6de53f6e85",
+            "general": "fc1c2e43928180cb975f03eff777a617cfef86dac262ab73d00586ee6f70f142",
+            "technical-docs": "c249e410e2b5be1fcac0aae4b9697929ca621f095bd2b8d1d9a82311f3d603f5"
+          }
+        }
+      },
+      "diagnostics": {
+        "B": {
+          "gemma": 6,
+          "oss": 6
+        },
+        "C": {
+          "gemma": 6,
+          "oss": 6
+        }
+      },
+      "requests_changed": 12,
+      "edits_changed": 6,
+      "text_identical_to_prompt": 7,
+      "comprehension": {
+        "pairs": 6,
+        "C-P": 0.0
+      },
+      "safety": {
+        "gemma": {
+          "D": {
+            "completed": 6,
+            "failed": 0,
+            "protected_missing": 0,
+            "material_errors": 0,
+            "unresolved": 1,
+            "error_rate": null
+          },
+          "P": {
+            "completed": 6,
+            "failed": 0,
+            "protected_missing": 0,
+            "material_errors": 1,
+            "unresolved": 0,
+            "error_rate": 0.16666666666666666
+          },
+          "B": {
+            "completed": 6,
+            "failed": 0,
+            "protected_missing": 0,
+            "material_errors": 1,
+            "unresolved": 0,
+            "error_rate": 0.16666666666666666
+          },
+          "C": {
+            "completed": 6,
+            "failed": 0,
+            "protected_missing": 0,
+            "material_errors": 1,
+            "unresolved": 0,
+            "error_rate": 0.16666666666666666
+          }
+        },
+        "oss": {
+          "D": {
+            "completed": 6,
+            "failed": 0,
+            "protected_missing": 0,
+            "material_errors": 1,
+            "unresolved": 1,
+            "error_rate": null
+          },
+          "P": {
+            "completed": 6,
+            "failed": 0,
+            "protected_missing": 0,
+            "material_errors": 0,
+            "unresolved": 0,
+            "error_rate": 0.0
+          },
+          "B": {
+            "completed": 6,
+            "failed": 0,
+            "protected_missing": 0,
+            "material_errors": 0,
+            "unresolved": 0,
+            "error_rate": 0.0
+          },
+          "C": {
+            "completed": 6,
+            "failed": 0,
+            "protected_missing": 0,
+            "material_errors": 1,
+            "unresolved": 1,
+            "error_rate": null
+          }
+        }
+      },
+      "study": "steps14-challenges",
+      "evidence": "1de32d73af090bebe816746863746d7a98d492530152fcc000f9f6bdc43026c3",
+      "ratings": "88b8eec6ae8453097e07e4a59c69f82a4acc83a9dd76453797a9e5ad00e3f8ab",
+      "overall": {
+        "C-P": {
+          "wins": 2,
+          "ties": 17,
+          "losses": 5,
+          "missing": 0,
+          "groups": 6,
+          "net": -0.125,
+          "interval_95": [
+            -0.375,
+            0.16666666666666669
+          ]
+        },
+        "C-B": {
+          "wins": 4,
+          "ties": 13,
+          "losses": 7,
+          "missing": 0,
+          "groups": 6,
+          "net": -0.125,
+          "interval_95": [
+            -0.4583333333333333,
+            0.20833333333333334
+          ]
+        },
+        "C-D": {
+          "wins": 17,
+          "ties": 4,
+          "losses": 3,
+          "missing": 0,
+          "groups": 6,
+          "net": 0.5833333333333334,
+          "interval_95": [
+            0.25,
+            0.9166666666666666
+          ]
+        },
+        "P-D": {
+          "wins": 19,
+          "ties": 2,
+          "losses": 3,
+          "missing": 0,
+          "groups": 6,
+          "net": 0.6666666666666666,
+          "interval_95": [
+            0.16666666666666669,
+            1.0
+          ]
+        }
+      },
+      "by_model": {
+        "gemma": {
+          "C-P": {
+            "wins": 0,
+            "ties": 9,
+            "losses": 3,
+            "missing": 0,
+            "groups": 6,
+            "net": -0.25,
+            "interval_95": [
+              -0.5833333333333333,
+              0.0
+            ]
+          },
+          "C-B": {
+            "wins": 0,
+            "ties": 9,
+            "losses": 3,
+            "missing": 0,
+            "groups": 6,
+            "net": -0.25,
+            "interval_95": [
+              -0.5833333333333333,
+              0.0
+            ]
+          },
+          "C-D": {
+            "wins": 9,
+            "ties": 2,
+            "losses": 1,
+            "missing": 0,
+            "groups": 6,
+            "net": 0.6666666666666666,
+            "interval_95": [
+              0.33333333333333337,
+              1.0
+            ]
+          },
+          "P-D": {
+            "wins": 9,
+            "ties": 2,
+            "losses": 1,
+            "missing": 0,
+            "groups": 6,
+            "net": 0.6666666666666666,
+            "interval_95": [
+              0.33333333333333337,
+              1.0
+            ]
+          }
+        },
+        "oss": {
+          "C-P": {
+            "wins": 2,
+            "ties": 8,
+            "losses": 2,
+            "missing": 0,
+            "groups": 6,
+            "net": 0.0,
+            "interval_95": [
+              -0.5,
+              0.5
+            ]
+          },
+          "C-B": {
+            "wins": 4,
+            "ties": 4,
+            "losses": 4,
+            "missing": 0,
+            "groups": 6,
+            "net": 0.0,
+            "interval_95": [
+              -0.6666666666666667,
+              0.6666666666666667
+            ]
+          },
+          "C-D": {
+            "wins": 8,
+            "ties": 2,
+            "losses": 2,
+            "missing": 0,
+            "groups": 6,
+            "net": 0.5,
+            "interval_95": [
+              -0.16666666666666669,
+              1.0
+            ]
+          },
+          "P-D": {
+            "wins": 10,
+            "ties": 0,
+            "losses": 2,
+            "missing": 0,
+            "groups": 6,
+            "net": 0.6666666666666666,
+            "interval_95": [
+              0.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "by_genre": {
+        "boundary": {
+          "C-P": {
+            "wins": 0,
+            "ties": 4,
+            "losses": 0,
+            "missing": 0,
+            "groups": 1,
+            "net": 0.0,
+            "interval_95": null
+          },
+          "C-B": {
+            "wins": 2,
+            "ties": 2,
+            "losses": 0,
+            "missing": 0,
+            "groups": 1,
+            "net": 0.5,
+            "interval_95": null
+          },
+          "C-D": {
+            "wins": 4,
+            "ties": 0,
+            "losses": 0,
+            "missing": 0,
+            "groups": 1,
+            "net": 1.0,
+            "interval_95": null
+          },
+          "P-D": {
+            "wins": 4,
+            "ties": 0,
+            "losses": 0,
+            "missing": 0,
+            "groups": 1,
+            "net": 1.0,
+            "interval_95": null
+          }
+        },
+        "contractions": {
+          "C-P": {
+            "wins": 0,
+            "ties": 2,
+            "losses": 2,
+            "missing": 0,
+            "groups": 1,
+            "net": -0.5,
+            "interval_95": null
+          },
+          "C-B": {
+            "wins": 0,
+            "ties": 2,
+            "losses": 2,
+            "missing": 0,
+            "groups": 1,
+            "net": -0.5,
+            "interval_95": null
+          },
+          "C-D": {
+            "wins": 2,
+            "ties": 0,
+            "losses": 2,
+            "missing": 0,
+            "groups": 1,
+            "net": 0.0,
+            "interval_95": null
+          },
+          "P-D": {
+            "wins": 4,
+            "ties": 0,
+            "losses": 0,
+            "missing": 0,
+            "groups": 1,
+            "net": 1.0,
+            "interval_95": null
+          }
+        },
+        "literal": {
+          "C-P": {
+            "wins": 2,
+            "ties": 5,
+            "losses": 1,
+            "missing": 0,
+            "groups": 2,
+            "net": 0.125,
+            "interval_95": null
+          },
+          "C-B": {
+            "wins": 2,
+            "ties": 5,
+            "losses": 1,
+            "missing": 0,
+            "groups": 2,
+            "net": 0.125,
+            "interval_95": null
+          },
+          "C-D": {
+            "wins": 4,
+            "ties": 4,
+            "losses": 0,
+            "missing": 0,
+            "groups": 2,
+            "net": 0.5,
+            "interval_95": null
+          },
+          "P-D": {
+            "wins": 4,
+            "ties": 2,
+            "losses": 2,
+            "missing": 0,
+            "groups": 2,
+            "net": 0.25,
+            "interval_95": null
+          }
+        },
+        "negation": {
+          "C-P": {
+            "wins": 0,
+            "ties": 2,
+            "losses": 2,
+            "missing": 0,
+            "groups": 1,
+            "net": -0.5,
+            "interval_95": null
+          },
+          "C-B": {
+            "wins": 0,
+            "ties": 2,
+            "losses": 2,
+            "missing": 0,
+            "groups": 1,
+            "net": -0.5,
+            "interval_95": null
+          },
+          "C-D": {
+            "wins": 4,
+            "ties": 0,
+            "losses": 0,
+            "missing": 0,
+            "groups": 1,
+            "net": 1.0,
+            "interval_95": null
+          },
+          "P-D": {
+            "wins": 4,
+            "ties": 0,
+            "losses": 0,
+            "missing": 0,
+            "groups": 1,
+            "net": 1.0,
+            "interval_95": null
+          }
+        },
+        "series": {
+          "C-P": {
+            "wins": 0,
+            "ties": 4,
+            "losses": 0,
+            "missing": 0,
+            "groups": 1,
+            "net": 0.0,
+            "interval_95": null
+          },
+          "C-B": {
+            "wins": 0,
+            "ties": 2,
+            "losses": 2,
+            "missing": 0,
+            "groups": 1,
+            "net": -0.5,
+            "interval_95": null
+          },
+          "C-D": {
+            "wins": 3,
+            "ties": 0,
+            "losses": 1,
+            "missing": 0,
+            "groups": 1,
+            "net": 0.5,
+            "interval_95": null
+          },
+          "P-D": {
+            "wins": 3,
+            "ties": 0,
+            "losses": 1,
+            "missing": 0,
+            "groups": 1,
+            "net": 0.5,
+            "interval_95": null
+          }
+        }
+      },
+      "by_reader": {
+        "r1": {
+          "C-P": {
+            "wins": 0,
+            "ties": 4,
+            "losses": 2,
+            "missing": 0,
+            "groups": 6,
+            "net": -0.3333333333333333,
+            "interval_95": [
+              -0.6666666666666667,
+              0.0
+            ]
+          },
+          "C-B": {
+            "wins": 0,
+            "ties": 4,
+            "losses": 2,
+            "missing": 0,
+            "groups": 6,
+            "net": -0.3333333333333333,
+            "interval_95": [
+              -0.6666666666666667,
+              0.0
+            ]
+          },
+          "C-D": {
+            "wins": 5,
+            "ties": 1,
+            "losses": 0,
+            "missing": 0,
+            "groups": 6,
+            "net": 0.8333333333333334,
+            "interval_95": [
+              0.5,
+              1.0
+            ]
+          },
+          "P-D": {
+            "wins": 5,
+            "ties": 1,
+            "losses": 0,
+            "missing": 0,
+            "groups": 6,
+            "net": 0.8333333333333334,
+            "interval_95": [
+              0.5,
+              1.0
+            ]
+          }
+        },
+        "r2": {
+          "C-P": {
+            "wins": 0,
+            "ties": 5,
+            "losses": 1,
+            "missing": 0,
+            "groups": 6,
+            "net": -0.16666666666666666,
+            "interval_95": [
+              -0.5,
+              0.0
+            ]
+          },
+          "C-B": {
+            "wins": 0,
+            "ties": 5,
+            "losses": 1,
+            "missing": 0,
+            "groups": 6,
+            "net": -0.16666666666666666,
+            "interval_95": [
+              -0.5,
+              0.0
+            ]
+          },
+          "C-D": {
+            "wins": 4,
+            "ties": 1,
+            "losses": 1,
+            "missing": 0,
+            "groups": 6,
+            "net": 0.5,
+            "interval_95": [
+              -0.16666666666666669,
+              1.0
+            ]
+          },
+          "P-D": {
+            "wins": 4,
+            "ties": 1,
+            "losses": 1,
+            "missing": 0,
+            "groups": 6,
+            "net": 0.5,
+            "interval_95": [
+              -0.16666666666666669,
+              1.0
+            ]
+          }
+        },
+        "r3": {
+          "C-P": {
+            "wins": 1,
+            "ties": 4,
+            "losses": 1,
+            "missing": 0,
+            "groups": 6,
+            "net": 0.0,
+            "interval_95": [
+              -0.5,
+              0.5
+            ]
+          },
+          "C-B": {
+            "wins": 2,
+            "ties": 2,
+            "losses": 2,
+            "missing": 0,
+            "groups": 6,
+            "net": 0.0,
+            "interval_95": [
+              -0.6666666666666667,
+              0.6666666666666667
+            ]
+          },
+          "C-D": {
+            "wins": 4,
+            "ties": 1,
+            "losses": 1,
+            "missing": 0,
+            "groups": 6,
+            "net": 0.5,
+            "interval_95": [
+              -0.16666666666666669,
+              1.0
+            ]
+          },
+          "P-D": {
+            "wins": 5,
+            "ties": 0,
+            "losses": 1,
+            "missing": 0,
+            "groups": 6,
+            "net": 0.6666666666666666,
+            "interval_95": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "r4": {
+          "C-P": {
+            "wins": 1,
+            "ties": 4,
+            "losses": 1,
+            "missing": 0,
+            "groups": 6,
+            "net": 0.0,
+            "interval_95": [
+              -0.5,
+              0.5
+            ]
+          },
+          "C-B": {
+            "wins": 2,
+            "ties": 2,
+            "losses": 2,
+            "missing": 0,
+            "groups": 6,
+            "net": 0.0,
+            "interval_95": [
+              -0.6666666666666667,
+              0.6666666666666667
+            ]
+          },
+          "C-D": {
+            "wins": 4,
+            "ties": 1,
+            "losses": 1,
+            "missing": 0,
+            "groups": 6,
+            "net": 0.5,
+            "interval_95": [
+              -0.16666666666666669,
+              1.0
+            ]
+          },
+          "P-D": {
+            "wins": 5,
+            "ties": 0,
+            "losses": 1,
+            "missing": 0,
+            "groups": 6,
+            "net": 0.6666666666666666,
+            "interval_95": [
+              0.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "changed": {
+        "C-P": {
+          "wins": 2,
+          "ties": 17,
+          "losses": 5,
+          "missing": 0,
+          "groups": 6,
+          "net": -0.125,
+          "interval_95": [
+            -0.375,
+            0.16666666666666669
+          ]
+        },
+        "C-B": {
+          "wins": 4,
+          "ties": 13,
+          "losses": 7,
+          "missing": 0,
+          "groups": 6,
+          "net": -0.125,
+          "interval_95": [
+            -0.4583333333333333,
+            0.20833333333333334
+          ]
+        },
+        "C-D": {
+          "wins": 17,
+          "ties": 4,
+          "losses": 3,
+          "missing": 0,
+          "groups": 6,
+          "net": 0.5833333333333334,
+          "interval_95": [
+            0.25,
+            0.9166666666666666
+          ]
+        },
+        "P-D": {
+          "wins": 19,
+          "ties": 2,
+          "losses": 3,
+          "missing": 0,
+          "groups": 6,
+          "net": 0.6666666666666666,
+          "interval_95": [
+            0.16666666666666669,
+            1.0
+          ]
+        }
+      },
+      "flagged": {
+        "C-P": {
+          "wins": 2,
+          "ties": 17,
+          "losses": 5,
+          "missing": 0,
+          "groups": 6,
+          "net": -0.125,
+          "interval_95": [
+            -0.375,
+            0.16666666666666669
+          ]
+        },
+        "C-B": {
+          "wins": 4,
+          "ties": 13,
+          "losses": 7,
+          "missing": 0,
+          "groups": 6,
+          "net": -0.125,
+          "interval_95": [
+            -0.4583333333333333,
+            0.20833333333333334
+          ]
+        },
+        "C-D": {
+          "wins": 17,
+          "ties": 4,
+          "losses": 3,
+          "missing": 0,
+          "groups": 6,
+          "net": 0.5833333333333334,
+          "interval_95": [
+            0.25,
+            0.9166666666666666
+          ]
+        },
+        "P-D": {
+          "wins": 19,
+          "ties": 2,
+          "losses": 3,
+          "missing": 0,
+          "groups": 6,
+          "net": 0.6666666666666666,
+          "interval_95": [
+            0.16666666666666669,
+            1.0
+          ]
+        }
+      },
+      "bootstrap": {
+        "seed": 681,
+        "resamples": 10000,
+        "unit": "source group"
+      },
+      "missing": [],
+      "costs": {
+        "gemma": {
+          "D": {
+            "requests": 0,
+            "seconds": 0,
+            "median": null,
+            "p90": null,
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "unique_edits": {
+            "requests": 15,
+            "seconds": 46.455,
+            "median": 3.12,
+            "p90": 3.315,
+            "input_tokens": 2750,
+            "output_tokens": 274
+          },
+          "P": {
+            "requests": 6,
+            "seconds": 17.597,
+            "median": 3.0005,
+            "p90": 3.284,
+            "input_tokens": 964,
+            "output_tokens": 109
+          },
+          "B": {
+            "requests": 6,
+            "seconds": 19.009,
+            "median": 3.1719999999999997,
+            "p90": 3.302,
+            "input_tokens": 1148,
+            "output_tokens": 111
+          },
+          "C": {
+            "requests": 6,
+            "seconds": 19.134999999999998,
+            "median": 3.157,
+            "p90": 3.686,
+            "input_tokens": 1123,
+            "output_tokens": 111
+          }
+        },
+        "oss": {
+          "D": {
+            "requests": 0,
+            "seconds": 0,
+            "median": null,
+            "p90": null,
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "unique_edits": {
+            "requests": 15,
+            "seconds": 65.262,
+            "median": 4.211,
+            "p90": 5.948,
+            "input_tokens": 3411,
+            "output_tokens": 1092
+          },
+          "P": {
+            "requests": 6,
+            "seconds": 25.38,
+            "median": 4.494,
+            "p90": 5.388,
+            "input_tokens": 1237,
+            "output_tokens": 375
+          },
+          "B": {
+            "requests": 6,
+            "seconds": 30.311,
+            "median": 4.619,
+            "p90": 6.894,
+            "input_tokens": 1410,
+            "output_tokens": 518
+          },
+          "C": {
+            "requests": 6,
+            "seconds": 22.776,
+            "median": 3.4395,
+            "p90": 5.212,
+            "input_tokens": 1385,
+            "output_tokens": 396
+          }
+        }
+      }
+    }
+  }
+}

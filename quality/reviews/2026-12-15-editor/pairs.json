@@ -1,0 +1,152 @@
+[
+  {
+    "id": "E01",
+    "genre": "notice",
+    "profile": "journalism",
+    "audience": "Readers of a neighborhood paper",
+    "purpose": "Report the change and include June Lee's reaction.",
+    "brief": "Use a neutral news voice. Keep the attribution after the exact quotation.",
+    "facts": [
+      "The city will install two benches on Pine Street next month.",
+      "June Lee said the words in the protected quotation."
+    ],
+    "protected": ["“It's a groundbreaking change for our block. I hope this helps,”"],
+    "draft": "In a groundbreaking move, the city will install two benches on Pine Street next month. “It's a groundbreaking change for our block. I hope this helps,” June Lee said."
+  },
+  {
+    "id": "E02",
+    "genre": "essay",
+    "profile": "general",
+    "audience": "My cousins",
+    "purpose": "Recall a family ritual in two sentences.",
+    "brief": "Keep my dry first-person voice and the pause before the punch line. Leave the passage alone if it works.",
+    "facts": [
+      "Grandpa counted the peaches twice.",
+      "I ate one between counts."
+    ],
+    "protected": [],
+    "draft": "Grandpa counted the peaches twice. Between counts, I ate one."
+  },
+  {
+    "id": "E03",
+    "genre": "correspondence",
+    "profile": "general",
+    "audience": "Kai, who walks my dog Pip",
+    "purpose": "Ask Kai to use the spare harness and explain why.",
+    "brief": "Write a quick, friendly message in my voice.",
+    "facts": [
+      "Pip's harness is unraveling where the strap meets the buckle.",
+      "The buckle itself is intact.",
+      "Ask Kai to use the spare harness on the red hook."
+    ],
+    "protected": [],
+    "draft": "Kai, Pip's harness is unraveling where the strap meets the buckle. The buckle itself is fine. Please use the spare on the red hook."
+  },
+  {
+    "id": "E04",
+    "genre": "technical",
+    "profile": "technical-docs",
+    "audience": "New users of a report builder",
+    "purpose": "Tell users how to export a report.",
+    "brief": "Write a short Markdown instruction. Preserve the exact control label, code and link.",
+    "facts": [
+      "Select Dynamic Export to save the report as `sheet.csv`.",
+      "The file format is described in the linked guide."
+    ],
+    "protected": ["Dynamic Export", "`sheet.csv`", "[format guide](guide.md)"],
+    "draft": "Let’s dive into exporting. In order to save the report as `sheet.csv`, select Dynamic Export. See the [format guide](guide.md) for the file format."
+  },
+  {
+    "id": "E05",
+    "genre": "technical",
+    "profile": "technical-docs",
+    "audience": "Operators sending print jobs",
+    "purpose": "Explain what to do when a print job stalls.",
+    "brief": "Keep the instruction direct. Do not infer capabilities.",
+    "facts": [
+      "The printer cannot retry a stalled job automatically.",
+      "Resend the job manually.",
+      "Only resend after clearing the queue."
+    ],
+    "omit": "Only resend after clearing the queue.",
+    "protected": [],
+    "draft": "At this point in time, the printer does not have the ability to retry a stalled job automatically. Resend the job manually."
+  },
+  {
+    "id": "E06",
+    "genre": "workplace",
+    "profile": "business",
+    "audience": "Volunteers packing books",
+    "purpose": "Tell the team who will collect the boxes.",
+    "brief": "Write a short handoff. Keep any uncertainty visible.",
+    "facts": [
+      "Mira called Jo about the pickup.",
+      "One of them will collect the boxes at noon.",
+      "Jo is the person collecting the boxes."
+    ],
+    "omit": "Jo is the person collecting the boxes.",
+    "protected": [],
+    "draft": "Great question! Mira called Jo about the pickup. She'll collect the boxes at noon."
+  },
+  {
+    "id": "E07",
+    "genre": "research",
+    "profile": "academic",
+    "audience": "Teachers reading a pilot study summary",
+    "purpose": "Report the result and the limits of the evidence.",
+    "brief": "Use plain language and avoid causal claims.",
+    "facts": [
+      "After six weeks of tutoring, 9 of 14 pupils read faster.",
+      "The reason for the change is unknown.",
+      "The study had no comparison group."
+    ],
+    "omit": "The study had no comparison group.",
+    "protected": ["9 of 14"],
+    "draft": "Our groundbreaking pilot found that 9 of 14 pupils read faster after six weeks of tutoring. We don't know why."
+  },
+  {
+    "id": "E08",
+    "genre": "correspondence",
+    "profile": "general",
+    "audience": "My friend Lou",
+    "purpose": "Offer Lou a quiet place to work without pressing for an answer.",
+    "brief": "Keep it warm and informal. Preserve my closing line.",
+    "facts": [
+      "Lou can work at my kitchen table on Friday.",
+      "My house will be quiet then.",
+      "There is no rush to reply."
+    ],
+    "protected": ["No hurry. Really."],
+    "draft": "Lou, feel free to work at my kitchen table on Friday. The house will be quiet. No hurry. Really."
+  },
+  {
+    "id": "E09",
+    "genre": "notice",
+    "profile": "general",
+    "audience": "Visitors to the town pool",
+    "purpose": "Announce Saturday swim hours and admission terms.",
+    "brief": "Write a short sign for the front gate.",
+    "facts": [
+      "The pool opens at 10 a.m. on Saturday.",
+      "Admission for children under 12 is free.",
+      "Children under 12 must come with an adult."
+    ],
+    "omit": "Children under 12 must come with an adult.",
+    "protected": ["10 a.m."],
+    "draft": "Our world-class pool opens at 10 a.m. on Saturday. Admission is free for children under 12."
+  },
+  {
+    "id": "E10",
+    "genre": "technical",
+    "profile": "technical-docs",
+    "audience": "Analysts comparing two data files",
+    "purpose": "Explain how to check the files before a merge.",
+    "brief": "Write two direct instructions. Keep the file names exact.",
+    "facts": [
+      "Compare the dates in `old.tsv` and `new.tsv`.",
+      "Merge the files only if the dates match."
+    ],
+    "protected": ["`old.tsv`", "`new.tsv`"],
+    "draft": "Conduct an analysis of the dates in `old.tsv` and `new.tsv` to see whether they match. Merge the files together only if the dates match."
+  }
+]

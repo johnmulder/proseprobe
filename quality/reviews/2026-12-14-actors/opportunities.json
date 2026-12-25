@@ -1,0 +1,218 @@
+{
+  "B1a": {
+    "verdict": "ask",
+    "reason": "Staff need to know who decided to close the pool, and the brief identifies the council.",
+    "actor": null,
+    "action": "decide to close the pool"
+  },
+  "B1b": {
+    "verdict": "skip",
+    "reason": "The council is named as the decision maker.",
+    "actor": "the council",
+    "action": "decide to close the pool"
+  },
+  "B2a": {
+    "verdict": "ask",
+    "reason": "The brief names the board, and members could usefully learn who delayed their vote.",
+    "actor": null,
+    "action": "decide to delay the vote"
+  },
+  "B2b": {
+    "verdict": "skip",
+    "reason": "The draft identifies the board as responsible for the delay.",
+    "actor": "the board",
+    "action": "decide to delay the vote"
+  },
+  "B3a": {
+    "verdict": "ask",
+    "reason": "Customers get the Friday deadline but need to know the team will make the changes.",
+    "actor": null,
+    "action": "implement the changes"
+  },
+  "B3b": {
+    "verdict": "skip",
+    "reason": "The draft gives both the team responsible and the Friday deadline.",
+    "actor": "the team",
+    "action": "implement the changes"
+  },
+  "B4a": {
+    "verdict": "ask",
+    "reason": "Nina will deliver the books. The agreement also needs to be attributed to the committee.",
+    "actor": null,
+    "action": "agree to the delivery arrangement"
+  },
+  "B4b": {
+    "verdict": "skip",
+    "reason": "The committee agreed to the arrangement and Nina will deliver. Both roles are clear.",
+    "actor": "the committee",
+    "action": "agree to the delivery arrangement"
+  },
+  "B5a": {
+    "verdict": "skip",
+    "reason": "The brief says the decision maker is unknown.",
+    "actor": null,
+    "action": "decide to sell the hall"
+  },
+  "B5b": {
+    "verdict": "skip",
+    "reason": "The council is identified as the decision maker.",
+    "actor": "the council",
+    "action": "decide to sell the hall"
+  },
+  "B6a": {
+    "verdict": "ask",
+    "reason": "The draft omits the manager who will change the schedule.",
+    "actor": null,
+    "action": "adjust the schedule"
+  },
+  "B6b": {
+    "verdict": "skip",
+    "reason": "The draft identifies the manager as responsible for the change.",
+    "actor": "the manager",
+    "action": "adjust the schedule"
+  },
+  "T1a": {
+    "verdict": "ask",
+    "reason": "The brief identifies the clerk, but the draft gives staff no assignment.",
+    "actor": null,
+    "action": "check the form"
+  },
+  "T1b": {
+    "verdict": "skip",
+    "reason": "The draft names the clerk as the person checking the form.",
+    "actor": "the clerk",
+    "action": "check the form"
+  },
+  "T2a": {
+    "verdict": "ask",
+    "reason": "The required step omits the operator who must copy the files.",
+    "actor": null,
+    "action": "copy the files"
+  },
+  "T2b": {
+    "verdict": "skip",
+    "reason": "The draft assigns the copying to the operator.",
+    "actor": "the operator",
+    "action": "copy the files"
+  },
+  "T3a": {
+    "verdict": "ask",
+    "reason": "Monday gives the deadline. The editor responsible for filing is missing.",
+    "actor": null,
+    "action": "file the report"
+  },
+  "T3b": {
+    "verdict": "skip",
+    "reason": "The draft already gives both the editor’s role and the deadline.",
+    "actor": "the editor",
+    "action": "file the report"
+  },
+  "T4a": {
+    "verdict": "ask",
+    "reason": "The brief assigns labeling to the technician, but the advice leaves the role open.",
+    "actor": null,
+    "action": "label the samples"
+  },
+  "T4b": {
+    "verdict": "skip",
+    "reason": "The method concerns labeling the samples. The brief says the person is immaterial.",
+    "actor": null,
+    "action": "label the samples"
+  },
+  "T5a": {
+    "verdict": "ask",
+    "reason": "The requirement leaves out the service that must save the log.",
+    "actor": null,
+    "action": "save the log"
+  },
+  "T5b": {
+    "verdict": "skip",
+    "reason": "The draft identifies the service that saves the log.",
+    "actor": "the service",
+    "action": "save the log"
+  },
+  "T6a": {
+    "verdict": "ask",
+    "reason": "Collections staff need the brief’s assignment of the check to the curator.",
+    "actor": null,
+    "action": "check the seals"
+  },
+  "T6b": {
+    "verdict": "skip",
+    "reason": "The curator is explicitly responsible for the check.",
+    "actor": "the curator",
+    "action": "check the seals"
+  },
+  "V1a": {
+    "verdict": "ask",
+    "reason": "“Maya inspected” conveys the completed work and keeps the named inspector.",
+    "actor": "Maya",
+    "action": "inspect the roof"
+  },
+  "V1b": {
+    "verdict": "skip",
+    "reason": "“Inspected” already expresses Maya’s action directly.",
+    "actor": "Maya",
+    "action": "inspect the roof"
+  },
+  "V2a": {
+    "verdict": "ask",
+    "reason": "Jon did the analysis, so “analyzed” conveys his work directly.",
+    "actor": "Jon",
+    "action": "analyze the logs"
+  },
+  "V2b": {
+    "verdict": "skip",
+    "reason": "Jon requested the analysis. The brief gives no evidence that he performed it.",
+    "actor": null,
+    "action": "analyze the logs"
+  },
+  "V3a": {
+    "verdict": "ask",
+    "reason": "“The panel evaluated” gives a direct account of the review.",
+    "actor": "the panel",
+    "action": "evaluate the samples"
+  },
+  "V3b": {
+    "verdict": "skip",
+    "reason": "The methods section can keep the evaluation in focus while crediting the panel.",
+    "actor": "the panel",
+    "action": "evaluate the samples"
+  },
+  "V4a": {
+    "verdict": "ask",
+    "reason": "“The board decided” states the action directly and retains the decision maker.",
+    "actor": "the board",
+    "action": "decide to reopen the gym"
+  },
+  "V4b": {
+    "verdict": "skip",
+    "reason": "“Decided” already expresses the board’s action.",
+    "actor": "the board",
+    "action": "decide to reopen the gym"
+  },
+  "V5a": {
+    "verdict": "ask",
+    "reason": "The team reviewed the files. The verb conveys the work directly.",
+    "actor": "the team",
+    "action": "review the files"
+  },
+  "V5b": {
+    "verdict": "skip",
+    "reason": "“Application of record” names a system. There is no act of applying to recast.",
+    "actor": null,
+    "action": "apply"
+  },
+  "V6a": {
+    "verdict": "ask",
+    "reason": "“Rita examined” directly reports the work and who did it.",
+    "actor": "Rita",
+    "action": "examine the books"
+  },
+  "V6b": {
+    "verdict": "skip",
+    "reason": "Keeping the examination first links the answer to the members’ question.",
+    "actor": "Rita",
+    "action": "examine the books"
+  }
+}

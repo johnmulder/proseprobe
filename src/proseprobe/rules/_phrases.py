@@ -3,7 +3,12 @@
 import re
 from collections.abc import Iterator, Sequence
 
-from proseprobe.parsers.prose import ProseSentence, iter_prose_sentences
+from proseprobe.parsers.prose import (
+    ProseSentence,
+    iter_prose_blocks,
+    iter_prose_sentences,
+    iter_sentence_scopes,
+)
 from proseprobe.rules.base import Issue, Rule
 
 _CLAUSE_BOUNDARY = re.compile(
@@ -69,6 +74,63 @@ def iter_prose_regex_matches(
             yield match
 
 
+def iter_contiguous_matches(
+    sentence: ProseSentence,
+    source: str,
+    filename: str,
+    pattern: re.Pattern[str],
+) -> Iterator[re.Match[str]]:
+    """Allow soft wraps, rejecting even wildcards that swallow masked source."""
+    for match in pattern.finditer(sentence.text):
+        original = original_prose_slice(
+            sentence, source, filename, match.start(), match.end()
+        )
+        if not filename.lower().endswith(".py") and re.search(
+            r"(?: {2}|\\)\r?\n|</?(?:code|br)\b", original, re.IGNORECASE
+        ):
+            continue
+        if original.split() == match.group().split():
+            yield match
+
+
+def sentence_pattern_issues(
+    rule: Rule,
+    content: str,
+    filename: str,
+    patterns: Sequence[str],
+    label: str,
+    threshold: int = 1,
+) -> list[Issue]:
+    """Find phrases in sentences before applying the wider count threshold."""
+    compiled = [re.compile(pattern, re.IGNORECASE) for pattern in patterns]
+    issues: list[Issue] = []
+    for scope in iter_sentence_scopes(content, filename):
+        hits: list[Issue] = []
+        for sentence in scope:
+            source = sentence.source_text(content)
+            for pattern in compiled:
+                for match in iter_contiguous_matches(
+                    sentence, source, filename, pattern
+                ):
+                    line, column = sentence.source_position(match.start())
+                    end_line, end_column = sentence.source_position(match.end())
+                    phrase = " ".join(match.group().split())
+                    hits.append(
+                        Issue(
+                            rule_id=rule.id,
+                            message=f"{label}: '{phrase}'",
+                            line=line,
+                            column=column,
+                            end_line=end_line if end_line != line else None,
+                            end_column=end_column,
+                            severity=rule.severity,
+                        )
+                    )
+        if len(hits) >= threshold:
+            issues.extend(hits)
+    return issues
+
+
 def longest_literal_phrase_issues(
     rule: Rule,
     content: str,
@@ -82,7 +144,10 @@ def longest_literal_phrase_issues(
             phrase,
             re.compile(
                 r"(?<!\w)"
-                + r"\s+".join(re.escape(word) for word in phrase.split())
+                + r"\s+".join(
+                    re.escape(word).replace("'", r"['\u2019]")
+                    for word in phrase.split()
+                )
                 + r"(?!\w)",
                 re.IGNORECASE,
             ),
@@ -94,14 +159,8 @@ def longest_literal_phrase_issues(
         source = sentence.source_text(content)
         candidates: list[tuple[re.Match[str], str]] = []
         for phrase, pattern in patterns:
-            for match in pattern.finditer(sentence.text):
-                original = source[match.start() : match.end()]
-                if filename.lower().endswith(".py"):
-                    original = re.sub(r"(?m)^[ \t]*#[ \t]?", "", original)
-                elif sentence.context == "blockquote":
-                    original = re.sub(r"(?m)^(?: {0,3}>[ \t]?)+", "", original)
-                if pattern.fullmatch(original):
-                    candidates.append((match, phrase))
+            for match in iter_contiguous_matches(sentence, source, filename, pattern):
+                candidates.append((match, phrase))
         selected: list[tuple[re.Match[str], str]] = []
         for match, phrase in sorted(
             candidates,
@@ -129,3 +188,26 @@ def longest_literal_phrase_issues(
                 )
             )
     return issues
+
+
+_QUOTATION = re.compile(
+    r'"[^"]+"|“[^“”]+”'
+    r"|(?<!\w)'(?:[^']|(?<=\w)'(?=\w))+'(?!\w)"
+    r"|\u2018(?:[^\u2018\u2019]|(?<=\w)\u2019(?=\w))+\u2019"
+)
+
+
+def _quoted_word_positions(content: str, filename: str) -> set[tuple[int, int]]:
+    """Map words in paired quotations to source lines, even across sentences."""
+    positions: set[tuple[int, int]] = set()
+    for block in iter_prose_blocks(content, filename):
+        text = "\n".join(line for _, line in block.lines)
+        line_index = line_start = 0
+        for quote in _QUOTATION.finditer(text):
+            for word in re.finditer(r"\b\w", quote.group()):
+                offset = quote.start() + word.start()
+                while offset >= line_start + len(block.lines[line_index][1]):
+                    line_start += len(block.lines[line_index][1]) + 1
+                    line_index += 1
+                positions.add((block.lines[line_index][0], offset - line_start + 1))
+    return positions

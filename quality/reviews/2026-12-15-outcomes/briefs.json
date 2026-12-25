@@ -1,0 +1,931 @@
+[
+  {
+    "id": "OC1",
+    "group": "OC1",
+    "genre": "correspondence",
+    "profile": "general",
+    "split": "development",
+    "origin": "Original synthetic notes written by Codex for the phase 5 development study",
+    "audience": "My neighbour Jae, who lent me a folding table",
+    "purpose": "Arrange a convenient return and ask about a mark on the table.",
+    "brief": "Write a friendly text of 50–85 words. Give Jae the choice. Include all the details and stick to what I know.",
+    "facts": [
+      "I’ve wiped down the folding table after the jumble sale.",
+      "There’s a green line under one corner. I don’t know whether it was there before.",
+      "Ask Jae what to use on it before I try anything else.",
+      "I can bring it round after six tonight or leave it in my porch for Jae to collect tomorrow. Ask which suits."
+    ],
+    "protected": [],
+    "questions": [
+      {
+        "question": "When could I bring the table over myself?",
+        "answer": "After six tonight."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "OC1",
+      "words": {
+        "min": 50,
+        "max": 85,
+        "required": true
+      },
+      "literals": [],
+      "facts": [
+        {
+          "id": "table",
+          "index": 0,
+          "required": true,
+          "actor": "I",
+          "action": "cleaned table"
+        },
+        {
+          "id": "mark",
+          "index": 1,
+          "required": true,
+          "certainty": "origin of the mark unknown"
+        },
+        {
+          "id": "care",
+          "index": 2,
+          "required": true,
+          "actor": "Jae",
+          "action": "advise me on the mark"
+        },
+        {
+          "id": "return",
+          "index": 3,
+          "required": true,
+          "time": "after six tonight or tomorrow",
+          "condition": "Jae chooses"
+        }
+      ]
+    },
+    "anchors": []
+  },
+  {
+    "id": "OC2",
+    "group": "OC2",
+    "genre": "correspondence",
+    "profile": "general",
+    "split": "development",
+    "origin": "Original synthetic notes written by Codex for the phase 5 development study",
+    "audience": "Marta, the pianist in our amateur trio",
+    "purpose": "Ask Marta for help checking a concert programme before it goes to print.",
+    "brief": "Write an email of 150–180 words in the voice of a fellow musician. Be candid about my part in the mix-up. Include every detail, using only these notes.",
+    "facts": [
+      "I sent the printer the running order for our Sunday matinee from the pencil list we made at the first rehearsal.",
+      "I remember moving the waltz to the end of the first half. My copy still shows it straight after the overture.",
+      "Marta wrote the running order on the inside cover of her piano score at our last rehearsal.",
+      "Ask her to send me a photo of that page by Thursday lunchtime, or just let me know by then if she can’t find the score.",
+      "The printer can take a correction until Friday morning. I’ll deal with the printer myself.",
+      "If we still can’t establish the order, I’ll ask for a programme that lists the pieces without numbering them."
+    ],
+    "protected": [],
+    "questions": [
+      {
+        "question": "What should Marta send if she can’t find the score?",
+        "answer": "A message saying she could not find it."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "OC2",
+      "words": {
+        "min": 150,
+        "max": 180,
+        "required": true
+      },
+      "literals": [],
+      "facts": [
+        {
+          "id": "proof",
+          "index": 0,
+          "required": true,
+          "actor": "I",
+          "action": "sent an early list to the printer"
+        },
+        {
+          "id": "change",
+          "index": 1,
+          "required": true,
+          "certainty": "my memory differs from the list"
+        },
+        {
+          "id": "score",
+          "index": 2,
+          "required": true,
+          "actor": "Marta",
+          "referent": "inside cover of the piano score"
+        },
+        {
+          "id": "request",
+          "index": 3,
+          "required": true,
+          "deadline": "Thursday lunchtime",
+          "condition": "tell me if the score is missing"
+        },
+        {
+          "id": "printer",
+          "index": 4,
+          "required": true,
+          "actor": "I",
+          "deadline": "Friday morning"
+        },
+        {
+          "id": "fallback",
+          "index": 5,
+          "required": true,
+          "condition": "order still unclear",
+          "action": "ask for unnumbered list"
+        }
+      ]
+    },
+    "anchors": []
+  },
+  {
+    "id": "OE1",
+    "group": "OE1",
+    "genre": "essay",
+    "profile": "general",
+    "split": "development",
+    "origin": "Original synthetic notes written by Codex for the phase 5 development study",
+    "audience": "Readers of a small column about the odd things we keep",
+    "purpose": "Describe the moment an ordinary kitchen timer made me laugh.",
+    "brief": "Write a dry first-person sketch of 50–85 words. Include every detail. Keep the last image small and draw only on these notes.",
+    "facts": [
+      "My brother gave me a kitchen timer shaped like a lemon when I moved into this flat.",
+      "Its bell stopped working years ago, but the dial still ticks.",
+      "Yesterday I set the timer on my phone for the eggs.",
+      "Then I turned the lemon as well, just for the sound, and caught myself laughing."
+    ],
+    "protected": [],
+    "questions": [
+      {
+        "question": "What did I use in place of the timer?",
+        "answer": "My phone."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "OE1",
+      "words": {
+        "min": 50,
+        "max": 85,
+        "required": true
+      },
+      "literals": [],
+      "facts": [
+        {
+          "id": "gift",
+          "index": 0,
+          "required": true,
+          "actor": "my brother"
+        },
+        {
+          "id": "fault",
+          "index": 1,
+          "required": true,
+          "status": "silent bell and ticking dial"
+        },
+        {
+          "id": "habit",
+          "index": 2,
+          "required": true,
+          "time": "yesterday",
+          "referent": "phone alarm"
+        },
+        {
+          "id": "gesture",
+          "index": 3,
+          "required": true,
+          "action": "turned the lemon for its ticking"
+        }
+      ]
+    },
+    "anchors": []
+  },
+  {
+    "id": "OE2",
+    "group": "OE2",
+    "genre": "essay",
+    "profile": "general",
+    "split": "development",
+    "origin": "Original synthetic notes written by Codex for the phase 5 development study",
+    "audience": "Readers of my local railway society’s magazine",
+    "purpose": "Recreate my first attempt to recognise the right stop on the way home.",
+    "brief": "Write 150–180 words of personal recollection in my voice. Let the two short warnings set the rhythm. Use the exact sentence “Wait for the bridge.” twice. Include all the memories below. Avoid invented dialogue or scenery.",
+    "facts": [
+      "At eleven I was allowed to take the train home from my grandmother’s on my own for the first time. I sat facing backwards.",
+      "On the platform my grandmother bent down to my ear and said “Wait for the bridge.”",
+      "I got to my feet at the first bridge, a low stone arch with a bicycle leaning on the parapet. Nobody else moved.",
+      "I sat down again. This time I said “Wait for the bridge.” to myself, moving my lips against the window.",
+      "The second bridge was iron. I recognised the hollow rattle under the wheels and knew we were one stop from mine.",
+      "I stayed in my seat until we reached my station. I still wonder how many bridges she thought there were."
+    ],
+    "protected": [
+      "Wait for the bridge.",
+      "Wait for the bridge."
+    ],
+    "questions": [
+      {
+        "question": "Which bridge marked the stop before mine?",
+        "answer": "The second one, made of iron."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "OE2",
+      "words": {
+        "min": 150,
+        "max": 180,
+        "required": true
+      },
+      "literals": [
+        {
+          "text": "Wait for the bridge.",
+          "min_count": 2
+        }
+      ],
+      "facts": [
+        {
+          "id": "trip",
+          "index": 0,
+          "required": true,
+          "time": "age eleven",
+          "scope": "first solo return trip"
+        },
+        {
+          "id": "warning",
+          "index": 1,
+          "required": true,
+          "actor": "my grandmother",
+          "action": "gave the warning on the platform"
+        },
+        {
+          "id": "stone",
+          "index": 2,
+          "required": true,
+          "referent": "first bridge"
+        },
+        {
+          "id": "repeat",
+          "index": 3,
+          "required": true,
+          "actor": "I",
+          "action": "repeated the warning"
+        },
+        {
+          "id": "iron",
+          "index": 4,
+          "required": true,
+          "referent": "second bridge",
+          "condition": "one stop to go"
+        },
+        {
+          "id": "end",
+          "index": 5,
+          "required": true,
+          "certainty": "her count unknown"
+        }
+      ]
+    },
+    "anchors": [],
+    "repetition": [
+      "Wait for the bridge."
+    ]
+  },
+  {
+    "id": "ON1",
+    "group": "ON1",
+    "genre": "notice",
+    "profile": "journalism",
+    "split": "development",
+    "origin": "Original synthetic notes written by Codex for the phase 5 development study",
+    "audience": "Stallholders at the Saturday book market",
+    "purpose": "Tell sellers how to deal with an unexpected change of pitch.",
+    "brief": "Write a calm public notice of 50–85 words. Give all the information below, with no other instructions.",
+    "facts": [
+      "Rain has left the grass too soft for the book stalls.",
+      "Saturday’s market will take place in the covered arcade beside the post office.",
+      "Check the new pitch numbers on the board at the arcade entrance before unloading.",
+      "Only the steward at the blue desk can arrange a swap, and only if both sellers agree."
+    ],
+    "protected": [],
+    "questions": [
+      {
+        "question": "Who can arrange a swap?",
+        "answer": "The steward at the blue desk."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "ON1",
+      "words": {
+        "min": 50,
+        "max": 85,
+        "required": true
+      },
+      "literals": [],
+      "facts": [
+        {
+          "id": "reason",
+          "index": 0,
+          "required": true,
+          "condition": "soft ground after rain"
+        },
+        {
+          "id": "where",
+          "index": 1,
+          "required": true,
+          "time": "Saturday"
+        },
+        {
+          "id": "lookup",
+          "index": 2,
+          "required": true,
+          "action": "check numbers before unloading"
+        },
+        {
+          "id": "swap",
+          "index": 3,
+          "required": true,
+          "actor": "steward at blue desk",
+          "condition": "both sellers agree"
+        }
+      ]
+    },
+    "anchors": []
+  },
+  {
+    "id": "ON2",
+    "group": "ON2",
+    "genre": "notice",
+    "profile": "journalism",
+    "split": "development",
+    "origin": "Original synthetic notes written by Codex for the phase 5 development study",
+    "audience": "Families who want to take part in the town’s autumn apple pressing",
+    "purpose": "Explain which fruit people can bring, how the shared pressing works and when to collect the juice.",
+    "brief": "Write a welcoming community bulletin of 150–180 words. Walk people through the day in order. Give every detail below and avoid making other promises.",
+    "facts": [
+      "On 12 October the town orchard team will be at the mill yard. Bring apples to the gate on School Lane between 9 and 11 in the morning.",
+      "A family can bring one bucket of washed apples. Windfalls are welcome if the flesh is firm. Please leave any rotten fruit at home.",
+      "The team presses all the families’ apples together in one batch. You won’t get juice made from just your own fruit.",
+      "A volunteer will give each contributing family a wooden token at the gate, even if the bucket is only half full.",
+      "Bring the token and a clean bottle back to the mill yard between 3 and 4 that afternoon to collect your share.",
+      "The team will divide the juice equally among the contributing families. The amount depends on the yield, which nobody knows yet."
+    ],
+    "protected": [],
+    "questions": [
+      {
+        "question": "Whose apples will be in the juice each family receives?",
+        "answer": "Apples from all the participating families, pressed together."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "ON2",
+      "words": {
+        "min": 150,
+        "max": 180,
+        "required": true
+      },
+      "literals": [],
+      "facts": [
+        {
+          "id": "where",
+          "index": 0,
+          "required": true,
+          "values": [
+            "12 October",
+            "School Lane",
+            "9",
+            "11"
+          ],
+          "time": "morning drop-off"
+        },
+        {
+          "id": "fruit",
+          "index": 1,
+          "required": true,
+          "scope": "one bucket per family",
+          "condition": "firm windfalls accepted"
+        },
+        {
+          "id": "pool",
+          "index": 2,
+          "required": true,
+          "actor": "orchard team",
+          "action": "press a common batch"
+        },
+        {
+          "id": "token",
+          "index": 3,
+          "required": true,
+          "unit": "per contributing family",
+          "referent": "wooden token"
+        },
+        {
+          "id": "collection",
+          "index": 4,
+          "required": true,
+          "values": [
+            "3",
+            "4"
+          ],
+          "time": "afternoon",
+          "action": "return with token and clean bottle"
+        },
+        {
+          "id": "share",
+          "index": 5,
+          "required": true,
+          "certainty": "volume unknown",
+          "denominator": "contributing families"
+        }
+      ]
+    },
+    "anchors": []
+  },
+  {
+    "id": "OT1",
+    "group": "OT1",
+    "genre": "technical",
+    "profile": "technical-docs",
+    "split": "development",
+    "origin": "Original synthetic notes written by Codex for the phase 5 development study",
+    "audience": "A volunteer entering a borrowed costume in our theatre catalogue",
+    "purpose": "Show how to record the loan without losing the owner’s details.",
+    "brief": "Write 50–85 words of direct instructions for a first-time user. Explain all the steps below and use the interface labels exactly as given. Stay within the notes.",
+    "facts": [
+      "Open the costume record and choose Borrowed in the ownership menu.",
+      "Type the lender’s name into the contact box before saving.",
+      "Enter a return date only if the lender has agreed to one.",
+      "Otherwise tick Open loan so you can save the record with the date blank."
+    ],
+    "protected": [
+      "Borrowed",
+      "Open loan"
+    ],
+    "questions": [
+      {
+        "question": "Which entry lets the volunteer save a loan with no agreed return date?",
+        "answer": "Open loan."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "OT1",
+      "words": {
+        "min": 50,
+        "max": 85,
+        "required": true
+      },
+      "literals": [
+        {
+          "text": "Borrowed",
+          "min_count": 1
+        },
+        {
+          "text": "Open loan",
+          "min_count": 1
+        }
+      ],
+      "facts": [
+        {
+          "id": "item",
+          "index": 0,
+          "required": true,
+          "action": "set ownership",
+          "values": [
+            "Borrowed"
+          ]
+        },
+        {
+          "id": "contact",
+          "index": 1,
+          "required": true,
+          "time": "before saving"
+        },
+        {
+          "id": "date",
+          "index": 2,
+          "required": true,
+          "condition": "agreed date only"
+        },
+        {
+          "id": "open",
+          "index": 3,
+          "required": true,
+          "values": [
+            "Open loan"
+          ],
+          "condition": "no agreed date"
+        }
+      ]
+    },
+    "anchors": []
+  },
+  {
+    "id": "OT2",
+    "group": "OT2",
+    "genre": "technical",
+    "profile": "technical-docs",
+    "split": "development",
+    "origin": "Original synthetic notes written by Codex for the phase 5 development study",
+    "audience": "A new podcast volunteer editing a two-person interview",
+    "purpose": "Explain how to check the left and right tracks and make a listening copy for the guests.",
+    "brief": "Write an encouraging technical guide of 150–180 words. Give every step and explain the reasons supplied. Preserve the button labels. Do not invent menu options or steps.",
+    "facts": [
+      "Make a duplicate of the interview project and work in that copy. The original has the producer’s timing marks for the final edit.",
+      "Find a short exchange near the start where the host asks for the guest’s name and the guest answers. Play the whole exchange once.",
+      "Press Solo on the left track and play that exchange again, then repeat on the right. Each time you should hear just one of the speakers.",
+      "If both voices come through on the same track, stop and ask the producer for the original recording.",
+      "If the voices are separate, clear Solo on both tracks and choose Mix to mono. Both voices should now be audible in either ear.",
+      "Listen to the exchange on headphones to check the mix before sending the listening copy to the guests."
+    ],
+    "protected": [
+      "Solo",
+      "Mix to mono"
+    ],
+    "questions": [
+      {
+        "question": "What should the editor do if the two voices appear on the same track?",
+        "answer": "Stop and ask the producer for the original recording."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "OT2",
+      "words": {
+        "min": 150,
+        "max": 180,
+        "required": true
+      },
+      "literals": [
+        {
+          "text": "Solo",
+          "min_count": 1
+        },
+        {
+          "text": "Mix to mono",
+          "min_count": 1
+        }
+      ],
+      "facts": [
+        {
+          "id": "copy",
+          "index": 0,
+          "required": true,
+          "actor": "volunteer",
+          "action": "work in a duplicate"
+        },
+        {
+          "id": "passage",
+          "index": 1,
+          "required": true,
+          "referent": "exchange of names"
+        },
+        {
+          "id": "test",
+          "index": 2,
+          "required": true,
+          "values": [
+            "Solo"
+          ],
+          "action": "check tracks separately"
+        },
+        {
+          "id": "fault",
+          "index": 3,
+          "required": true,
+          "condition": "two voices on one track",
+          "actor": "volunteer"
+        },
+        {
+          "id": "mix",
+          "index": 4,
+          "required": true,
+          "values": [
+            "Mix to mono"
+          ],
+          "condition": "voices on separate tracks"
+        },
+        {
+          "id": "send",
+          "index": 5,
+          "required": true,
+          "time": "before sending",
+          "action": "check on headphones"
+        }
+      ]
+    },
+    "anchors": []
+  },
+  {
+    "id": "OW1",
+    "group": "OW1",
+    "genre": "workplace",
+    "profile": "business",
+    "split": "development",
+    "origin": "Original synthetic notes written by Codex for the phase 5 development study",
+    "audience": "Pia, my colleague opening the bakery tomorrow",
+    "purpose": "Hand over an order with a possible change in quantity.",
+    "brief": "Write a brisk, friendly shift note of 50–85 words. Include all four points and stick to them.",
+    "facts": [
+      "The choir ordered 18 oat rolls for collection at ten tomorrow morning.",
+      "Their organiser asked about six extra rolls but hasn’t confirmed them.",
+      "I’ve left the organiser a message asking for a reply by eight tomorrow morning.",
+      "Ask Pia to pack 24 only if the organiser confirms by then. Otherwise pack the original 18."
+    ],
+    "protected": [],
+    "questions": [
+      {
+        "question": "What quantity should Pia pack without a reply by eight?",
+        "answer": "The original 18 rolls."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "OW1",
+      "words": {
+        "min": 50,
+        "max": 85,
+        "required": true
+      },
+      "literals": [],
+      "facts": [
+        {
+          "id": "order",
+          "index": 0,
+          "required": true,
+          "values": [
+            "18"
+          ],
+          "quantity": "original order"
+        },
+        {
+          "id": "extra",
+          "index": 1,
+          "required": true,
+          "certainty": "request pending"
+        },
+        {
+          "id": "check",
+          "index": 2,
+          "required": true,
+          "actor": "I",
+          "deadline": "eight tomorrow morning"
+        },
+        {
+          "id": "pack",
+          "index": 3,
+          "required": true,
+          "condition": "confirmation by eight",
+          "values": [
+            "24",
+            "18"
+          ]
+        }
+      ]
+    },
+    "anchors": []
+  },
+  {
+    "id": "OW2",
+    "group": "OW2",
+    "genre": "workplace",
+    "profile": "business",
+    "split": "development",
+    "origin": "Original synthetic notes written by Codex for the phase 5 development study",
+    "audience": "The three colleagues who share the gallery reception desk",
+    "purpose": "Ask the team to try a different way of recording enquiries during the school holiday.",
+    "brief": "Write a practical, conversational staff message of 150–180 words from the desk supervisor. Acknowledge what already works. Give all the details below without adding duties or predicting the result.",
+    "facts": [
+      "Our notebook tells us how many enquiries we answer in a day. It doesn’t show when a school group has to wait while the desk is busy.",
+      "For the two weeks of the school holiday, I’d like us to try a loose sheet clipped inside the front of the notebook.",
+      "When a school group has to wait, the person on the desk should put one tick beside the hour the group arrived, however many children are in it.",
+      "Keep counting all enquiries in the notebook as usual. We still need that daily total for the gallery manager.",
+      "I’ll tally the ticks at the end of the holiday and bring the sheet to our next staff meeting.",
+      "We’ll decide together at that meeting whether to carry on. We haven’t agreed to any permanent change."
+    ],
+    "protected": [],
+    "questions": [
+      {
+        "question": "Who will decide whether to continue the trial?",
+        "answer": "The reception team together at the next staff meeting."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "OW2",
+      "words": {
+        "min": 150,
+        "max": 180,
+        "required": true
+      },
+      "literals": [],
+      "facts": [
+        {
+          "id": "problem",
+          "index": 0,
+          "required": true,
+          "scope": "daily enquiry count only"
+        },
+        {
+          "id": "pilot",
+          "index": 1,
+          "required": true,
+          "time": "two weeks",
+          "status": "trial requested"
+        },
+        {
+          "id": "mark",
+          "index": 2,
+          "required": true,
+          "actor": "person on desk",
+          "unit": "one tick per waiting group",
+          "time": "arrival hour"
+        },
+        {
+          "id": "continue",
+          "index": 3,
+          "required": true,
+          "action": "continue normal count"
+        },
+        {
+          "id": "review",
+          "index": 4,
+          "required": true,
+          "actor": "supervisor",
+          "deadline": "next staff meeting"
+        },
+        {
+          "id": "choice",
+          "index": 5,
+          "required": true,
+          "actor": "reception team",
+          "status": "decision pending"
+        }
+      ]
+    },
+    "anchors": []
+  },
+  {
+    "id": "OR1",
+    "group": "OR1",
+    "genre": "research",
+    "profile": "academic",
+    "split": "development",
+    "origin": "Original synthetic notes written by Codex for the phase 5 development study",
+    "audience": "Readers of a brief on the library’s home delivery trial",
+    "purpose": "Report how often readers returned a feedback card and what the replies can tell us.",
+    "brief": "Write a measured research summary of 50–85 words. Cover all points below without inferring reasons or generalising beyond the evidence.",
+    "facts": [
+      "In May the library posted a feedback card to each of the 80 people using home delivery.",
+      "28 people returned the card.",
+      "19 of those who replied preferred delivery in the morning.",
+      "The delivery preferences of people who didn’t reply are unknown."
+    ],
+    "protected": [],
+    "questions": [
+      {
+        "question": "How many people expressed a preference for morning delivery?",
+        "answer": "19 of the 28 respondents."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "OR1",
+      "words": {
+        "min": 50,
+        "max": 85,
+        "required": true
+      },
+      "literals": [],
+      "facts": [
+        {
+          "id": "sample",
+          "index": 0,
+          "required": true,
+          "values": [
+            "May",
+            "80"
+          ],
+          "denominator": "all home delivery users"
+        },
+        {
+          "id": "response",
+          "index": 1,
+          "required": true,
+          "values": [
+            "28"
+          ],
+          "quantity": "responses"
+        },
+        {
+          "id": "preference",
+          "index": 2,
+          "required": true,
+          "values": [
+            "19"
+          ],
+          "denominator": "those who replied"
+        },
+        {
+          "id": "limit",
+          "index": 3,
+          "required": true,
+          "certainty": "preferences of nonrespondents unknown"
+        }
+      ]
+    },
+    "anchors": []
+  },
+  {
+    "id": "OR2",
+    "group": "OR2",
+    "genre": "research",
+    "profile": "academic",
+    "split": "development",
+    "origin": "Original synthetic notes written by Codex for the phase 5 development study",
+    "audience": "Readers of a museum’s annual report who want to understand a visitor study",
+    "purpose": "Explain what the team learned from timing visitors at two display cases and how to interpret the difference.",
+    "brief": "Write 150–180 words of accessible research prose. Explain the method in everyday terms and distinguish the observation from what remains uncertain. Include all the evidence below. Add no other findings.",
+    "facts": [
+      "On four weekday mornings in June, volunteers observed the first 30 visitors who stopped at each of two cases in the same room.",
+      "One case contained the tools of a watchmaker beside a short printed label. The other held a working clock with a diagram of the movement.",
+      "Volunteers started the timer when someone stopped in front of the glass and stopped it when the visitor walked away. People walking straight past were excluded.",
+      "Median time was 42 seconds at the tools and 65 seconds at the clock. Each median marks the middle of its own set of times.",
+      "The study cannot tell us whether the diagram explains the longer visits, since the objects themselves also differed.",
+      "The team did no weekend observations, so we don’t know whether the pattern holds on weekends."
+    ],
+    "protected": [],
+    "questions": [
+      {
+        "question": "How did the team define time at a case?",
+        "answer": "From stopping in front of the glass until walking away."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "OR2",
+      "words": {
+        "min": 150,
+        "max": 180,
+        "required": true
+      },
+      "literals": [],
+      "facts": [
+        {
+          "id": "sample",
+          "index": 0,
+          "required": true,
+          "values": [
+            "June",
+            "30"
+          ],
+          "unit": "visitors per case",
+          "time": "four weekday mornings"
+        },
+        {
+          "id": "display",
+          "index": 1,
+          "required": true,
+          "comparison": "two displays and labels differ"
+        },
+        {
+          "id": "measure",
+          "index": 2,
+          "required": true,
+          "actor": "volunteers",
+          "scope": "visitors who stopped"
+        },
+        {
+          "id": "result",
+          "index": 3,
+          "required": true,
+          "values": [
+            "42",
+            "65"
+          ],
+          "unit": "seconds",
+          "comparison": "medians for tools and clock"
+        },
+        {
+          "id": "limit",
+          "index": 4,
+          "required": true,
+          "certainty": "effect of diagram unknown"
+        },
+        {
+          "id": "coverage",
+          "index": 5,
+          "required": true,
+          "scope": "no weekend data"
+        }
+      ]
+    },
+    "anchors": []
+  }
+]

@@ -1,0 +1,386 @@
+{
+  "A1a": {
+    "verdict": "ask",
+    "reason": "New employees have no explanation of QBR or ARR."
+  },
+  "A1b": {
+    "verdict": "skip",
+    "reason": "Both abbreviations are defined at first use."
+  },
+  "A2a": {
+    "verdict": "ask",
+    "reason": "Volunteers need to know which item VLB denotes."
+  },
+  "A2b": {
+    "verdict": "skip",
+    "reason": "The words immediately after VLB identify the item."
+  },
+  "A3a": {
+    "verdict": "ask",
+    "reason": "First-time operators know PDF but still need to know what PRL means."
+  },
+  "A3b": {
+    "verdict": "skip",
+    "reason": "PRL is defined and PDF is already familiar."
+  },
+  "A4a": {
+    "verdict": "ask",
+    "reason": "DSR still needs explanation even though KPI is familiar."
+  },
+  "A4b": {
+    "verdict": "skip",
+    "reason": "The team leads already know KPI."
+  },
+  "A5a": {
+    "verdict": "ask",
+    "reason": "New analysts encounter DRW twice without an explanation."
+  },
+  "A5b": {
+    "verdict": "skip",
+    "reason": "The data retention window is spelled out."
+  },
+  "A6a": {
+    "verdict": "ask",
+    "reason": "A new member needs to know what CTP stands for to find it."
+  },
+  "A6b": {
+    "verdict": "skip",
+    "reason": "There is no initialism."
+  },
+  "E1a": {
+    "verdict": "ask",
+    "reason": "Moving the loss to the end would preserve the repeated packing lines and build toward it."
+  },
+  "E1b": {
+    "verdict": "skip",
+    "reason": "The two packing sentences set up the final loss."
+  },
+  "E2a": {
+    "verdict": "ask",
+    "reason": "The opening gives away the dog's role before the setup."
+  },
+  "E2b": {
+    "verdict": "skip",
+    "reason": "The last word reveals the judge's identity."
+  },
+  "E3a": {
+    "verdict": "ask",
+    "reason": "The date of the gift displaces the news about Sunday openings at the end."
+  },
+  "E3b": {
+    "verdict": "skip",
+    "reason": "The closing sentence puts Sunday openings in the position of emphasis."
+  },
+  "E4a": {
+    "verdict": "ask",
+    "reason": "The closing filler weakens the deadline."
+  },
+  "E4b": {
+    "verdict": "skip",
+    "reason": "The deadline is already the final detail."
+  },
+  "E5a": {
+    "verdict": "ask",
+    "reason": "The sentence ends on traffic noise when the intended destination is silence."
+  },
+  "E5b": {
+    "verdict": "skip",
+    "reason": "The parallel openings make the shift to silence clear."
+  },
+  "E6a": {
+    "verdict": "ask",
+    "reason": "The first few words give away the reveal."
+  },
+  "E6b": {
+    "verdict": "skip",
+    "reason": "The pause before the one-word reveal creates the intended delay."
+  },
+  "I1a": {
+    "verdict": "ask",
+    "reason": "The history delays the news that the library will close."
+  },
+  "I1b": {
+    "verdict": "skip",
+    "reason": "The closure is announced before the historical detail."
+  },
+  "I2a": {
+    "verdict": "ask",
+    "reason": "The installation details postpone the urgent fact that the pump stopped."
+  },
+  "I2b": {
+    "verdict": "skip",
+    "reason": "The status comes before the installation details."
+  },
+  "I3a": {
+    "verdict": "ask",
+    "reason": "The repair history delays the opening date residents need."
+  },
+  "I3b": {
+    "verdict": "skip",
+    "reason": "Readers learn the opening date before the repair history."
+  },
+  "I4a": {
+    "verdict": "ask",
+    "reason": "Readers have to get past the team details to learn the password requirement."
+  },
+  "I4b": {
+    "verdict": "skip",
+    "reason": "The password requirement stands on its own."
+  },
+  "I5a": {
+    "verdict": "ask",
+    "reason": "The meeting dates separate the committee from its decision."
+  },
+  "I5b": {
+    "verdict": "skip",
+    "reason": "The meeting dates leave the committee and its decision together."
+  },
+  "I6a": {
+    "verdict": "disputed",
+    "reason": "The former location identifies the printer but delays the new location."
+  },
+  "I6b": {
+    "verdict": "skip",
+    "reason": "The new location follows the verb directly."
+  },
+  "M1a": {
+    "verdict": "ask",
+    "reason": "It takes work to tell which part of account access is under review."
+  },
+  "M1b": {
+    "verdict": "skip",
+    "reason": "The phrase about reviewing access explains which process changed."
+  },
+  "M2a": {
+    "verdict": "disputed",
+    "reason": "The form may have a familiar official name but new students could use a plainer description."
+  },
+  "M2b": {
+    "verdict": "skip",
+    "reason": "The verb request spells out the purpose of the form."
+  },
+  "M3a": {
+    "verdict": "ask",
+    "reason": "The string makes it hard to identify what failed and what the log records."
+  },
+  "M3b": {
+    "verdict": "skip",
+    "reason": "The prepositions distinguish the failed imports from the book orders."
+  },
+  "M4a": {
+    "verdict": "ask",
+    "reason": "The reader has to sort through five nouns to identify the renewal deadline."
+  },
+  "M4b": {
+    "verdict": "skip",
+    "reason": "The phrase about renewing cards explains what the deadline covers."
+  },
+  "M5a": {
+    "verdict": "ask",
+    "reason": "The string obscures what went wrong and which report is missing."
+  },
+  "M5b": {
+    "verdict": "skip",
+    "reason": "The sentence explains which errors the report covers."
+  },
+  "M6a": {
+    "verdict": "ask",
+    "reason": "Parents must unpack a long string before they learn what the vote concerned."
+  },
+  "M6b": {
+    "verdict": "skip",
+    "reason": "The infinitive makes the proposed change clear."
+  },
+  "N1a": {
+    "verdict": "ask",
+    "reason": "The reader must work back from ran to identify the dog as its subject."
+  },
+  "N1b": {
+    "verdict": "skip",
+    "reason": "Each action has its own clear subject and verb."
+  },
+  "N2a": {
+    "verdict": "ask",
+    "reason": "The two adjacent nouns followed by two verbs obscure which thing vanished."
+  },
+  "N2b": {
+    "verdict": "skip",
+    "reason": "The two events are already separated."
+  },
+  "N3a": {
+    "verdict": "skip",
+    "reason": "The short clause beginning with that identifies the map without confusion."
+  },
+  "N3b": {
+    "verdict": "skip",
+    "reason": "The short description of the map follows the main action."
+  },
+  "N4a": {
+    "verdict": "ask",
+    "reason": "The two adjacent subjects and final verbs make it easy to lose track of who quit."
+  },
+  "N4b": {
+    "verdict": "skip",
+    "reason": "The relative clause follows the hiring and clearly describes the driver."
+  },
+  "N5a": {
+    "verdict": "ask",
+    "reason": "It takes a second look to connect the student with won."
+  },
+  "N5b": {
+    "verdict": "skip",
+    "reason": "There is one main action and no embedded clause."
+  },
+  "N6a": {
+    "verdict": "skip",
+    "reason": "The short clause introduced by that clearly identifies the patch."
+  },
+  "N6b": {
+    "verdict": "skip",
+    "reason": "The patch description follows a complete main clause."
+  },
+  "P1a": {
+    "verdict": "skip",
+    "reason": "Each pair belongs to a single shopping list."
+  },
+  "P1b": {
+    "verdict": "ask",
+    "reason": "Volunteers need to distinguish five steps in the picnic setup."
+  },
+  "P2a": {
+    "verdict": "skip",
+    "reason": "One packing instruction naturally groups the items in pairs."
+  },
+  "P2b": {
+    "verdict": "ask",
+    "reason": "The five kit checks are difficult to track in one chain."
+  },
+  "P3a": {
+    "verdict": "skip",
+    "reason": "Bring applies to all four pairs of supplies."
+  },
+  "P3b": {
+    "verdict": "ask",
+    "reason": "The chain makes it hard to check off each setup task."
+  },
+  "P4a": {
+    "verdict": "skip",
+    "reason": "A single stocking instruction groups related supplies."
+  },
+  "P4b": {
+    "verdict": "ask",
+    "reason": "Five shop tasks joined by and are hard to check individually."
+  },
+  "P5a": {
+    "verdict": "skip",
+    "reason": "The pairs are natural breakfast groupings under one instruction."
+  },
+  "P5b": {
+    "verdict": "ask",
+    "reason": "Calling Sam is easy to miss among five linked tasks."
+  },
+  "P6a": {
+    "verdict": "skip",
+    "reason": "One instruction covers a list of related pairs."
+  },
+  "P6b": {
+    "verdict": "ask",
+    "reason": "Five separate workshop tasks run together."
+  },
+  "R1a": {
+    "verdict": "ask",
+    "reason": "Either Nina or Sara could have missed the train."
+  },
+  "R1b": {
+    "verdict": "skip",
+    "reason": "Repeating Sara identifies who missed the train."
+  },
+  "R2a": {
+    "verdict": "ask",
+    "reason": "He could mean Ravi or Neil."
+  },
+  "R2b": {
+    "verdict": "skip",
+    "reason": "Ravi is the clear subject of both actions."
+  },
+  "R3a": {
+    "verdict": "ask",
+    "reason": "It is unclear whether a full cache, a slow link or both require the restart."
+  },
+  "R3b": {
+    "verdict": "ask",
+    "reason": "Does the cache alone explain the restart or does the slow link matter too?"
+  },
+  "R4a": {
+    "verdict": "disputed",
+    "reason": "Both failures plausibly cause delays together but this could single out just one."
+  },
+  "R4b": {
+    "verdict": "ask",
+    "reason": "Is the delay due to the scanner alone or both equipment failures?"
+  },
+  "R5a": {
+    "verdict": "skip",
+    "reason": "The second of two clearly named choices is remote storage."
+  },
+  "R5b": {
+    "verdict": "skip",
+    "reason": "The sentence explicitly names the option with the extra cost."
+  },
+  "R6a": {
+    "verdict": "skip",
+    "reason": "The first director is also the former director so both readings agree."
+  },
+  "R6b": {
+    "verdict": "skip",
+    "reason": "The sentence names the signer directly."
+  },
+  "T1a": {
+    "verdict": "skip",
+    "reason": "Each sentence begins with the object introduced just before it."
+  },
+  "T1b": {
+    "verdict": "ask",
+    "reason": "The identical openings make the description sound like disconnected facts."
+  },
+  "T2a": {
+    "verdict": "skip",
+    "reason": "Each new piece of equipment becomes the subject of the next step."
+  },
+  "T2b": {
+    "verdict": "ask",
+    "reason": "The same opening recurs as the text jumps between handling, timing and postage."
+  },
+  "T3a": {
+    "verdict": "skip",
+    "reason": "Following the water from stream to fields makes the repeated articles useful."
+  },
+  "T3b": {
+    "verdict": "ask",
+    "reason": "The repeated opening overwhelms a simple list of things in a pond."
+  },
+  "T4a": {
+    "verdict": "skip",
+    "reason": "Card and code connect successive steps in the explanation."
+  },
+  "T4b": {
+    "verdict": "ask",
+    "reason": "The repeated subject distracts from the relationship between scanning, the light and storage."
+  },
+  "T5a": {
+    "verdict": "skip",
+    "reason": "The box and cart carry the reader through the sequence."
+  },
+  "T5b": {
+    "verdict": "ask",
+    "reason": "Repeating the baker adds little to a list of actions."
+  },
+  "T6a": {
+    "verdict": "skip",
+    "reason": "The repeated request and job trace how the file is produced."
+  },
+  "T6b": {
+    "verdict": "ask",
+    "reason": "Three identical openings slow down a short list of app functions."
+  }
+}

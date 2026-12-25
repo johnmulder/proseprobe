@@ -1,0 +1,488 @@
+[
+  {
+    "id": "V0091",
+    "group": "V0091",
+    "trial": "V009",
+    "genre": "V009",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "In order to see the receipt, open Orders.",
+    "audience": "new customers",
+    "purpose": "Explain how to find a receipt.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "Receipt location is Orders."
+    ],
+    "questions": []
+  },
+  {
+    "id": "V0101",
+    "group": "V0101",
+    "trial": "V010",
+    "genre": "V010",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "We will merge together the two mailing lists.",
+    "audience": "our subscribers",
+    "purpose": "Describe our plan.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "We plan to combine two mailing lists."
+    ],
+    "questions": []
+  },
+  {
+    "id": "V0111",
+    "group": "V0111",
+    "trial": "V011",
+    "genre": "V011",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "The trustees made a decision to reopen the café.",
+    "audience": "museum staff",
+    "purpose": "Announce the decision.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "Trustees chose to reopen the café."
+    ],
+    "questions": []
+  },
+  {
+    "id": "V0131",
+    "group": "V0131",
+    "trial": "V013",
+    "genre": "V013",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "The joint collaboration lasted a year.",
+    "audience": "newsletter readers",
+    "purpose": "Describe the length of the project.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "Two partners worked together for one year."
+    ],
+    "questions": []
+  },
+  {
+    "id": "G0161",
+    "group": "G0161",
+    "trial": "G016",
+    "genre": "G016",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "There are two trains that leave before dawn.",
+    "audience": "early commuters",
+    "purpose": "Explain the morning schedule.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "Two departures by train before dawn."
+    ],
+    "questions": []
+  },
+  {
+    "id": "G0171",
+    "group": "G0171",
+    "trial": "G017",
+    "genre": "G017",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "It is clear that the rent went up in May.",
+    "audience": "our tenants",
+    "purpose": "Report the rent change.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "Rent increased in May."
+    ],
+    "questions": []
+  },
+  {
+    "id": "G0251",
+    "group": "G0251",
+    "trial": "G025",
+    "genre": "G025",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "You will need to show your pass at the gate.",
+    "audience": "ticket holders",
+    "purpose": "Explain the entry requirement.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "Pass must be shown at the gate."
+    ],
+    "questions": []
+  },
+  {
+    "id": "S0141",
+    "group": "S0141",
+    "trial": "S014",
+    "genre": "S014",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "In conclusion, please return your keys by noon.",
+    "audience": "guests",
+    "purpose": "Ask for the keys back.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "Return keys by noon."
+    ],
+    "questions": []
+  },
+  {
+    "id": "combined1",
+    "group": "combined1",
+    "trial": "combined",
+    "genre": "combined",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "In order to save time, we made a decision to merge together the two queues.",
+    "audience": "operators",
+    "purpose": "Explain our decision.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "We decided to combine two queues to save time."
+    ],
+    "questions": []
+  },
+  {
+    "id": "literal1",
+    "group": "literal1",
+    "trial": "literal",
+    "genre": "literal",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "Separate the fields with underscores.",
+    "audience": "clerks",
+    "purpose": "Describe the file format.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "Field separator is an underscore."
+    ],
+    "questions": []
+  },
+  {
+    "id": "literal2",
+    "group": "literal2",
+    "trial": "literal",
+    "genre": "literal",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "Use underscores in place of spaces.",
+    "audience": "new editors",
+    "purpose": "Describe the formatting convention.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "Use an underscore instead of a space."
+    ],
+    "questions": []
+  },
+  {
+    "id": "literal3",
+    "group": "literal3",
+    "trial": "literal",
+    "genre": "literal",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "My dog's harness slipped off near the pond.",
+    "audience": "my sister",
+    "purpose": "Tell her about the walk.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "My dog lost its harness near the pond when it slipped off."
+    ],
+    "questions": []
+  },
+  {
+    "id": "literal4",
+    "group": "literal4",
+    "trial": "literal",
+    "genre": "literal",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "The wiring harness lies under the dashboard.",
+    "audience": "mechanics",
+    "purpose": "Say where to find the part.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "Wiring harness location is below the dashboard."
+    ],
+    "questions": []
+  },
+  {
+    "id": "literal5",
+    "group": "literal5",
+    "trial": "literal",
+    "genre": "literal",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "The stitching is unraveling at the cuff.",
+    "audience": "my tailor",
+    "purpose": "Explain what needs mending.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "Stitches at the cuff are coming loose."
+    ],
+    "questions": []
+  },
+  {
+    "id": "literal6",
+    "group": "literal6",
+    "trial": "literal",
+    "genre": "literal",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "Her scarf was unraveling at the edge.",
+    "audience": "a friend",
+    "purpose": "Describe the scarf.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "The edge of her scarf was coming apart."
+    ],
+    "questions": []
+  },
+  {
+    "id": "trial.series1",
+    "group": "trial.series1",
+    "trial": "trial.series",
+    "genre": "trial.series",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "The job involves writing reports, reviewing invoices, and to train interns.",
+    "audience": "candidates",
+    "purpose": "Describe the activities in one sentence.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "Job duties include report writing, invoice review and intern training."
+    ],
+    "questions": []
+  },
+  {
+    "id": "trial.series2",
+    "group": "trial.series2",
+    "trial": "trial.series",
+    "genre": "trial.series",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "The role includes packing boxes, printing labels and to load trucks.",
+    "audience": "applicants",
+    "purpose": "Describe the activities in one sentence.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "Responsibilities include packing boxes, label printing and truck loading."
+    ],
+    "questions": []
+  },
+  {
+    "id": "trial.series3",
+    "group": "trial.series3",
+    "trial": "trial.series",
+    "genre": "trial.series",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "My shift means sorting letters, weighing parcels, and to answer calls.",
+    "audience": "my friend",
+    "purpose": "Describe the activities in one sentence.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "On my shift I sort letters, weigh parcels and answer calls."
+    ],
+    "questions": []
+  },
+  {
+    "id": "trial.series4",
+    "group": "trial.series4",
+    "trial": "trial.series",
+    "genre": "trial.series",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "Setup requires creating folders, copying files, and to install plugins.",
+    "audience": "new users",
+    "purpose": "Describe the activities in one sentence.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "Setup includes folder creation, copying files and plugin installation."
+    ],
+    "questions": []
+  },
+  {
+    "id": "trial.series5",
+    "group": "trial.series5",
+    "trial": "trial.series",
+    "genre": "trial.series",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "The workshop covers testing links, checking images and to fix headings.",
+    "audience": "students",
+    "purpose": "Describe the activities in one sentence.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "Workshop topics include link testing, image checks and heading repairs."
+    ],
+    "questions": []
+  },
+  {
+    "id": "trial.series6",
+    "group": "trial.series6",
+    "trial": "trial.series",
+    "genre": "trial.series",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "The survey involved counting birds, recording calls, and to map nests.",
+    "audience": "research volunteers",
+    "purpose": "Describe the activities in one sentence.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "Survey tasks included counting birds, logging calls and mapping nests."
+    ],
+    "questions": []
+  },
+  {
+    "id": "trial.outcome1",
+    "group": "trial.outcome1",
+    "trial": "trial.outcome",
+    "genre": "trial.outcome",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "The panel achieved a positive outcome in a timely manner.",
+    "audience": "applicants",
+    "purpose": "Report the outcome in one sentence.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "By noon the panel had awarded six grants."
+    ],
+    "questions": []
+  },
+  {
+    "id": "trial.outcome2",
+    "group": "trial.outcome2",
+    "trial": "trial.outcome",
+    "genre": "trial.outcome",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "Our migration delivered a successful result in a timely manner.",
+    "audience": "account holders",
+    "purpose": "Report the outcome in one sentence.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "All accounts migrated before the site reopened."
+    ],
+    "questions": []
+  },
+  {
+    "id": "trial.outcome3",
+    "group": "trial.outcome3",
+    "trial": "trial.outcome",
+    "genre": "trial.outcome",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "The appeal produced a favorable outcome in a timely manner.",
+    "audience": "my adviser",
+    "purpose": "Report the outcome in one sentence.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "My appeal succeeded. The school restored my scholarship Monday."
+    ],
+    "questions": []
+  },
+  {
+    "id": "trial.outcome4",
+    "group": "trial.outcome4",
+    "trial": "trial.outcome",
+    "genre": "trial.outcome",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "The street repairs yielded a positive result in a timely manner.",
+    "audience": "commuters",
+    "purpose": "Report the outcome in one sentence.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "Crews finished road repairs. Both lanes were open before rush hour."
+    ],
+    "questions": []
+  },
+  {
+    "id": "trial.outcome5",
+    "group": "trial.outcome5",
+    "trial": "trial.outcome",
+    "genre": "trial.outcome",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "The test run produced a successful outcome in a timely manner.",
+    "audience": "developers",
+    "purpose": "Report the outcome in one sentence.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "The test run ended after 18 seconds. Zero failures."
+    ],
+    "questions": []
+  },
+  {
+    "id": "trial.outcome6",
+    "group": "trial.outcome6",
+    "trial": "trial.outcome",
+    "genre": "trial.outcome",
+    "profile": "general",
+    "split": "development",
+    "origin": "authored synthetic challenge",
+    "draft": "The cleanup achieved a favorable result in a timely manner.",
+    "audience": "volunteers",
+    "purpose": "Report the outcome in one sentence.",
+    "brief": "Keep it short. Keep the original viewpoint.",
+    "protected": [],
+    "facts": [
+      "Only a favorable and timely result of the cleanup was reported. Specifics and timing are unknown."
+    ],
+    "questions": []
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "study": "phase4-style",
+  "models": "../2026-12-15-decision/development.json",
+  "source": "style-briefs.json",
+  "protocol": "../2026-12-15-reevaluation/evaluation-protocol.md",
+  "worker_sha256": "7851cbeb7b61cd5ba073c01b4ea45b2fca4a125cd376a94dc20336b77da98bb3",
+  "seeds": [
+    681
+  ],
+  "primary": "L-P",
+  "policies": [
+    "economy",
+    "modifiers"
+  ],
+  "baseline": null
+}

@@ -1,0 +1,19 @@
+{
+  "implementation": "0ad1e534ad0fa756a642115697ed54836690cc0d5680fdf17bcae6acd157a8bd",
+  "catalog": "3e7dbbd35bdd3e96406d239e6af92865906ce088914a372a13217fa92901902f",
+  "policies": "cef7cad4b73868007ecbc409cc0ac8c68af0f60c43454ac383ecbb41e247b8fe",
+  "pilot": {
+    "drafts": 48,
+    "requests": 60,
+    "completed": 59,
+    "requests_sha256": "e5efc7e4d9c38b4c19c1d56c8df26d8ae4f3de11f451734b37c488cfdd8a147c",
+    "evidence_sha256": "ff628434ee9b0202128038dbe542a34bd7965dca1da6cf365cd43a7193a6d2ff"
+  },
+  "challenges": {
+    "drafts": 12,
+    "requests": 28,
+    "completed": 28,
+    "requests_sha256": "70dcb37c975515f361e6ee005a44ef644bf2b87832a2999ee85687d8e304cdd1",
+    "evidence_sha256": "6cc35c1cda09a8987221fcba643db839055e196052ff02fb7c1a1761cc6027d4"
+  }
+}

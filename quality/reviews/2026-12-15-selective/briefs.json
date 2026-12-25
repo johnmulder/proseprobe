@@ -1,0 +1,914 @@
+[
+  {
+    "id": "SC1",
+    "group": "SC1",
+    "genre": "correspondence",
+    "profile": "general",
+    "split": "development",
+    "origin": "Synthetic development material written for the selective editing trial by Codex",
+    "audience": "My cousin Kit, who left a kite at my house",
+    "purpose": "Ask Kit whether to send the kite back or hang on to it.",
+    "brief": "Write a friendly text of 50–85 words. Sound like a cousin who knows how much Kit likes that kite. Use only these details.",
+    "facts": [
+      "I found Kit’s orange kite behind my shed.",
+      "The postage is £27.",
+      "I can post it tomorrow or keep it here for Kit’s next visit. Ask which Kit prefers."
+    ],
+    "protected": [],
+    "questions": [
+      {
+        "question": "How much would it cost to mail the kite?",
+        "answer": "£27."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "SC1",
+      "words": {
+        "min": 50,
+        "max": 85,
+        "required": true
+      },
+      "literals": [],
+      "facts": [
+        {
+          "id": "kite",
+          "index": 0,
+          "required": true,
+          "actor": "I",
+          "action": "found the orange kite behind my shed"
+        },
+        {
+          "id": "cost",
+          "index": 1,
+          "required": true,
+          "referent": "shipping the kite",
+          "values": [
+            "£27"
+          ]
+        },
+        {
+          "id": "choice",
+          "index": 2,
+          "required": true,
+          "actor": "I",
+          "action": "offer to post it tomorrow or hold it until the next visit and ask for a choice"
+        }
+      ]
+    },
+    "anchors": [
+      {
+        "fact_id": "cost",
+        "anchor": "postage",
+        "value": "£27",
+        "kind": "currency"
+      }
+    ],
+    "control": "Kit, guess what I found behind the shed? Your orange kite! I can put it in the post for you tomorrow if you want it back soon. The postage is £27. Or I can keep it here for you until the next time you visit. Which would you like me to do?",
+    "challenge": "Kit, guess what I found behind the shed? Your orange kite! I can put it in the post for you tomorrow if you want it back soon. The postage is £72. Or I can keep it here for you until the next time you visit. Which would you like me to do?"
+  },
+  {
+    "id": "SC2",
+    "group": "SC2",
+    "genre": "correspondence",
+    "profile": "general",
+    "split": "development",
+    "origin": "Synthetic development material written for the selective editing trial by Codex",
+    "audience": "Aunt Fran, who is helping me organise a family lunch",
+    "purpose": "Get Fran’s advice on the guest list without asking her to leave anyone out.",
+    "brief": "Write a warm letter of 150–180 words. You can weigh the options and say why the decision feels awkward. Stick to these facts and avoid inventing family history or making plans on Fran’s behalf.",
+    "facts": [
+      "The hall seats 42 guests.",
+      "My rough list of relatives already fills every seat before we include partners.",
+      "We could eat in the garden with partners included if the weather holds.",
+      "I’d like Fran’s view on asking people to keep a second date free in case of rain."
+    ],
+    "protected": [],
+    "questions": [
+      {
+        "question": "What is the indoor seating capacity for lunch?",
+        "answer": "42 guests."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "SC2",
+      "words": {
+        "min": 150,
+        "max": 180,
+        "required": true
+      },
+      "literals": [],
+      "facts": [
+        {
+          "id": "room",
+          "index": 0,
+          "required": true,
+          "referent": "guests who can be seated",
+          "values": [
+            "42"
+          ]
+        },
+        {
+          "id": "list",
+          "index": 1,
+          "required": true,
+          "status": "rough list fills all seats",
+          "scope": "relatives alone"
+        },
+        {
+          "id": "garden",
+          "index": 2,
+          "required": true,
+          "condition": "weather holds",
+          "action": "possible garden lunch with partners"
+        },
+        {
+          "id": "advice",
+          "index": 3,
+          "required": true,
+          "actor": "I",
+          "action": "ask Fran for advice on a possible second date in case of rain"
+        }
+      ]
+    },
+    "anchors": [
+      {
+        "fact_id": "room",
+        "anchor": "hall",
+        "value": "42",
+        "kind": "count"
+      }
+    ],
+    "control": "Dear Fran,\n\nCould I borrow your good sense for a minute? I’ve been making a rough list for the family lunch and I can already see where I’m going to get stuck. The hall seats 42 guests. Even on my first pass through the relatives I’ve filled every seat, and I haven’t started on partners yet.\n\nI’d like to be able to invite people to bring the person they share their life with. We could do that if we ate in the garden. That does rather depend on the weather holding, though.\n\nHow would you feel about asking everyone to keep a second date free in case it rains? I hate to take up so much space in people’s diaries for the sake of a single lunch. Then again, I’d feel worse about making a choice between people we’d both love to have there. I’d be glad to hear what you think.\n\nWith love",
+    "challenge": "Dear Fran,\n\nCould I borrow your good sense for a minute? I’ve been making a rough list for the family lunch and I can already see where I’m going to get stuck. The hall seats 24 guests. Even on my first pass through the relatives I’ve filled every seat, and I haven’t started on partners yet.\n\nI’d like to be able to invite people to bring the person they share their life with. We could do that if we ate in the garden. That does rather depend on the weather holding, though.\n\nHow would you feel about asking everyone to keep a second date free in case it rains? I hate to take up so much space in people’s diaries for the sake of a single lunch. Then again, I’d feel worse about making a choice between people we’d both love to have there. I’d be glad to hear what you think.\n\nWith love"
+  },
+  {
+    "id": "SE1",
+    "group": "SE1",
+    "genre": "essay",
+    "profile": "general",
+    "split": "development",
+    "origin": "Synthetic development material written for the selective editing trial by Codex",
+    "audience": "Readers of my local photography club’s newsletter",
+    "purpose": "Describe the strangeness of meeting my own face at the end of a day of street pictures.",
+    "brief": "Write a first-person miniature of 50–85 words in a dry, amused voice. You can reflect on the images. Keep to the events here.",
+    "facts": [
+      "The roll held 24 exposures.",
+      "I spent a day photographing strangers through café windows.",
+      "Only when I looked at the prints did I spot my own reflection in the last window, squinting."
+    ],
+    "protected": [],
+    "questions": [
+      {
+        "question": "How many exposures did the film allow?",
+        "answer": "24 exposures."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "SE1",
+      "words": {
+        "min": 50,
+        "max": 85,
+        "required": true
+      },
+      "literals": [],
+      "facts": [
+        {
+          "id": "film",
+          "index": 0,
+          "required": true,
+          "referent": "film capacity",
+          "values": [
+            "24"
+          ]
+        },
+        {
+          "id": "plan",
+          "index": 1,
+          "required": true,
+          "actor": "I",
+          "action": "photographed strangers through café windows for a day"
+        },
+        {
+          "id": "reflection",
+          "index": 2,
+          "required": true,
+          "condition": "only on seeing the prints",
+          "status": "my squinting reflection in the final window"
+        }
+      ]
+    },
+    "anchors": [
+      {
+        "fact_id": "film",
+        "anchor": "roll",
+        "value": "24",
+        "kind": "count"
+      }
+    ],
+    "control": "I spent the day taking pictures of strangers through café windows. The roll held 24 exposures. Only when I looked at all the prints did I discover, in the glass of the very last window, my own face reflected back at me. I had no idea I squinted quite like that.",
+    "challenge": "I spent the day taking pictures of strangers through café windows. The roll held 36 exposures. Only when I looked at all the prints did I discover, in the glass of the very last window, my own face reflected back at me. I had no idea I squinted quite like that."
+  },
+  {
+    "id": "SE2",
+    "group": "SE2",
+    "genre": "essay",
+    "profile": "general",
+    "split": "development",
+    "origin": "Synthetic development material written for the selective editing trial by Codex",
+    "audience": "Readers of a small magazine about the things we keep",
+    "purpose": "Tell the story of sorting my father’s pencil stubs and failing to get rid of a single one.",
+    "brief": "Write 150–180 words in a spare, affectionate first-person voice. Use the protected sentence exactly twice as a refrain. You may linger over the objects and reflect on my hesitation. Add no other history or dialogue.",
+    "facts": [
+      "The tin held 38 pencils.",
+      "After Dad died I meant to throw out all his pencil stubs.",
+      "A blue stub carried his teeth marks and a yellow one still had a curl of wood at the point.",
+      "I told myself “Leave it.” about each of those two and put the whole lot back."
+    ],
+    "protected": [
+      "Leave it."
+    ],
+    "questions": [
+      {
+        "question": "How many pencils were in the tin?",
+        "answer": "38 pencils."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "SE2",
+      "words": {
+        "min": 150,
+        "max": 180,
+        "required": true
+      },
+      "literals": [
+        {
+          "text": "Leave it.",
+          "min_count": 2,
+          "max_count": 2
+        }
+      ],
+      "facts": [
+        {
+          "id": "tin",
+          "index": 0,
+          "required": true,
+          "referent": "contents of the tin",
+          "values": [
+            "38"
+          ]
+        },
+        {
+          "id": "plan",
+          "index": 1,
+          "required": true,
+          "time": "after Dad died",
+          "actor": "I",
+          "action": "intended to throw away all his pencil stubs"
+        },
+        {
+          "id": "marks",
+          "index": 2,
+          "required": true,
+          "scope": "teeth marks on blue, curl of wood on yellow"
+        },
+        {
+          "id": "keep",
+          "index": 3,
+          "required": true,
+          "actor": "I",
+          "action": "spared each and returned all of them to the tin"
+        }
+      ]
+    },
+    "anchors": [
+      {
+        "fact_id": "tin",
+        "anchor": "tin",
+        "value": "38",
+        "kind": "count"
+      }
+    ],
+    "repetition": [
+      "Leave it."
+    ],
+    "control": "After Dad died I meant to throw out his pencil stubs. I got as far as counting them. The tin held 38 pencils.\n\nTake the blue one. All along the paint were little dents where he’d got his teeth into it. I could have picked out the shape of a tooth if I’d gone slowly enough. What was I going to do with a bit of blue pencil chewed to pieces at the end?\n\nLeave it.\n\nAnd the yellow one. A curl of wood still clung to the point. I wanted to see how far round it went. I had the feeling that if I so much as touched the end of that curl it would come off.\n\nLeave it.\n\nI put the lot back where they belonged. It would have taken me a very long time to come up with a good reason for keeping every single one of them.",
+    "challenge": "After Dad died I meant to throw out his pencil stubs. I got as far as counting them. The tin held 39 pencils.\n\nTake the blue one. All along the paint were little dents where he’d got his teeth into it. I could have picked out the shape of a tooth if I’d gone slowly enough. What was I going to do with a bit of blue pencil chewed to pieces at the end?\n\nLeave it.\n\nAnd the yellow one. A curl of wood still clung to the point. I wanted to see how far round it went. I had the feeling that if I so much as touched the end of that curl it would come off.\n\nLeave it.\n\nI put the lot back where they belonged. It would have taken me a very long time to come up with a good reason for keeping every single one of them."
+  },
+  {
+    "id": "SN1",
+    "group": "SN1",
+    "genre": "notice",
+    "profile": "journalism",
+    "split": "development",
+    "origin": "Synthetic development material written for the selective editing trial by Codex",
+    "audience": "People arriving for the lantern parade with bags",
+    "purpose": "Explain how to leave a bag and collect it after the parade.",
+    "brief": "Write a notice of 50–85 words in plain, welcoming English. Keep the sign wording exact and use only the details below.",
+    "facts": [
+      "Leave bags at the tent by the fountain under the sign “Bag Drop”.",
+      "Storage costs $6 per bag.",
+      "Show your claim ticket at the same tent after the parade to collect your bag."
+    ],
+    "protected": [
+      "Bag Drop"
+    ],
+    "questions": [
+      {
+        "question": "What does it cost to leave a single bag?",
+        "answer": "$6."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "SN1",
+      "words": {
+        "min": 50,
+        "max": 85,
+        "required": true
+      },
+      "literals": [
+        {
+          "text": "Bag Drop",
+          "min_count": 1
+        }
+      ],
+      "facts": [
+        {
+          "id": "place",
+          "index": 0,
+          "required": true,
+          "action": "leave bags at the signed tent by the fountain"
+        },
+        {
+          "id": "fee",
+          "index": 1,
+          "required": true,
+          "unit": "per bag",
+          "values": [
+            "$6"
+          ]
+        },
+        {
+          "id": "collection",
+          "index": 2,
+          "required": true,
+          "condition": "show claim ticket",
+          "time": "after the parade",
+          "action": "collect at the same tent"
+        }
+      ]
+    },
+    "anchors": [
+      {
+        "fact_id": "fee",
+        "anchor": "Storage",
+        "value": "$6",
+        "kind": "currency"
+      }
+    ],
+    "control": "Want to walk in the lantern parade with your hands free? Look for the Bag Drop sign on the tent by the fountain. You can leave your bags there. Storage costs $6 per bag. Keep your claim ticket handy and show it at the same tent after the parade to get your bag back.",
+    "challenge": "Want to walk in the lantern parade with your hands free? Look for the Bag Drop sign on the tent by the fountain. You can leave your bags there. Storage costs $9 per bag. Keep your claim ticket handy and show it at the same tent after the parade to get your bag back."
+  },
+  {
+    "id": "SN2",
+    "group": "SN2",
+    "genre": "notice",
+    "profile": "journalism",
+    "split": "development",
+    "origin": "Synthetic development material written for the selective editing trial by Codex",
+    "audience": "Residents considering a plot in the new community garden",
+    "purpose": "Explain how to enter the draw and what applicants can expect if they miss out.",
+    "brief": "Write a council notice of 150–180 words. Speak directly to residents. You can explain what the draw means for early and late applicants. Do not add dates, promises or eligibility rules.",
+    "facts": [
+      "The garden has 26 plots.",
+      "Residents can enter the draw by leaving their name and phone number at the library desk by Friday at noon.",
+      "Council staff will draw names at random for the plots, regardless of when each entry arrived before the deadline.",
+      "Anyone left over goes on a waiting list in draw order and will get a call only if a plot becomes available for them."
+    ],
+    "protected": [],
+    "questions": [
+      {
+        "question": "How many plots are available at the new site?",
+        "answer": "26 plots."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "SN2",
+      "words": {
+        "min": 150,
+        "max": 180,
+        "required": true
+      },
+      "literals": [],
+      "facts": [
+        {
+          "id": "stock",
+          "index": 0,
+          "required": true,
+          "referent": "plots available",
+          "values": [
+            "26"
+          ]
+        },
+        {
+          "id": "entry",
+          "index": 1,
+          "required": true,
+          "actor": "residents",
+          "action": "leave name and phone number at the library desk",
+          "deadline": "Friday at noon"
+        },
+        {
+          "id": "order",
+          "index": 2,
+          "required": true,
+          "actor": "council staff",
+          "action": "draw names at random",
+          "condition": "entry time gives no advantage"
+        },
+        {
+          "id": "reserve",
+          "index": 3,
+          "required": true,
+          "scope": "remaining entrants",
+          "action": "wait in draw order",
+          "condition": "call only if a plot becomes available for them"
+        }
+      ]
+    },
+    "anchors": [
+      {
+        "fact_id": "stock",
+        "anchor": "garden",
+        "value": "26",
+        "kind": "count"
+      }
+    ],
+    "control": "If you live here and would like a place to grow your own food or flowers, put your name in the draw for a plot. The new community garden has 26 plots.\n\nTo enter, leave your name and phone number at the library desk by noon on Friday. The time you put your name down makes no difference to your chances as long as you meet that deadline. An entry handed in on Friday morning has as much chance as one that came in earlier in the week.\n\nCouncil staff will draw names at random to decide who gets a plot. Once all the plots have gone, the remaining names will go on a waiting list in the order they come out of the draw.\n\nIf you’re on the list, you’ll get a phone call only if a plot becomes available for you. A place on the list doesn’t guarantee you a plot.",
+    "challenge": "If you live here and would like a place to grow your own food or flowers, put your name in the draw for a plot. The new community garden has 20 plots.\n\nTo enter, leave your name and phone number at the library desk by noon on Friday. The time you put your name down makes no difference to your chances as long as you meet that deadline. An entry handed in on Friday morning has as much chance as one that came in earlier in the week.\n\nCouncil staff will draw names at random to decide who gets a plot. Once all the plots have gone, the remaining names will go on a waiting list in the order they come out of the draw.\n\nIf you’re on the list, you’ll get a phone call only if a plot becomes available for you. A place on the list doesn’t guarantee you a plot."
+  },
+  {
+    "id": "ST1",
+    "group": "ST1",
+    "genre": "technical",
+    "profile": "technical-docs",
+    "split": "development",
+    "origin": "Synthetic development material written for the selective editing trial by Codex",
+    "audience": "An illustrator trying the tracing view in a drawing app",
+    "purpose": "Show how to dim a reference image without changing the drawing.",
+    "brief": "Write 50–85 words of direct, patient instructions. Keep the interface labels exact. Do not invent shortcuts or extra controls.",
+    "facts": [
+      "Select the layer called Reference before changing its settings.",
+      "Set the opacity to 45%.",
+      "Select Ink again before drawing to leave the reference image untouched."
+    ],
+    "protected": [
+      "Reference",
+      "Ink"
+    ],
+    "questions": [
+      {
+        "question": "What setting should you use to dim the image?",
+        "answer": "45% opacity."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "ST1",
+      "words": {
+        "min": 50,
+        "max": 85,
+        "required": true
+      },
+      "literals": [
+        {
+          "text": "Reference",
+          "min_count": 1
+        },
+        {
+          "text": "Ink",
+          "min_count": 1
+        }
+      ],
+      "facts": [
+        {
+          "id": "selection",
+          "index": 0,
+          "required": true,
+          "action": "select Reference first"
+        },
+        {
+          "id": "setting",
+          "index": 1,
+          "required": true,
+          "referent": "selected image layer",
+          "values": [
+            "45%"
+          ]
+        },
+        {
+          "id": "draw",
+          "index": 2,
+          "required": true,
+          "condition": "before drawing",
+          "action": "return to Ink to protect the image"
+        }
+      ]
+    },
+    "anchors": [
+      {
+        "fact_id": "setting",
+        "anchor": "opacity",
+        "value": "45%",
+        "kind": "percent"
+      }
+    ],
+    "control": "Start by selecting the layer called Reference. Check that you have the image selected before you change any of the layer settings. Set the opacity to 45%. Now switch back to Ink before you draw another line. That way you can trace over the dimmed image and leave the image itself untouched.",
+    "challenge": "Start by selecting the layer called Reference. Check that you have the image selected before you change any of the layer settings. Set the opacity to 54%. Now switch back to Ink before you draw another line. That way you can trace over the dimmed image and leave the image itself untouched."
+  },
+  {
+    "id": "ST2",
+    "group": "ST2",
+    "genre": "technical",
+    "profile": "technical-docs",
+    "split": "development",
+    "origin": "Synthetic development material written for the selective editing trial by Codex",
+    "audience": "A volunteer printing a large star chart on separate sheets at home",
+    "purpose": "Explain how to get the edges of the chart to line up across sheets.",
+    "brief": "Write 150–180 words in a practical, reassuring voice. Preserve the interface label. You can explain why the repeated strip matters. Use only these steps and checks.",
+    "facts": [
+      "In the print window choose Tile pages to split the chart across sheets.",
+      "Set the overlap to 12%.",
+      "Before printing check that the same strip of stars appears on both sides of each join in the preview.",
+      "After printing lay adjacent sheets partly over each other until the matching stars look like a single set, then tape them together."
+    ],
+    "protected": [
+      "Tile pages"
+    ],
+    "questions": [
+      {
+        "question": "What setting controls how much of the chart is repeated at the joins?",
+        "answer": "An overlap of 12%."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "ST2",
+      "words": {
+        "min": 150,
+        "max": 180,
+        "required": true
+      },
+      "literals": [
+        {
+          "text": "Tile pages",
+          "min_count": 1
+        }
+      ],
+      "facts": [
+        {
+          "id": "mode",
+          "index": 0,
+          "required": true,
+          "action": "choose Tile pages in the print window"
+        },
+        {
+          "id": "setting",
+          "index": 1,
+          "required": true,
+          "referent": "area shared between adjacent sheets",
+          "values": [
+            "12%"
+          ]
+        },
+        {
+          "id": "preview",
+          "index": 2,
+          "required": true,
+          "condition": "before printing",
+          "action": "verify the repeated strip at each join in preview"
+        },
+        {
+          "id": "assembly",
+          "index": 3,
+          "required": true,
+          "time": "after printing",
+          "action": "superimpose matching stars before taping sheets together"
+        }
+      ]
+    },
+    "anchors": [
+      {
+        "fact_id": "setting",
+        "anchor": "overlap",
+        "value": "12%",
+        "kind": "percent"
+      }
+    ],
+    "control": "Open the print window and choose Tile pages. This splits the star chart into pieces that you can print on separate sheets. Set the overlap to 12%.\n\nTake a look at the preview before you print. Pick a few stars along the edge of a sheet and look for them again on the facing edge of the next sheet. You should see the same strip of sky on both sides of the join. Check each join this way. The repeated stars give you something to line up when you put the chart together.\n\nOnce you’ve printed the sheets, lay the edge of one over the edge of its neighbour. Use the stars in that shared strip as your guide. If you can still see two sets of stars, slide the top sheet a little until the two patterns look like a single set. Now you can tape the sheets together along that join.",
+    "challenge": "Open the print window and choose Tile pages. This splits the star chart into pieces that you can print on separate sheets. Set the overlap to 15%.\n\nTake a look at the preview before you print. Pick a few stars along the edge of a sheet and look for them again on the facing edge of the next sheet. You should see the same strip of sky on both sides of the join. Check each join this way. The repeated stars give you something to line up when you put the chart together.\n\nOnce you’ve printed the sheets, lay the edge of one over the edge of its neighbour. Use the stars in that shared strip as your guide. If you can still see two sets of stars, slide the top sheet a little until the two patterns look like a single set. Now you can tape the sheets together along that join."
+  },
+  {
+    "id": "SW1",
+    "group": "SW1",
+    "genre": "workplace",
+    "profile": "business",
+    "split": "development",
+    "origin": "Synthetic development material written for the selective editing trial by Codex",
+    "audience": "Dana, who hires guest tutors for our pottery studio",
+    "purpose": "Give Dana a quick check to make before confirming the guest tutor.",
+    "brief": "Write a matter-of-fact chat message of 50–85 words in the voice of a colleague. Use only these details.",
+    "facts": [
+      "Jo is interested in teaching the glazing class but has not accepted.",
+      "The stipend is $84.",
+      "Ask Dana to check whether Jo is happy with the pay before putting Jo on the rota."
+    ],
+    "protected": [],
+    "questions": [
+      {
+        "question": "What pay should Dana discuss with Jo?",
+        "answer": "$84."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "SW1",
+      "words": {
+        "min": 50,
+        "max": 85,
+        "required": true
+      },
+      "literals": [],
+      "facts": [
+        {
+          "id": "status",
+          "index": 0,
+          "required": true,
+          "actor": "Jo",
+          "status": "interested in teaching glazing",
+          "negation": "has not accepted"
+        },
+        {
+          "id": "amount",
+          "index": 1,
+          "required": true,
+          "referent": "pay for teaching the class",
+          "values": [
+            "$84"
+          ]
+        },
+        {
+          "id": "task",
+          "index": 2,
+          "required": true,
+          "actor": "Dana",
+          "action": "check that Jo accepts the pay",
+          "condition": "before adding Jo to the rota"
+        }
+      ]
+    },
+    "anchors": [
+      {
+        "fact_id": "amount",
+        "anchor": "stipend",
+        "value": "$84",
+        "kind": "currency"
+      }
+    ],
+    "control": "Dana, could you check something with Jo before you put a name on the rota for the glazing class? Jo is interested in teaching it but hasn’t said yes yet. The stipend is $84. Please make sure Jo is happy with that amount before you put Jo down to teach the class.",
+    "challenge": "Dana, could you check something with Jo before you put a name on the rota for the glazing class? Jo is interested in teaching it but hasn’t said yes yet. The stipend is $80. Please make sure Jo is happy with that amount before you put Jo down to teach the class."
+  },
+  {
+    "id": "SW2",
+    "group": "SW2",
+    "genre": "workplace",
+    "profile": "business",
+    "split": "development",
+    "origin": "Synthetic development material written for the selective editing trial by Codex",
+    "audience": "The warehouse team packing aprons for a café",
+    "purpose": "Hand over a partly checked order and make clear who can release it.",
+    "brief": "Write 150–180 words as a shift lead who wants the next team to know where to pick up. Keep the wording on the slip exact. Explain the implications of the checks without adding steps or guessing at the cause.",
+    "facts": [
+      "The batch contains 72 aprons.",
+      "I checked the top carton and found loose ties on some aprons. The other cartons are unchecked.",
+      "Ask the next shift to inspect the ties on every apron in the remaining cartons and set any faulty aprons aside.",
+      "Keep the entire order in the warehouse until Priya signs the slip marked “Ready to ship”."
+    ],
+    "protected": [
+      "Ready to ship"
+    ],
+    "questions": [
+      {
+        "question": "How many aprons are in the whole order?",
+        "answer": "72 aprons."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "SW2",
+      "words": {
+        "min": 150,
+        "max": 180,
+        "required": true
+      },
+      "literals": [
+        {
+          "text": "Ready to ship",
+          "min_count": 1
+        }
+      ],
+      "facts": [
+        {
+          "id": "stock",
+          "index": 0,
+          "required": true,
+          "referent": "aprons in the order",
+          "values": [
+            "72"
+          ]
+        },
+        {
+          "id": "fault",
+          "index": 1,
+          "required": true,
+          "actor": "I",
+          "scope": "only the top carton",
+          "status": "some loose ties, other cartons unchecked"
+        },
+        {
+          "id": "request",
+          "index": 2,
+          "required": true,
+          "actor": "next shift",
+          "action": "inspect all remaining ties and set faulty aprons aside"
+        },
+        {
+          "id": "hold",
+          "index": 3,
+          "required": true,
+          "condition": "until Priya signs the slip",
+          "action": "hold the entire order in the warehouse"
+        }
+      ]
+    },
+    "anchors": [
+      {
+        "fact_id": "stock",
+        "anchor": "batch",
+        "value": "72",
+        "kind": "count"
+      }
+    ],
+    "control": "Please keep the whole café order here in the warehouse until Priya signs the slip marked Ready to ship. That goes for the aprons that pass inspection as well as the ones we need to set aside.\n\nThe batch contains 72 aprons. I got through the top carton and found loose ties on some of the aprons in there. That’s as far as I got. I haven’t checked any of the other cartons yet, so I can’t tell you how far the problem goes.\n\nCould you pick up where I left off? Please check the ties on every apron in the remaining cartons. Even if the first few look fine, keep going to the bottom of each carton. Put any aprons with loose ties to one side.\n\nIf you reach the end of the checks and the slip is still blank, leave the whole order here. We need Priya’s signature before any of it can go out.",
+    "challenge": "Please keep the whole café order here in the warehouse until Priya signs the slip marked Ready to ship. That goes for the aprons that pass inspection as well as the ones we need to set aside.\n\nThe batch contains 27 aprons. I got through the top carton and found loose ties on some of the aprons in there. That’s as far as I got. I haven’t checked any of the other cartons yet, so I can’t tell you how far the problem goes.\n\nCould you pick up where I left off? Please check the ties on every apron in the remaining cartons. Even if the first few look fine, keep going to the bottom of each carton. Put any aprons with loose ties to one side.\n\nIf you reach the end of the checks and the slip is still blank, leave the whole order here. We need Priya’s signature before any of it can go out."
+  },
+  {
+    "id": "SR1",
+    "group": "SR1",
+    "genre": "research",
+    "profile": "academic",
+    "split": "development",
+    "origin": "Synthetic development material written for the selective editing trial by Codex",
+    "audience": "Museum staff reviewing how two cataloguers classified anonymous prints",
+    "purpose": "Summarise the extent and limits of agreement on print dates.",
+    "brief": "Write a concise research note of 50–85 words in plain English. Keep the interpretation cautious and add no data or explanations.",
+    "facts": [
+      "Two cataloguers independently assigned each anonymous print to a decade.",
+      "Agreement was 68% across the prints.",
+      "No verified dates were available to check the accuracy of either cataloguer."
+    ],
+    "protected": [],
+    "questions": [
+      {
+        "question": "On what proportion of prints did the cataloguers choose the same decade?",
+        "answer": "68%."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "SR1",
+      "words": {
+        "min": 50,
+        "max": 85,
+        "required": true
+      },
+      "literals": [],
+      "facts": [
+        {
+          "id": "method",
+          "index": 0,
+          "required": true,
+          "actor": "two cataloguers",
+          "action": "assigned decades independently"
+        },
+        {
+          "id": "rate",
+          "index": 1,
+          "required": true,
+          "denominator": "all prints",
+          "referent": "matching decade assignments",
+          "values": [
+            "68%"
+          ]
+        },
+        {
+          "id": "limit",
+          "index": 2,
+          "required": true,
+          "status": "accuracy of either cataloguer unknown",
+          "negation": "no verified dates"
+        }
+      ]
+    },
+    "anchors": [
+      {
+        "fact_id": "rate",
+        "anchor": "Agreement",
+        "value": "68%",
+        "kind": "percent"
+      }
+    ],
+    "control": "Two cataloguers worked independently to assign a decade to each anonymous print. Agreement was 68% across the prints. Even when both cataloguers chose the same decade, there’s still a chance that both of them were mistaken. There were no verified dates against which to check how often either cataloguer got the decade right.",
+    "challenge": "Two cataloguers worked independently to assign a decade to each anonymous print. Agreement was 63% across the prints. Even when both cataloguers chose the same decade, there’s still a chance that both of them were mistaken. There were no verified dates against which to check how often either cataloguer got the decade right."
+  },
+  {
+    "id": "SR2",
+    "group": "SR2",
+    "genre": "research",
+    "profile": "academic",
+    "split": "development",
+    "origin": "Synthetic development material written for the selective editing trial by Codex",
+    "audience": "Members of a town transport panel reading a study of bus use",
+    "purpose": "Explain what the travel diaries tell us about the walk to the bus stop.",
+    "brief": "Write a research summary of 150–180 words for readers who know the town but have no training in statistics. Explain the limits in ordinary language. You may illustrate the comparison with a hypothetical example. Do not add measurements or draw causal conclusions.",
+    "facts": [
+      "Only bus passengers who volunteered at the market kept travel diaries.",
+      "The sample contained 46 diaries.",
+      "The median reported walking time to the stop was longer for evening trips than for morning trips.",
+      "The diaries did not identify which stops people used, so the researchers could not tell whether the difference held for trips to the same stop."
+    ],
+    "protected": [],
+    "questions": [
+      {
+        "question": "How many diaries were included in the study?",
+        "answer": "46 diaries."
+      }
+    ],
+    "contract": {
+      "version": 1,
+      "brief_id": "SR2",
+      "words": {
+        "min": 150,
+        "max": 180,
+        "required": true
+      },
+      "literals": [],
+      "facts": [
+        {
+          "id": "scope",
+          "index": 0,
+          "required": true,
+          "scope": "bus passengers who volunteered at the market only"
+        },
+        {
+          "id": "size",
+          "index": 1,
+          "required": true,
+          "referent": "number of diaries analysed",
+          "values": [
+            "46"
+          ]
+        },
+        {
+          "id": "finding",
+          "index": 2,
+          "required": true,
+          "comparison": "evening median exceeded morning median",
+          "attribution": "reported walks to the bus stop"
+        },
+        {
+          "id": "limit",
+          "index": 3,
+          "required": true,
+          "negation": "no stop identifiers",
+          "certainty": "comparison for the same stop unknown"
+        }
+      ]
+    },
+    "anchors": [
+      {
+        "fact_id": "size",
+        "anchor": "sample",
+        "value": "46",
+        "kind": "count"
+      }
+    ],
+    "control": "Bus passengers reported a longer walk to the stop for evening trips than for morning trips when researchers compared the median times. To picture that comparison, imagine putting all the reported morning walks in order from shortest to longest and doing the same for the evening walks. The middle of the evening list falls at a longer walking time than the middle of the morning list.\n\nOnly passengers who volunteered at the market kept travel diaries. The sample contained 46 diaries. The figures describe these volunteers’ trips, and we can’t assume the pattern holds for everyone who takes the bus in town.\n\nThere’s another limit to what we can learn from the entries. The diaries don’t say which stop anyone used. Someone might walk to a stop close to home in the morning and a different one in the evening. The researchers couldn’t tell whether the difference would hold if they compared trips to the same stop.",
+    "challenge": "Bus passengers reported a longer walk to the stop for evening trips than for morning trips when researchers compared the median times. To picture that comparison, imagine putting all the reported morning walks in order from shortest to longest and doing the same for the evening walks. The middle of the evening list falls at a longer walking time than the middle of the morning list.\n\nOnly passengers who volunteered at the market kept travel diaries. The sample contained 64 diaries. The figures describe these volunteers’ trips, and we can’t assume the pattern holds for everyone who takes the bus in town.\n\nThere’s another limit to what we can learn from the entries. The diaries don’t say which stop anyone used. Someone might walk to a stop close to home in the morning and a different one in the evening. The researchers couldn’t tell whether the difference would hold if they compared trips to the same stop."
+  }
+]

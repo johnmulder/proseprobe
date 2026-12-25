@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- An offline benchmark for comparing edits to drafts from local models.
+  It exports requests and blinded reading packets and scores saved responses.
+- [Guidance for editing with local models](docs/agent-integration.md#a-single-pass-with-a-local-model)
+  covers one edit from the brief and draft, a source check and a separate
+  review of findings. The five profiles retain their existing selections.
 - Experimental C010 explicit return-documentation conflicts and opt-in M012
   local Markdown files/fragments under an explicit project root.
 - Source-bound review packets, actual runtime/diagnostic benchmark identities,
@@ -103,6 +108,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- G002 checks word boundaries. G003 recognizes common lists with a shared
+  verb. S002 respects sentence and code boundaries. G011 and G012 retain
+  phrases across soft wraps. Literal contraction checks accept curly apostrophes.
+- V001, V009, V011 and G029 withhold more suggestions that would change
+  meaning or break a sentence. G029 can ask about certainty. Review stale
+  entries with `baseline summary` after upgrading.
 - Markdown fences and raw HTML no longer hide later prose through nested
   syntax. Phrase checks respect masked code and real word boundaries.
 - Baselines and evaluation use scanner line boundaries. File changes or read

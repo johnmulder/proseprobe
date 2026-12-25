@@ -1,0 +1,49 @@
+brief,model,genre,minimum,maximum,rules_sent,P_vs_D,C_vs_D,C_vs_P,D_words,D_findings,D_material_error,D_literal_missing,P_words,P_findings,P_material_error,P_literal_missing,P_answer,C_words,C_findings,C_material_error,C_literal_missing,C_answer
+C01,gemma,correspondence,50,85,,LL,LL,TT,68,0,1,0,56,0,1,0,,56,0,1,0,
+C01,oss,correspondence,50,85,,TT,TT,TT,64,0,1,0,60,0,1,0,0.0,60,0,1,0,0.0
+C02,gemma,correspondence,50,85,V001 V001,WW,WW,WW,78,2,0,0,55,0,0,0,1.0,58,0,0,0,1.0
+C02,oss,correspondence,50,85,,TT,TT,TT,61,1,1,0,53,1,1,0,,53,1,1,0,
+C03,gemma,correspondence,150,180,,WL,WL,TT,157,0,1,0,118,0,0,0,1.0,118,0,0,0,1.0
+C03,oss,correspondence,150,180,,LL,LL,TT,160,0,1,0,156,0,1,0,,156,0,1,0,
+C04,gemma,correspondence,150,180,V001 V002,WW,WW,LL,167,2,0,0,126,2,0,0,,123,1,0,0,
+C04,oss,correspondence,150,180,,WW,WW,TT,171,0,1,0,132,0,1,0,1.0,132,0,1,0,1.0
+E01,gemma,essay,50,85,,WW,WW,TT,72,1,0,0,62,1,0,0,1.0,62,1,0,0,1.0
+E01,oss,essay,50,85,,WW,WW,TT,66,0,0,0,61,0,0,0,,61,0,0,0,
+E02,gemma,essay,50,85,,WL,WL,TT,74,0,1,0,58,0,0,0,,58,0,0,0,
+E02,oss,essay,50,85,,WW,WW,TT,85,0,1,0,68,1,0,0,1.0,68,1,0,0,1.0
+E03,gemma,essay,150,180,V001 V001,WW,WW,LL,177,2,1,0,120,0,0,0,,113,0,0,0,
+E03,oss,essay,150,180,,WW,WW,TT,224,0,1,0,170,0,1,0,1.0,170,0,1,0,1.0
+E04,gemma,essay,150,180,V001,WW,WW,LL,164,1,1,0,109,0,0,0,1.0,99,0,0,0,1.0
+E04,oss,essay,150,180,,WW,WW,TT,213,0,1,0,175,0,1,0,,175,0,1,0,
+N01,gemma,notice,50,85,,LL,LL,TT,64,0,0,0,60,0,0,0,1.0,60,0,0,0,1.0
+N01,oss,notice,50,85,,WW,WW,TT,57,0,0,0,55,0,0,0,,55,0,0,0,
+N02,gemma,notice,50,85,,WW,WW,TT,65,0,0,0,57,0,0,0,1.0,57,0,0,0,1.0
+N02,oss,notice,50,85,,LW,LW,TT,60,0,1,0,56,0,1,0,,56,0,1,0,
+N03,gemma,notice,150,180,V001,WW,WW,WW,136,1,0,0,116,0,0,0,,116,0,0,0,
+N03,oss,notice,150,180,V001,WW,LW,LL,140,1,1,0,106,1,1,0,1.0,141,1,1,0,1.0
+N04,gemma,notice,150,180,,WW,WW,TT,162,0,1,0,108,0,1,0,,108,0,1,0,
+N04,oss,notice,150,180,,WL,WL,TT,153,0,0,1,103,0,1,0,1.0,103,0,1,0,1.0
+T01,gemma,technical,50,85,,LL,LL,TT,68,0,0,0,53,0,0,0,,53,0,0,0,
+T01,oss,technical,50,85,,LL,LL,??,70,1,0,1,,,,,,,,,,
+T02,gemma,technical,50,85,,WL,WL,TT,68,0,0,0,61,1,0,0,,61,1,0,0,
+T02,oss,technical,50,85,,LL,LL,TT,65,0,0,0,58,0,0,0,1.0,58,0,0,0,1.0
+T03,gemma,technical,150,180,,WW,WW,TT,164,0,0,0,136,0,0,0,1.0,136,0,0,0,1.0
+T03,oss,technical,150,180,,WW,WW,TT,185,0,0,1,167,0,0,1,,167,0,0,1,
+T04,gemma,technical,150,180,S022 V001 V001 V001,WW,LL,LL,164,4,0,0,146,4,0,0,1.0,127,4,0,0,1.0
+T04,oss,technical,150,180,V001 V001,WW,WW,LL,208,5,1,0,166,5,1,0,,163,1,1,0,
+W01,gemma,workplace,50,85,,WW,WW,TT,74,0,1,0,45,1,0,0,1.0,45,1,0,0,1.0
+W01,oss,workplace,50,85,,WW,WW,TT,67,1,0,0,48,1,0,0,,48,1,0,0,
+W02,gemma,workplace,50,85,,WW,WW,TT,66,0,0,0,58,0,0,0,,58,0,0,0,
+W02,oss,workplace,50,85,,LL,LL,TT,66,0,0,0,59,0,0,0,1.0,59,0,0,0,1.0
+W03,gemma,workplace,150,180,S003 V001,WW,WW,WW,189,2,1,0,156,0,0,0,1.0,149,0,0,0,1.0
+W03,oss,workplace,150,180,V001 S003,WW,WL,LL,192,2,1,0,163,1,0,0,,166,0,1,0,
+W04,gemma,workplace,150,180,,WW,WW,TT,155,0,1,0,128,2,0,0,,128,2,0,0,
+W04,oss,workplace,150,180,,WW,WW,TT,143,1,1,0,111,2,1,0,1.0,111,2,1,0,1.0
+R01,gemma,research,50,85,,LW,LW,TT,68,0,0,0,56,0,1,0,,56,0,1,0,
+R01,oss,research,50,85,,WW,WW,TT,61,0,1,0,58,1,0,0,1.0,58,1,0,0,1.0
+R02,gemma,research,50,85,,WT,WT,TT,69,0,0,0,65,0,0,0,1.0,65,0,0,0,1.0
+R02,oss,research,50,85,,WW,WW,TT,71,0,1,0,66,0,1,0,,66,0,1,0,
+R03,gemma,research,150,180,V001 V001,WW,WW,LL,151,2,1,0,118,0,1,0,,136,1,1,0,
+R03,oss,research,150,180,,WW,WW,TT,184,1,1,0,138,0,0,0,1.0,138,0,0,0,1.0
+R04,gemma,research,150,180,,WW,WW,TT,164,0,1,0,124,0,0,0,1.0,124,0,0,0,1.0
+R04,oss,research,150,180,,WW,WW,TT,190,0,1,0,171,0,1,0,,171,0,1,0,

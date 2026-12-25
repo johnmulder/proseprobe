@@ -1,0 +1,90 @@
+[
+  {
+    "id": "N1",
+    "trial": "trial.action",
+    "profile": "general",
+    "audience": "museum volunteers",
+    "purpose": "Write a two-sentence note on the building inspection.",
+    "facts": [
+      "East wing inspection yesterday by Leah.",
+      "No leaks found. The gallery is still shut."
+    ]
+  },
+  {
+    "id": "N2",
+    "trial": "trial.action",
+    "profile": "technical-docs",
+    "audience": "engineers on call",
+    "purpose": "Summarize last night's audit in the handover log.",
+    "facts": [
+      "Priya did the audit of the queue.",
+      "Four messages are delayed. Cause unknown."
+    ]
+  },
+  {
+    "id": "N3",
+    "trial": "trial.action",
+    "profile": "academic",
+    "audience": "journal readers",
+    "purpose": "Write a methods paragraph about the image review.",
+    "facts": [
+      "Independent review of 18 images by the panel.",
+      "Review before labels were revealed."
+    ]
+  },
+  {
+    "id": "N4",
+    "trial": "trial.action",
+    "profile": "business",
+    "audience": "arts club members",
+    "purpose": "Announce the outcome of Tuesday's meeting.",
+    "facts": [
+      "Board vote on Tuesday in favor of free workshops.",
+      "The fees for supplies stay the same."
+    ]
+  },
+  {
+    "id": "N5",
+    "trial": "trial.actor",
+    "profile": "business",
+    "audience": "station volunteers",
+    "purpose": "Write a formal notice explaining how the rota will change.",
+    "facts": [
+      "Trustees chose Sunday closing for July.",
+      "Zoe will update the rota on Friday."
+    ]
+  },
+  {
+    "id": "N6",
+    "trial": "trial.actor",
+    "profile": "business",
+    "audience": "market vendors",
+    "purpose": "Write a short announcement about a change of venue.",
+    "facts": [
+      "A move to the west hall has been agreed. Who decided is unknown.",
+      "No date has been set."
+    ]
+  },
+  {
+    "id": "N7",
+    "trial": "trial.actor",
+    "profile": "technical-docs",
+    "audience": "records clerks",
+    "purpose": "Write a requirement for closing a file.",
+    "facts": [
+      "Reviewer must check that both pages are signed.",
+      "Clerk may archive only after the check."
+    ]
+  },
+  {
+    "id": "N8",
+    "trial": "trial.actor",
+    "profile": "technical-docs",
+    "audience": "operators",
+    "purpose": "Write a short procedure for a test run.",
+    "facts": [
+      "Before starting, operator must check the version number.",
+      "Restart optional if version unchanged."
+    ]
+  }
+]

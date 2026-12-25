@@ -5,6 +5,10 @@ precision and recall. It complements unit tests: unit tests prove that a pattern
 can fire, while this corpus records whether findings are correct in surrounding
 technical, academic, business, journalistic, changelog, and Python content.
 
+To measure how scanner feedback affects a revision, follow the
+[local editing benchmark](local-editing.md). It uses separate development
+briefs and blinded reader comparisons.
+
 ## Evaluation policy
 
 `make rule-quality` retains the historical all-rules measurement with

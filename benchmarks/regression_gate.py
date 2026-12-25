@@ -51,7 +51,7 @@ def policy_identity(config: Config, root: Path) -> dict[str, Any]:
     values.pop("source_path")
     if values.get("project_root") is not None:
         values["project_root"] = Path(values["project_root"])
-    return normalize(values)
+    return {key: normalize(item) for key, item in values.items()}
 
 
 def _identity(row: dict[str, Any]) -> str:

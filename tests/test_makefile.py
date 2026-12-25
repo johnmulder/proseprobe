@@ -177,6 +177,20 @@ def test_clean_dry_run_removes_known_generated_artifacts() -> None:
     assert ".venv" not in clean_script
 
 
+def test_clean_preserves_private_evaluation_inputs(tmp_path: Path) -> None:
+    for directory in (".cache", "downloads"):
+        folder = tmp_path / directory
+        folder.mkdir()
+        (folder / "answers.json").write_text("{}")
+        (folder / "sample.pyc").touch()
+
+    subprocess.run(["make", "-f", str(MAKEFILE), "clean"], cwd=tmp_path, check=True)
+
+    for directory in (".cache", "downloads"):
+        assert (tmp_path / directory / "answers.json").read_text() == "{}"
+        assert (tmp_path / directory / "sample.pyc").exists()
+
+
 def test_readme_development_section_prefers_make_targets() -> None:
     """README development commands should point users at the Makefile."""
     readme = (ROOT / "README.md").read_text()

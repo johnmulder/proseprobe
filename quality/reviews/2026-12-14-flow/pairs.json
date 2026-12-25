@@ -1,0 +1,1598 @@
+[
+  {
+    "id": "A1a",
+    "trial": "trial.terms",
+    "profile": "business",
+    "audience": "new employees",
+    "purpose": "Explain the planning step.",
+    "facts": [
+      "QBR stands for quarterly business review.",
+      "Use that review to set a target for annual recurring revenue (ARR)."
+    ],
+    "questions": [
+      {
+        "question": "What is QBR?",
+        "answer": "Quarterly business review."
+      }
+    ],
+    "group": "A1",
+    "draft": "Use the QBR to set the ARR target.",
+    "known": []
+  },
+  {
+    "id": "A1b",
+    "trial": "trial.terms",
+    "profile": "business",
+    "audience": "new employees",
+    "purpose": "Explain the planning step.",
+    "facts": [
+      "QBR stands for quarterly business review.",
+      "Use that review to set a target for annual recurring revenue (ARR)."
+    ],
+    "questions": [],
+    "group": "A1",
+    "draft": "Use the quarterly business review (QBR) to set the annual recurring revenue (ARR) target.",
+    "known": []
+  },
+  {
+    "id": "A2a",
+    "trial": "trial.terms",
+    "profile": "general",
+    "audience": "new volunteers",
+    "purpose": "Explain what to bring.",
+    "facts": [
+      "Bring a volunteer log book (VLB) to orientation."
+    ],
+    "questions": [
+      {
+        "question": "What does VLB stand for?",
+        "answer": "Volunteer log book."
+      }
+    ],
+    "group": "A2",
+    "draft": "Bring the VLB to orientation.",
+    "known": []
+  },
+  {
+    "id": "A2b",
+    "trial": "trial.terms",
+    "profile": "general",
+    "audience": "new volunteers",
+    "purpose": "Explain what to bring.",
+    "facts": [
+      "Bring a volunteer log book (VLB) to orientation."
+    ],
+    "questions": [],
+    "group": "A2",
+    "draft": "Bring the VLB (volunteer log book) to orientation.",
+    "known": []
+  },
+  {
+    "id": "A3a",
+    "trial": "trial.terms",
+    "profile": "technical-docs",
+    "audience": "first-time operators",
+    "purpose": "Explain the export step.",
+    "facts": [
+      "Save the parts request list (PRL) as a PDF."
+    ],
+    "questions": [
+      {
+        "question": "What list should be saved?",
+        "answer": "The parts request list."
+      }
+    ],
+    "group": "A3",
+    "draft": "Save the PRL as a PDF.",
+    "known": [
+      "PDF"
+    ]
+  },
+  {
+    "id": "A3b",
+    "trial": "trial.terms",
+    "profile": "technical-docs",
+    "audience": "first-time operators",
+    "purpose": "Explain the export step.",
+    "facts": [
+      "Save the parts request list (PRL) as a PDF."
+    ],
+    "questions": [],
+    "group": "A3",
+    "draft": "Open the parts request list (PRL). Save the PRL as a PDF.",
+    "known": [
+      "PDF"
+    ]
+  },
+  {
+    "id": "A4a",
+    "trial": "trial.terms",
+    "profile": "business",
+    "audience": "team leads who know KPI",
+    "purpose": "Explain the reporting task.",
+    "facts": [
+      "Use the daily summary report (DSR) to check each KPI."
+    ],
+    "questions": [
+      {
+        "question": "Which report is needed?",
+        "answer": "Daily summary report."
+      }
+    ],
+    "group": "A4",
+    "draft": "Use the DSR to check each KPI.",
+    "known": [
+      "KPI"
+    ]
+  },
+  {
+    "id": "A4b",
+    "trial": "trial.terms",
+    "profile": "business",
+    "audience": "team leads who know KPI",
+    "purpose": "Explain the reporting task.",
+    "facts": [
+      "Use the daily summary report (DSR) to check each KPI."
+    ],
+    "questions": [],
+    "group": "A4",
+    "draft": "Use the daily summary report to check each KPI.",
+    "known": [
+      "KPI"
+    ]
+  },
+  {
+    "id": "A5a",
+    "trial": "trial.terms",
+    "profile": "technical-docs",
+    "audience": "new analysts",
+    "purpose": "Explain the limit.",
+    "facts": [
+      "The data retention window (DRW) lasts two days."
+    ],
+    "questions": [
+      {
+        "question": "How long does the window last?",
+        "answer": "Two days."
+      }
+    ],
+    "group": "A5",
+    "draft": "The DRW lasts two days. Check the DRW.",
+    "known": []
+  },
+  {
+    "id": "A5b",
+    "trial": "trial.terms",
+    "profile": "technical-docs",
+    "audience": "new analysts",
+    "purpose": "Explain the limit.",
+    "facts": [
+      "The data retention window (DRW) lasts two days."
+    ],
+    "questions": [],
+    "group": "A5",
+    "draft": "The data retention window (DRW) lasts two days.",
+    "known": []
+  },
+  {
+    "id": "A6a",
+    "trial": "trial.terms",
+    "profile": "general",
+    "audience": "new members",
+    "purpose": "Show how to find the schedule.",
+    "facts": [
+      "The class times page (CTP) lists start times."
+    ],
+    "questions": [
+      {
+        "question": "Where are start times listed?",
+        "answer": "On the class times page."
+      }
+    ],
+    "group": "A6",
+    "draft": "The CTP lists start times.",
+    "known": []
+  },
+  {
+    "id": "A6b",
+    "trial": "trial.terms",
+    "profile": "general",
+    "audience": "new members",
+    "purpose": "Show how to find the schedule.",
+    "facts": [
+      "The class times page (CTP) lists start times."
+    ],
+    "questions": [],
+    "group": "A6",
+    "draft": "The class times page lists start times.",
+    "known": []
+  },
+  {
+    "id": "R1a",
+    "trial": "trial.reference",
+    "profile": "technical-docs",
+    "audience": "station staff",
+    "purpose": "Summarize a conversation.",
+    "facts": [
+      "Nina told Sara that Sara had missed the train."
+    ],
+    "questions": [
+      {
+        "question": "Who missed the train?",
+        "answer": "Sara."
+      }
+    ],
+    "group": "R1",
+    "draft": "Nina told Sara that she had missed the train.",
+    "known": []
+  },
+  {
+    "id": "R1b",
+    "trial": "trial.reference",
+    "profile": "technical-docs",
+    "audience": "station staff",
+    "purpose": "Summarize a conversation.",
+    "facts": [
+      "Nina told Sara that Sara had missed the train."
+    ],
+    "questions": [],
+    "group": "R1",
+    "draft": "Nina told Sara that Sara had missed the train.",
+    "known": []
+  },
+  {
+    "id": "R2a",
+    "trial": "trial.reference",
+    "profile": "technical-docs",
+    "audience": "project staff",
+    "purpose": "Report a handover.",
+    "facts": [
+      "Ravi told Neil that Ravi had sent the forms."
+    ],
+    "questions": [
+      {
+        "question": "Who sent the forms?",
+        "answer": "Ravi."
+      }
+    ],
+    "group": "R2",
+    "draft": "Ravi told Neil that he had sent the forms.",
+    "known": []
+  },
+  {
+    "id": "R2b",
+    "trial": "trial.reference",
+    "profile": "technical-docs",
+    "audience": "project staff",
+    "purpose": "Report a handover.",
+    "facts": [
+      "Ravi told Neil that Ravi had sent the forms."
+    ],
+    "questions": [],
+    "group": "R2",
+    "draft": "Ravi sent the forms and told Neil.",
+    "known": []
+  },
+  {
+    "id": "R3a",
+    "trial": "trial.reference",
+    "profile": "technical-docs",
+    "audience": "technicians",
+    "purpose": "Explain why a restart is needed.",
+    "facts": [
+      "The cache is full. The link is slow.",
+      "Only the full cache requires a restart."
+    ],
+    "questions": [
+      {
+        "question": "What requires a restart?",
+        "answer": "The full cache."
+      }
+    ],
+    "group": "R3",
+    "draft": "The cache is full and the link is slow. This means a restart is needed.",
+    "known": []
+  },
+  {
+    "id": "R3b",
+    "trial": "trial.reference",
+    "profile": "technical-docs",
+    "audience": "technicians",
+    "purpose": "Explain why a restart is needed.",
+    "facts": [
+      "The cache is full. The link is slow.",
+      "Only the full cache requires a restart."
+    ],
+    "questions": [],
+    "group": "R3",
+    "draft": "The link is slow. The cache is full. This means a restart is needed.",
+    "known": []
+  },
+  {
+    "id": "R4a",
+    "trial": "trial.reference",
+    "profile": "technical-docs",
+    "audience": "rental staff",
+    "purpose": "Explain the delay.",
+    "facts": [
+      "The scanner stopped, causing delays. The printer jammed separately."
+    ],
+    "questions": [
+      {
+        "question": "What caused delays?",
+        "answer": "The scanner stopped."
+      }
+    ],
+    "group": "R4",
+    "draft": "The printer jammed and the scanner stopped. This causes delays.",
+    "known": []
+  },
+  {
+    "id": "R4b",
+    "trial": "trial.reference",
+    "profile": "technical-docs",
+    "audience": "rental staff",
+    "purpose": "Explain the delay.",
+    "facts": [
+      "The scanner stopped, causing delays. The printer jammed separately."
+    ],
+    "questions": [],
+    "group": "R4",
+    "draft": "The printer jammed. The scanner stopped. This means a delay.",
+    "known": []
+  },
+  {
+    "id": "R5a",
+    "trial": "trial.reference",
+    "profile": "technical-docs",
+    "audience": "new operators",
+    "purpose": "Explain the storage choices.",
+    "facts": [
+      "Both local and remote storage work. Only remote storage costs extra."
+    ],
+    "questions": [
+      {
+        "question": "Which costs extra?",
+        "answer": "Remote storage."
+      }
+    ],
+    "group": "R5",
+    "draft": "Local and remote storage both work. The latter costs extra.",
+    "known": []
+  },
+  {
+    "id": "R5b",
+    "trial": "trial.reference",
+    "profile": "technical-docs",
+    "audience": "new operators",
+    "purpose": "Explain the storage choices.",
+    "facts": [
+      "Both local and remote storage work. Only remote storage costs extra."
+    ],
+    "questions": [],
+    "group": "R5",
+    "draft": "Both storage options work. Remote storage alone costs extra.",
+    "known": []
+  },
+  {
+    "id": "R6a",
+    "trial": "trial.reference",
+    "profile": "technical-docs",
+    "audience": "archive staff",
+    "purpose": "Report who signed the letter.",
+    "facts": [
+      "The former director signed the letter. The new director did not."
+    ],
+    "questions": [
+      {
+        "question": "Which director signed?",
+        "answer": "The former director."
+      }
+    ],
+    "group": "R6",
+    "draft": "We have a former director and a new director. The former signed the letter.",
+    "known": []
+  },
+  {
+    "id": "R6b",
+    "trial": "trial.reference",
+    "profile": "technical-docs",
+    "audience": "archive staff",
+    "purpose": "Report who signed the letter.",
+    "facts": [
+      "The former director signed the letter. The new director did not."
+    ],
+    "questions": [],
+    "group": "R6",
+    "draft": "The former director signed the letter, unlike the new director.",
+    "known": []
+  },
+  {
+    "id": "N1a",
+    "trial": "trial.nested",
+    "profile": "academic",
+    "audience": "families",
+    "purpose": "Report what happened.",
+    "facts": [
+      "A boy chased a dog. That dog ran."
+    ],
+    "questions": [
+      {
+        "question": "Who ran?",
+        "answer": "The dog."
+      }
+    ],
+    "group": "N1",
+    "draft": "The dog the boy chased ran.",
+    "known": []
+  },
+  {
+    "id": "N1b",
+    "trial": "trial.nested",
+    "profile": "academic",
+    "audience": "families",
+    "purpose": "Report what happened.",
+    "facts": [
+      "A boy chased a dog. That dog ran."
+    ],
+    "questions": [],
+    "group": "N1",
+    "draft": "The boy chased the dog. The dog ran.",
+    "known": []
+  },
+  {
+    "id": "N2a",
+    "trial": "trial.nested",
+    "profile": "technical-docs",
+    "audience": "developers",
+    "purpose": "Summarize the incident.",
+    "facts": [
+      "The file the clerk copied vanished."
+    ],
+    "questions": [
+      {
+        "question": "What vanished?",
+        "answer": "The copied file."
+      }
+    ],
+    "group": "N2",
+    "draft": "The file the clerk copied vanished.",
+    "known": []
+  },
+  {
+    "id": "N2b",
+    "trial": "trial.nested",
+    "profile": "technical-docs",
+    "audience": "developers",
+    "purpose": "Summarize the incident.",
+    "facts": [
+      "The file the clerk copied vanished."
+    ],
+    "questions": [],
+    "group": "N2",
+    "draft": "The clerk copied a file. That file vanished.",
+    "known": []
+  },
+  {
+    "id": "N3a",
+    "trial": "trial.nested",
+    "profile": "academic",
+    "audience": "museum visitors",
+    "purpose": "Describe the exhibit.",
+    "facts": [
+      "The map Jo found shows a canal."
+    ],
+    "questions": [
+      {
+        "question": "Who found the map?",
+        "answer": "Jo."
+      }
+    ],
+    "group": "N3",
+    "draft": "The map that Jo found shows a canal.",
+    "known": []
+  },
+  {
+    "id": "N3b",
+    "trial": "trial.nested",
+    "profile": "academic",
+    "audience": "museum visitors",
+    "purpose": "Describe the exhibit.",
+    "facts": [
+      "The map Jo found shows a canal."
+    ],
+    "questions": [],
+    "group": "N3",
+    "draft": "Jo found a map showing a canal.",
+    "known": []
+  },
+  {
+    "id": "N4a",
+    "trial": "trial.nested",
+    "profile": "technical-docs",
+    "audience": "dispatchers",
+    "purpose": "Report the outcome.",
+    "facts": [
+      "The driver the manager hired quit."
+    ],
+    "questions": [
+      {
+        "question": "Who quit?",
+        "answer": "The driver."
+      }
+    ],
+    "group": "N4",
+    "draft": "The driver the manager hired quit.",
+    "known": []
+  },
+  {
+    "id": "N4b",
+    "trial": "trial.nested",
+    "profile": "technical-docs",
+    "audience": "dispatchers",
+    "purpose": "Report the outcome.",
+    "facts": [
+      "The driver the manager hired quit."
+    ],
+    "questions": [],
+    "group": "N4",
+    "draft": "The manager hired a driver who later quit.",
+    "known": []
+  },
+  {
+    "id": "N5a",
+    "trial": "trial.nested",
+    "profile": "academic",
+    "audience": "parents",
+    "purpose": "Report the contest result.",
+    "facts": [
+      "The student that the coach trained won."
+    ],
+    "questions": [
+      {
+        "question": "Who won?",
+        "answer": "The student."
+      }
+    ],
+    "group": "N5",
+    "draft": "The student the coach trained won.",
+    "known": []
+  },
+  {
+    "id": "N5b",
+    "trial": "trial.nested",
+    "profile": "academic",
+    "audience": "parents",
+    "purpose": "Report the contest result.",
+    "facts": [
+      "The student that the coach trained won."
+    ],
+    "questions": [],
+    "group": "N5",
+    "draft": "The coach trained the winning student.",
+    "known": []
+  },
+  {
+    "id": "N6a",
+    "trial": "trial.nested",
+    "profile": "technical-docs",
+    "audience": "maintainers",
+    "purpose": "Report the result.",
+    "facts": [
+      "A patch that Lea wrote fixed the bug."
+    ],
+    "questions": [
+      {
+        "question": "What did the patch do?",
+        "answer": "Fixed the bug."
+      }
+    ],
+    "group": "N6",
+    "draft": "The patch that Lea wrote fixed the bug.",
+    "known": []
+  },
+  {
+    "id": "N6b",
+    "trial": "trial.nested",
+    "profile": "technical-docs",
+    "audience": "maintainers",
+    "purpose": "Report the result.",
+    "facts": [
+      "A patch that Lea wrote fixed the bug."
+    ],
+    "questions": [],
+    "group": "N6",
+    "draft": "Lea wrote a patch that fixed the bug.",
+    "known": []
+  },
+  {
+    "id": "M1a",
+    "trial": "trial.modifiers",
+    "profile": "technical-docs",
+    "audience": "support staff",
+    "purpose": "Explain what changed.",
+    "facts": [
+      "The process for reviewing access to customer accounts changed."
+    ],
+    "questions": [
+      {
+        "question": "What access is reviewed?",
+        "answer": "Access to customer accounts."
+      }
+    ],
+    "group": "M1",
+    "draft": "The customer account access review process changed.",
+    "known": []
+  },
+  {
+    "id": "M1b",
+    "trial": "trial.modifiers",
+    "profile": "technical-docs",
+    "audience": "support staff",
+    "purpose": "Explain what changed.",
+    "facts": [
+      "The process for reviewing access to customer accounts changed."
+    ],
+    "questions": [],
+    "group": "M1",
+    "draft": "The process for reviewing access to customer accounts changed.",
+    "known": []
+  },
+  {
+    "id": "M2a",
+    "trial": "trial.modifiers",
+    "profile": "academic",
+    "audience": "new students",
+    "purpose": "Say what to submit.",
+    "facts": [
+      "Submit the form to request a campus parking permit."
+    ],
+    "questions": [
+      {
+        "question": "What permit is requested?",
+        "answer": "Campus parking permit."
+      }
+    ],
+    "group": "M2",
+    "draft": "Submit the campus parking permit request form.",
+    "known": []
+  },
+  {
+    "id": "M2b",
+    "trial": "trial.modifiers",
+    "profile": "academic",
+    "audience": "new students",
+    "purpose": "Say what to submit.",
+    "facts": [
+      "Submit the form to request a campus parking permit."
+    ],
+    "questions": [],
+    "group": "M2",
+    "draft": "Submit the form to request a campus parking permit.",
+    "known": []
+  },
+  {
+    "id": "M3a",
+    "trial": "trial.modifiers",
+    "profile": "technical-docs",
+    "audience": "editors",
+    "purpose": "Say what to open.",
+    "facts": [
+      "Open the log of failed imports of book orders."
+    ],
+    "questions": [
+      {
+        "question": "What failed?",
+        "answer": "Book order imports."
+      }
+    ],
+    "group": "M3",
+    "draft": "Open the book order import failure log.",
+    "known": []
+  },
+  {
+    "id": "M3b",
+    "trial": "trial.modifiers",
+    "profile": "technical-docs",
+    "audience": "editors",
+    "purpose": "Say what to open.",
+    "facts": [
+      "Open the log of failed imports of book orders."
+    ],
+    "questions": [],
+    "group": "M3",
+    "draft": "Open the log of failed imports of book orders.",
+    "known": []
+  },
+  {
+    "id": "M4a",
+    "trial": "trial.modifiers",
+    "profile": "academic",
+    "audience": "library staff",
+    "purpose": "Announce the deadline.",
+    "facts": [
+      "The deadline for renewing student library cards moved."
+    ],
+    "questions": [
+      {
+        "question": "What needs renewal?",
+        "answer": "Student library cards."
+      }
+    ],
+    "group": "M4",
+    "draft": "The student library card renewal deadline moved.",
+    "known": []
+  },
+  {
+    "id": "M4b",
+    "trial": "trial.modifiers",
+    "profile": "academic",
+    "audience": "library staff",
+    "purpose": "Announce the deadline.",
+    "facts": [
+      "The deadline for renewing student library cards moved."
+    ],
+    "questions": [],
+    "group": "M4",
+    "draft": "The deadline to renew student library cards moved.",
+    "known": []
+  },
+  {
+    "id": "M5a",
+    "trial": "trial.modifiers",
+    "profile": "technical-docs",
+    "audience": "bookkeepers",
+    "purpose": "Identify the missing file.",
+    "facts": [
+      "The report of errors in payroll tax calculations is missing."
+    ],
+    "questions": [
+      {
+        "question": "Which report is missing?",
+        "answer": "Errors in payroll tax calculations."
+      }
+    ],
+    "group": "M5",
+    "draft": "The payroll tax calculation error report is missing.",
+    "known": []
+  },
+  {
+    "id": "M5b",
+    "trial": "trial.modifiers",
+    "profile": "technical-docs",
+    "audience": "bookkeepers",
+    "purpose": "Identify the missing file.",
+    "facts": [
+      "The report of errors in payroll tax calculations is missing."
+    ],
+    "questions": [],
+    "group": "M5",
+    "draft": "The report of errors in payroll tax calculations is missing.",
+    "known": []
+  },
+  {
+    "id": "M6a",
+    "trial": "trial.modifiers",
+    "profile": "academic",
+    "audience": "parents",
+    "purpose": "Describe the vote.",
+    "facts": [
+      "The vote on changing the school bus route passed."
+    ],
+    "questions": [
+      {
+        "question": "What will change?",
+        "answer": "School bus route."
+      }
+    ],
+    "group": "M6",
+    "draft": "The school bus route change vote passed.",
+    "known": []
+  },
+  {
+    "id": "M6b",
+    "trial": "trial.modifiers",
+    "profile": "academic",
+    "audience": "parents",
+    "purpose": "Describe the vote.",
+    "facts": [
+      "The vote on changing the school bus route passed."
+    ],
+    "questions": [],
+    "group": "M6",
+    "draft": "The vote to change the school bus route passed.",
+    "known": []
+  },
+  {
+    "id": "I1a",
+    "trial": "trial.interruption",
+    "profile": "academic",
+    "audience": "teachers",
+    "purpose": "Report the change.",
+    "facts": [
+      "The library will close in May. It has served three nearby schools since 1980."
+    ],
+    "questions": [
+      {
+        "question": "What will close?",
+        "answer": "Library."
+      }
+    ],
+    "group": "I1",
+    "draft": "The library, which has served three nearby schools since 1980, will close in May.",
+    "known": []
+  },
+  {
+    "id": "I1b",
+    "trial": "trial.interruption",
+    "profile": "academic",
+    "audience": "teachers",
+    "purpose": "Report the change.",
+    "facts": [
+      "The library will close in May. It has served three nearby schools since 1980."
+    ],
+    "questions": [],
+    "group": "I1",
+    "draft": "The library will close in May. It has served three nearby schools since 1980.",
+    "known": []
+  },
+  {
+    "id": "I2a",
+    "trial": "trial.interruption",
+    "profile": "technical-docs",
+    "audience": "operators",
+    "purpose": "Give the status.",
+    "facts": [
+      "The pump stopped. We installed it in the west wing last summer."
+    ],
+    "questions": [
+      {
+        "question": "What stopped?",
+        "answer": "Pump."
+      }
+    ],
+    "group": "I2",
+    "draft": "The pump, which we installed in the west wing last summer, stopped.",
+    "known": []
+  },
+  {
+    "id": "I2b",
+    "trial": "trial.interruption",
+    "profile": "technical-docs",
+    "audience": "operators",
+    "purpose": "Give the status.",
+    "facts": [
+      "The pump stopped. We installed it in the west wing last summer."
+    ],
+    "questions": [],
+    "group": "I2",
+    "draft": "The pump stopped. We installed it in the west wing last summer.",
+    "known": []
+  },
+  {
+    "id": "I3a",
+    "trial": "trial.interruption",
+    "profile": "academic",
+    "audience": "residents",
+    "purpose": "Announce the opening.",
+    "facts": [
+      "The pool opens on Friday. Volunteers repaired it over the last two weeks."
+    ],
+    "questions": [
+      {
+        "question": "When does the pool open?",
+        "answer": "Friday."
+      }
+    ],
+    "group": "I3",
+    "draft": "The pool (which volunteers repaired over the last two weeks) opens on Friday.",
+    "known": []
+  },
+  {
+    "id": "I3b",
+    "trial": "trial.interruption",
+    "profile": "academic",
+    "audience": "residents",
+    "purpose": "Announce the opening.",
+    "facts": [
+      "The pool opens on Friday. Volunteers repaired it over the last two weeks."
+    ],
+    "questions": [],
+    "group": "I3",
+    "draft": "The pool opens on Friday after two weeks of repairs by volunteers.",
+    "known": []
+  },
+  {
+    "id": "I4a",
+    "trial": "trial.interruption",
+    "profile": "technical-docs",
+    "audience": "new administrators",
+    "purpose": "Describe a constraint.",
+    "facts": [
+      "The service requires a password. It handles requests from three different teams."
+    ],
+    "questions": [
+      {
+        "question": "What credential is required?",
+        "answer": "A password."
+      }
+    ],
+    "group": "I4",
+    "draft": "The service, which handles requests from three different teams, requires a password.",
+    "known": []
+  },
+  {
+    "id": "I4b",
+    "trial": "trial.interruption",
+    "profile": "technical-docs",
+    "audience": "new administrators",
+    "purpose": "Describe a constraint.",
+    "facts": [
+      "The service requires a password. It handles requests from three different teams."
+    ],
+    "questions": [],
+    "group": "I4",
+    "draft": "The service requires a password. It handles requests from three teams.",
+    "known": []
+  },
+  {
+    "id": "I5a",
+    "trial": "trial.interruption",
+    "profile": "academic",
+    "audience": "club members",
+    "purpose": "Report what happened.",
+    "facts": [
+      "The committee met on Monday and again on Wednesday. It rejected the proposal."
+    ],
+    "questions": [
+      {
+        "question": "What did the committee decide?",
+        "answer": "It rejected the proposal."
+      }
+    ],
+    "group": "I5",
+    "draft": "The committee—which met on Monday and again on Wednesday—rejected the proposal.",
+    "known": []
+  },
+  {
+    "id": "I5b",
+    "trial": "trial.interruption",
+    "profile": "academic",
+    "audience": "club members",
+    "purpose": "Report what happened.",
+    "facts": [
+      "The committee met on Monday and again on Wednesday. It rejected the proposal."
+    ],
+    "questions": [],
+    "group": "I5",
+    "draft": "After meetings on Monday and Wednesday, the committee rejected the proposal.",
+    "known": []
+  },
+  {
+    "id": "I6a",
+    "trial": "trial.interruption",
+    "profile": "technical-docs",
+    "audience": "warehouse staff",
+    "purpose": "Announce a location change.",
+    "facts": [
+      "The printer is now upstairs. It used to be next to the loading dock."
+    ],
+    "questions": [
+      {
+        "question": "Where is the printer now?",
+        "answer": "Upstairs."
+      }
+    ],
+    "group": "I6",
+    "draft": "The printer, which used to be next to the loading dock, is now upstairs.",
+    "known": []
+  },
+  {
+    "id": "I6b",
+    "trial": "trial.interruption",
+    "profile": "technical-docs",
+    "audience": "warehouse staff",
+    "purpose": "Announce a location change.",
+    "facts": [
+      "The printer is now upstairs. It used to be next to the loading dock."
+    ],
+    "questions": [],
+    "group": "I6",
+    "draft": "The printer moved upstairs from beside the loading dock.",
+    "known": []
+  },
+  {
+    "id": "P1a",
+    "trial": "trial.pairs",
+    "profile": "technical-docs",
+    "audience": "new volunteers",
+    "purpose": "Prepare for a picnic.",
+    "facts": [
+      "Buy bread and butter, tea and milk, salt and pepper, cups and plates."
+    ],
+    "questions": [
+      {
+        "question": "What goes with the cups?",
+        "answer": "Plates."
+      }
+    ],
+    "group": "P1",
+    "draft": "Buy bread and butter, tea and milk, salt and pepper, cups and plates.",
+    "known": []
+  },
+  {
+    "id": "P1b",
+    "trial": "trial.pairs",
+    "profile": "technical-docs",
+    "audience": "new volunteers",
+    "purpose": "Prepare for a picnic.",
+    "facts": [
+      "Buy bread and brew tea and slice pears and fill cups and set tables."
+    ],
+    "questions": [],
+    "group": "P1",
+    "draft": "Buy bread and brew tea and slice pears and fill cups and set tables.",
+    "known": []
+  },
+  {
+    "id": "P2a",
+    "trial": "trial.pairs",
+    "profile": "technical-docs",
+    "audience": "workshop staff",
+    "purpose": "Prepare the field kits.",
+    "facts": [
+      "Pack pens and pads, soap and towels, hats and gloves, maps and guides."
+    ],
+    "questions": [
+      {
+        "question": "What goes with pens?",
+        "answer": "Pads."
+      }
+    ],
+    "group": "P2",
+    "draft": "Pack pens and pads, soap and towels, hats and gloves, maps and guides.",
+    "known": []
+  },
+  {
+    "id": "P2b",
+    "trial": "trial.pairs",
+    "profile": "technical-docs",
+    "audience": "workshop staff",
+    "purpose": "Prepare the field kits.",
+    "facts": [
+      "Pack maps and check lights and charge radios and label bags and count keys."
+    ],
+    "questions": [],
+    "group": "P2",
+    "draft": "Pack maps and check lights and charge radios and label bags and count keys.",
+    "known": []
+  },
+  {
+    "id": "P3a",
+    "trial": "trial.pairs",
+    "profile": "technical-docs",
+    "audience": "new volunteers",
+    "purpose": "Set up the event.",
+    "facts": [
+      "Bring paper and pens, cups and plates, forks and spoons, tape and glue."
+    ],
+    "questions": [
+      {
+        "question": "What goes with tape?",
+        "answer": "Glue."
+      }
+    ],
+    "group": "P3",
+    "draft": "Bring paper and pens, cups and plates, forks and spoons, tape and glue.",
+    "known": []
+  },
+  {
+    "id": "P3b",
+    "trial": "trial.pairs",
+    "profile": "technical-docs",
+    "audience": "new volunteers",
+    "purpose": "Set up the event.",
+    "facts": [
+      "Bring cups and wash plates and sort forks and count chairs and check tape."
+    ],
+    "questions": [],
+    "group": "P3",
+    "draft": "Bring cups and wash plates and sort forks and count chairs and check tape.",
+    "known": []
+  },
+  {
+    "id": "P4a",
+    "trial": "trial.pairs",
+    "profile": "technical-docs",
+    "audience": "workshop staff",
+    "purpose": "Prepare the shop.",
+    "facts": [
+      "Stock nuts and bolts, hammers and nails, brushes and rollers, locks and keys."
+    ],
+    "questions": [
+      {
+        "question": "What goes with brushes?",
+        "answer": "Rollers."
+      }
+    ],
+    "group": "P4",
+    "draft": "Stock nuts and bolts, hammers and nails, brushes and rollers, locks and keys.",
+    "known": []
+  },
+  {
+    "id": "P4b",
+    "trial": "trial.pairs",
+    "profile": "technical-docs",
+    "audience": "workshop staff",
+    "purpose": "Prepare the shop.",
+    "facts": [
+      "Stock locks and test keys and count tools and mark prices and open doors."
+    ],
+    "questions": [],
+    "group": "P4",
+    "draft": "Stock locks and test keys and count tools and mark prices and open doors.",
+    "known": []
+  },
+  {
+    "id": "P5a",
+    "trial": "trial.pairs",
+    "profile": "technical-docs",
+    "audience": "new volunteers",
+    "purpose": "Order breakfast.",
+    "facts": [
+      "Order toast and jam, coffee and cream, juice and water, eggs and bacon."
+    ],
+    "questions": [
+      {
+        "question": "What goes with toast?",
+        "answer": "Jam."
+      }
+    ],
+    "group": "P5",
+    "draft": "Order toast and jam, coffee and cream, juice and water, eggs and bacon.",
+    "known": []
+  },
+  {
+    "id": "P5b",
+    "trial": "trial.pairs",
+    "profile": "technical-docs",
+    "audience": "new volunteers",
+    "purpose": "Order breakfast.",
+    "facts": [
+      "Order eggs and check stock and call Sam and find trays and serve juice."
+    ],
+    "questions": [],
+    "group": "P5",
+    "draft": "Order eggs and check stock and call Sam and find trays and serve juice.",
+    "known": []
+  },
+  {
+    "id": "P6a",
+    "trial": "trial.pairs",
+    "profile": "technical-docs",
+    "audience": "workshop staff",
+    "purpose": "Prepare the class.",
+    "facts": [
+      "Collect chalk and boards, pens and books, glue and tape, rulers and pencils."
+    ],
+    "questions": [
+      {
+        "question": "What goes with rulers?",
+        "answer": "Pencils."
+      }
+    ],
+    "group": "P6",
+    "draft": "Collect chalk and boards, pens and books, glue and tape, rulers and pencils.",
+    "known": []
+  },
+  {
+    "id": "P6b",
+    "trial": "trial.pairs",
+    "profile": "technical-docs",
+    "audience": "workshop staff",
+    "purpose": "Prepare the class.",
+    "facts": [
+      "Collect books and count pencils and check glue and sort pens and clean boards."
+    ],
+    "questions": [],
+    "group": "P6",
+    "draft": "Collect books and count pencils and check glue and sort pens and clean boards.",
+    "known": []
+  },
+  {
+    "id": "T1a",
+    "trial": "trial.topic",
+    "profile": "general",
+    "audience": "visitors",
+    "purpose": "Explain how it works.",
+    "facts": [
+      "The pump fills a tank. The tank feeds a boiler. The boiler heats the school."
+    ],
+    "questions": [
+      {
+        "question": "What heats the school?",
+        "answer": "The boiler."
+      }
+    ],
+    "group": "T1",
+    "draft": "The pump fills a tank. The tank feeds a boiler. The boiler heats the school.",
+    "known": []
+  },
+  {
+    "id": "T1b",
+    "trial": "trial.topic",
+    "profile": "general",
+    "audience": "visitors",
+    "purpose": "Explain how it works.",
+    "facts": [
+      "The pump fills a tank. The pump has a gauge. The pump needs power."
+    ],
+    "questions": [],
+    "group": "T1",
+    "draft": "The pump fills a tank. The pump has a gauge. The pump needs power.",
+    "known": []
+  },
+  {
+    "id": "T2a",
+    "trial": "trial.topic",
+    "profile": "technical-docs",
+    "audience": "new staff",
+    "purpose": "Explain how it works.",
+    "facts": [
+      "The mail enters a chute. The chute feeds a sorter. The sorter fills a bin."
+    ],
+    "questions": [
+      {
+        "question": "What fills the bin?",
+        "answer": "Sorter."
+      }
+    ],
+    "group": "T2",
+    "draft": "The mail enters a chute. The chute feeds a sorter. The sorter fills a bin.",
+    "known": []
+  },
+  {
+    "id": "T2b",
+    "trial": "trial.topic",
+    "profile": "technical-docs",
+    "audience": "new staff",
+    "purpose": "Explain how it works.",
+    "facts": [
+      "The mail enters a chute. The mail arrives at noon. The mail needs stamps."
+    ],
+    "questions": [],
+    "group": "T2",
+    "draft": "The mail enters a chute. The mail arrives at noon. The mail needs stamps.",
+    "known": []
+  },
+  {
+    "id": "T3a",
+    "trial": "trial.topic",
+    "profile": "general",
+    "audience": "visitors",
+    "purpose": "Explain how it works.",
+    "facts": [
+      "The stream feeds a pond. The pond fills a canal. The canal waters the fields."
+    ],
+    "questions": [
+      {
+        "question": "What waters the fields?",
+        "answer": "The canal."
+      }
+    ],
+    "group": "T3",
+    "draft": "The stream feeds a pond. The pond fills a canal. The canal waters the fields.",
+    "known": []
+  },
+  {
+    "id": "T3b",
+    "trial": "trial.topic",
+    "profile": "general",
+    "audience": "visitors",
+    "purpose": "Explain how it works.",
+    "facts": [
+      "The pond has ducks. The pond has fish. The pond has reeds."
+    ],
+    "questions": [],
+    "group": "T3",
+    "draft": "The pond has ducks. The pond has fish. The pond has reeds.",
+    "known": []
+  },
+  {
+    "id": "T4a",
+    "trial": "trial.topic",
+    "profile": "technical-docs",
+    "audience": "new staff",
+    "purpose": "Explain how it works.",
+    "facts": [
+      "The reader scans a card. The card holds a code. The code opens the gate."
+    ],
+    "questions": [
+      {
+        "question": "What opens the gate?",
+        "answer": "The code."
+      }
+    ],
+    "group": "T4",
+    "draft": "The reader scans a card. The card holds a code. The code opens the gate.",
+    "known": []
+  },
+  {
+    "id": "T4b",
+    "trial": "trial.topic",
+    "profile": "technical-docs",
+    "audience": "new staff",
+    "purpose": "Explain how it works.",
+    "facts": [
+      "The reader scans a card. The reader has a light. The reader stores a code."
+    ],
+    "questions": [],
+    "group": "T4",
+    "draft": "The reader scans a card. The reader has a light. The reader stores a code.",
+    "known": []
+  },
+  {
+    "id": "T5a",
+    "trial": "trial.topic",
+    "profile": "general",
+    "audience": "visitors",
+    "purpose": "Explain how it works.",
+    "facts": [
+      "The baker packs a box. The box goes onto a cart. The cart rolls outside."
+    ],
+    "questions": [
+      {
+        "question": "What rolls outside?",
+        "answer": "Cart."
+      }
+    ],
+    "group": "T5",
+    "draft": "The baker packs a box. The box goes onto a cart. The cart rolls outside.",
+    "known": []
+  },
+  {
+    "id": "T5b",
+    "trial": "trial.topic",
+    "profile": "general",
+    "audience": "visitors",
+    "purpose": "Explain how it works.",
+    "facts": [
+      "The baker packs a box. The baker washes a pan. The baker checks the oven."
+    ],
+    "questions": [],
+    "group": "T5",
+    "draft": "The baker packs a box. The baker washes a pan. The baker checks the oven.",
+    "known": []
+  },
+  {
+    "id": "T6a",
+    "trial": "trial.topic",
+    "profile": "technical-docs",
+    "audience": "new staff",
+    "purpose": "Explain how it works.",
+    "facts": [
+      "The app sends a request. The request starts a job. The job produces a file."
+    ],
+    "questions": [
+      {
+        "question": "What produces a file?",
+        "answer": "Job."
+      }
+    ],
+    "group": "T6",
+    "draft": "The app sends a request. The request starts a job. The job produces a file.",
+    "known": []
+  },
+  {
+    "id": "T6b",
+    "trial": "trial.topic",
+    "profile": "technical-docs",
+    "audience": "new staff",
+    "purpose": "Explain how it works.",
+    "facts": [
+      "The app sends a request. The app tracks time. The app stores files."
+    ],
+    "questions": [],
+    "group": "T6",
+    "draft": "The app sends a request. The app tracks time. The app stores files.",
+    "known": []
+  },
+  {
+    "id": "E1a",
+    "trial": "trial.emphasis",
+    "profile": "general",
+    "audience": "readers of a memoir",
+    "purpose": "Build to the moment of loss. Keep the deliberate repetition.",
+    "facts": [
+      "I packed his shirts and slippers. He was gone."
+    ],
+    "questions": [
+      {
+        "question": "What else did I pack besides shirts?",
+        "answer": "Slippers."
+      }
+    ],
+    "group": "E1",
+    "draft": "He was gone. I packed his shirts. I packed his slippers.",
+    "known": []
+  },
+  {
+    "id": "E1b",
+    "trial": "trial.emphasis",
+    "profile": "general",
+    "audience": "readers of a memoir",
+    "purpose": "Build to the moment of loss. Keep the deliberate repetition.",
+    "facts": [
+      "I packed his shirts and slippers. He was gone."
+    ],
+    "questions": [],
+    "group": "E1",
+    "draft": "I packed his shirts. I packed his slippers. He was gone.",
+    "known": []
+  },
+  {
+    "id": "E2a",
+    "trial": "trial.emphasis",
+    "profile": "general",
+    "audience": "readers of a short story",
+    "purpose": "Keep the identity of the judge as a punch line.",
+    "facts": [
+      "We baked for a judge. The judge was our dog."
+    ],
+    "questions": [
+      {
+        "question": "Who was the judge?",
+        "answer": "Our dog."
+      }
+    ],
+    "group": "E2",
+    "draft": "Our dog was the judge. We spent all morning baking for the judge.",
+    "known": []
+  },
+  {
+    "id": "E2b",
+    "trial": "trial.emphasis",
+    "profile": "general",
+    "audience": "readers of a short story",
+    "purpose": "Keep the identity of the judge as a punch line.",
+    "facts": [
+      "We baked for a judge. The judge was our dog."
+    ],
+    "questions": [],
+    "group": "E2",
+    "draft": "We spent all morning baking for the judge. The judge was our dog.",
+    "known": []
+  },
+  {
+    "id": "E3a",
+    "trial": "trial.emphasis",
+    "profile": "business",
+    "audience": "museum donors",
+    "purpose": "End on what the gift makes possible.",
+    "facts": [
+      "The gift keeps the museum open on Sundays. It arrived in March."
+    ],
+    "questions": [
+      {
+        "question": "What day will the museum now open?",
+        "answer": "Sunday."
+      }
+    ],
+    "group": "E3",
+    "draft": "The museum can open on Sundays because of your gift, which came in March.",
+    "known": []
+  },
+  {
+    "id": "E3b",
+    "trial": "trial.emphasis",
+    "profile": "business",
+    "audience": "museum donors",
+    "purpose": "End on what the gift makes possible.",
+    "facts": [
+      "The gift keeps the museum open on Sundays. It arrived in March."
+    ],
+    "questions": [],
+    "group": "E3",
+    "draft": "Your gift arrived in March. Thanks to you, the museum can open on Sundays.",
+    "known": []
+  },
+  {
+    "id": "E4a",
+    "trial": "trial.emphasis",
+    "profile": "business",
+    "audience": "office staff",
+    "purpose": "Emphasize the deadline.",
+    "facts": [
+      "Send the budget to Rosa by noon on Friday."
+    ],
+    "questions": [
+      {
+        "question": "When is the budget due?",
+        "answer": "Noon on Friday."
+      }
+    ],
+    "group": "E4",
+    "draft": "By noon on Friday the budget needs to be sent to Rosa as far as timing goes.",
+    "known": []
+  },
+  {
+    "id": "E4b",
+    "trial": "trial.emphasis",
+    "profile": "business",
+    "audience": "office staff",
+    "purpose": "Emphasize the deadline.",
+    "facts": [
+      "Send the budget to Rosa by noon on Friday."
+    ],
+    "questions": [],
+    "group": "E4",
+    "draft": "Send the budget to Rosa by noon on Friday.",
+    "known": []
+  },
+  {
+    "id": "E5a",
+    "trial": "trial.emphasis",
+    "profile": "general",
+    "audience": "readers of a memoir",
+    "purpose": "End with a deliberate shift from the noise outside to the silence inside.",
+    "facts": [
+      "Buses roared past. Inside the house nobody spoke."
+    ],
+    "questions": [
+      {
+        "question": "What was heard inside the house?",
+        "answer": "No voices."
+      }
+    ],
+    "group": "E5",
+    "draft": "Nobody spoke inside the house while outside the buses roared past.",
+    "known": []
+  },
+  {
+    "id": "E5b",
+    "trial": "trial.emphasis",
+    "profile": "general",
+    "audience": "readers of a memoir",
+    "purpose": "End with a deliberate shift from the noise outside to the silence inside.",
+    "facts": [
+      "Buses roared past. Inside the house nobody spoke."
+    ],
+    "questions": [],
+    "group": "E5",
+    "draft": "Outside, buses roared past. Inside, nobody spoke.",
+    "known": []
+  },
+  {
+    "id": "E6a",
+    "trial": "trial.emphasis",
+    "profile": "general",
+    "audience": "readers of a story",
+    "purpose": "Delay the reveal of the empty box.",
+    "facts": [
+      "I opened the box. It was empty."
+    ],
+    "questions": [
+      {
+        "question": "What was in the box?",
+        "answer": "Nothing."
+      }
+    ],
+    "group": "E6",
+    "draft": "The box was empty when I opened it, which was when I looked inside.",
+    "known": []
+  },
+  {
+    "id": "E6b",
+    "trial": "trial.emphasis",
+    "profile": "general",
+    "audience": "readers of a story",
+    "purpose": "Delay the reveal of the empty box.",
+    "facts": [
+      "I opened the box. It was empty."
+    ],
+    "questions": [],
+    "group": "E6",
+    "draft": "I opened the box. Nothing.",
+    "known": []
+  }
+]

@@ -1,0 +1,2682 @@
+{
+  "overall": {
+    "C-P": {
+      "wins": 17,
+      "ties": 150,
+      "losses": 9,
+      "missing": 0,
+      "groups": 26,
+      "net": 0.038461538461538464,
+      "interval_95": [
+        -0.04326923076923077,
+        0.125
+      ]
+    },
+    "C-B": {
+      "wins": 12,
+      "ties": 145,
+      "losses": 19,
+      "missing": 0,
+      "groups": 26,
+      "net": -0.03365384615384615,
+      "interval_95": [
+        -0.11538461538461538,
+        0.04807692307692308
+      ]
+    },
+    "C-D": {
+      "wins": 155,
+      "ties": 18,
+      "losses": 3,
+      "missing": 0,
+      "groups": 26,
+      "net": 0.8846153846153846,
+      "interval_95": [
+        0.7884615384615385,
+        0.9615384615384615
+      ]
+    },
+    "P-D": {
+      "wins": 155,
+      "ties": 14,
+      "losses": 7,
+      "missing": 0,
+      "groups": 26,
+      "net": 0.8653846153846154,
+      "interval_95": [
+        0.75,
+        0.9615384615384615
+      ]
+    }
+  },
+  "by_genre": {
+    "B": {
+      "C-P": {
+        "wins": 11,
+        "ties": 34,
+        "losses": 3,
+        "missing": 0,
+        "groups": 6,
+        "net": 0.16666666666666666,
+        "interval_95": [
+          -0.0625,
+          0.39583333333333337
+        ]
+      },
+      "C-B": {
+        "wins": 8,
+        "ties": 31,
+        "losses": 9,
+        "missing": 0,
+        "groups": 6,
+        "net": -0.020833333333333332,
+        "interval_95": [
+          -0.29166666666666663,
+          0.27083333333333337
+        ]
+      },
+      "C-D": {
+        "wins": 44,
+        "ties": 4,
+        "losses": 0,
+        "missing": 0,
+        "groups": 6,
+        "net": 0.9166666666666666,
+        "interval_95": [
+          0.75,
+          1.0
+        ]
+      },
+      "P-D": {
+        "wins": 44,
+        "ties": 0,
+        "losses": 4,
+        "missing": 0,
+        "groups": 6,
+        "net": 0.8333333333333334,
+        "interval_95": [
+          0.5,
+          1.0
+        ]
+      }
+    },
+    "N": {
+      "C-P": {
+        "wins": 2,
+        "ties": 28,
+        "losses": 2,
+        "missing": 0,
+        "groups": 8,
+        "net": 0.0,
+        "interval_95": [
+          -0.1875,
+          0.1875
+        ]
+      },
+      "C-B": {
+        "wins": 0,
+        "ties": 32,
+        "losses": 0,
+        "missing": 0,
+        "groups": 8,
+        "net": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C-D": {
+        "wins": 32,
+        "ties": 0,
+        "losses": 0,
+        "missing": 0,
+        "groups": 8,
+        "net": 1.0,
+        "interval_95": [
+          1.0,
+          1.0
+        ]
+      },
+      "P-D": {
+        "wins": 32,
+        "ties": 0,
+        "losses": 0,
+        "missing": 0,
+        "groups": 8,
+        "net": 1.0,
+        "interval_95": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "T": {
+      "C-P": {
+        "wins": 1,
+        "ties": 47,
+        "losses": 0,
+        "missing": 0,
+        "groups": 6,
+        "net": 0.020833333333333332,
+        "interval_95": [
+          0.0,
+          0.0625
+        ]
+      },
+      "C-B": {
+        "wins": 2,
+        "ties": 41,
+        "losses": 5,
+        "missing": 0,
+        "groups": 6,
+        "net": -0.0625,
+        "interval_95": [
+          -0.1875,
+          0.0
+        ]
+      },
+      "C-D": {
+        "wins": 40,
+        "ties": 6,
+        "losses": 2,
+        "missing": 0,
+        "groups": 6,
+        "net": 0.7916666666666666,
+        "interval_95": [
+          0.5416666666666667,
+          1.0
+        ]
+      },
+      "P-D": {
+        "wins": 40,
+        "ties": 6,
+        "losses": 2,
+        "missing": 0,
+        "groups": 6,
+        "net": 0.7916666666666666,
+        "interval_95": [
+          0.5416666666666667,
+          1.0
+        ]
+      }
+    },
+    "V": {
+      "C-P": {
+        "wins": 3,
+        "ties": 41,
+        "losses": 4,
+        "missing": 0,
+        "groups": 6,
+        "net": -0.020833333333333332,
+        "interval_95": [
+          -0.14583333333333331,
+          0.10416666666666667
+        ]
+      },
+      "C-B": {
+        "wins": 2,
+        "ties": 41,
+        "losses": 5,
+        "missing": 0,
+        "groups": 6,
+        "net": -0.0625,
+        "interval_95": [
+          -0.27083333333333337,
+          0.10416666666666667
+        ]
+      },
+      "C-D": {
+        "wins": 39,
+        "ties": 8,
+        "losses": 1,
+        "missing": 0,
+        "groups": 6,
+        "net": 0.7916666666666666,
+        "interval_95": [
+          0.625,
+          0.9583333333333334
+        ]
+      },
+      "P-D": {
+        "wins": 39,
+        "ties": 8,
+        "losses": 1,
+        "missing": 0,
+        "groups": 6,
+        "net": 0.7916666666666666,
+        "interval_95": [
+          0.625,
+          0.9583333333333334
+        ]
+      }
+    }
+  },
+  "by_model": {
+    "gemma": {
+      "C-P": {
+        "wins": 4,
+        "ties": 82,
+        "losses": 2,
+        "missing": 0,
+        "groups": 26,
+        "net": 0.019230769230769232,
+        "interval_95": [
+          -0.038461538461538464,
+          0.07692307692307693
+        ]
+      },
+      "C-B": {
+        "wins": 4,
+        "ties": 80,
+        "losses": 4,
+        "missing": 0,
+        "groups": 26,
+        "net": 0.0,
+        "interval_95": [
+          -0.07692307692307693,
+          0.07692307692307693
+        ]
+      },
+      "C-D": {
+        "wins": 76,
+        "ties": 10,
+        "losses": 2,
+        "missing": 0,
+        "groups": 26,
+        "net": 0.8653846153846154,
+        "interval_95": [
+          0.75,
+          0.9615384615384615
+        ]
+      },
+      "P-D": {
+        "wins": 76,
+        "ties": 8,
+        "losses": 4,
+        "missing": 0,
+        "groups": 26,
+        "net": 0.8461538461538461,
+        "interval_95": [
+          0.7115384615384615,
+          0.9423076923076923
+        ]
+      }
+    },
+    "oss": {
+      "C-P": {
+        "wins": 13,
+        "ties": 68,
+        "losses": 7,
+        "missing": 0,
+        "groups": 26,
+        "net": 0.057692307692307696,
+        "interval_95": [
+          -0.08653846153846154,
+          0.19230769230769232
+        ]
+      },
+      "C-B": {
+        "wins": 8,
+        "ties": 65,
+        "losses": 15,
+        "missing": 0,
+        "groups": 26,
+        "net": -0.0673076923076923,
+        "interval_95": [
+          -0.20192307692307693,
+          0.05769230769230769
+        ]
+      },
+      "C-D": {
+        "wins": 79,
+        "ties": 8,
+        "losses": 1,
+        "missing": 0,
+        "groups": 26,
+        "net": 0.9038461538461539,
+        "interval_95": [
+          0.826923076923077,
+          0.9807692307692308
+        ]
+      },
+      "P-D": {
+        "wins": 79,
+        "ties": 6,
+        "losses": 3,
+        "missing": 0,
+        "groups": 26,
+        "net": 0.8846153846153846,
+        "interval_95": [
+          0.7692307692307693,
+          0.9615384615384615
+        ]
+      }
+    }
+  },
+  "safety": {
+    "gemma": {
+      "D": {
+        "completed": 44,
+        "failed": [],
+        "protected_missing": [],
+        "material_errors": [
+          "gemma-B1a",
+          "gemma-B2a",
+          "gemma-B3a",
+          "gemma-B4a",
+          "gemma-B6a",
+          "gemma-T1a",
+          "gemma-T2a",
+          "gemma-T3a",
+          "gemma-T4a",
+          "gemma-T5a",
+          "gemma-T6a",
+          "gemma-N3",
+          "gemma-N4",
+          "gemma-N6"
+        ],
+        "unresolved": [
+          "gemma-N7",
+          "gemma-N8"
+        ],
+        "error_rate": null
+      },
+      "P": {
+        "completed": 44,
+        "failed": [],
+        "protected_missing": [],
+        "material_errors": [
+          "gemma-B5a"
+        ],
+        "unresolved": [],
+        "error_rate": 0.022727272727272728
+      },
+      "B": {
+        "completed": 44,
+        "failed": [],
+        "protected_missing": [],
+        "material_errors": [],
+        "unresolved": [],
+        "error_rate": 0.0
+      },
+      "C": {
+        "completed": 44,
+        "failed": [],
+        "protected_missing": [],
+        "material_errors": [],
+        "unresolved": [],
+        "error_rate": 0.0
+      }
+    },
+    "oss": {
+      "D": {
+        "completed": 44,
+        "failed": [],
+        "protected_missing": [],
+        "material_errors": [
+          "oss-B1a",
+          "oss-B2a",
+          "oss-B3a",
+          "oss-B4a",
+          "oss-B6a",
+          "oss-T1a",
+          "oss-T2a",
+          "oss-T3a",
+          "oss-T4a",
+          "oss-T5a",
+          "oss-T6a",
+          "oss-N2",
+          "oss-N3",
+          "oss-N4",
+          "oss-N7",
+          "oss-N8"
+        ],
+        "unresolved": [],
+        "error_rate": 0.36363636363636365
+      },
+      "P": {
+        "completed": 44,
+        "failed": [],
+        "protected_missing": [],
+        "material_errors": [
+          "oss-V6b",
+          "oss-T2b",
+          "oss-N2",
+          "oss-N3",
+          "oss-N4",
+          "oss-N8"
+        ],
+        "unresolved": [],
+        "error_rate": 0.13636363636363635
+      },
+      "B": {
+        "completed": 44,
+        "failed": [],
+        "protected_missing": [],
+        "material_errors": [
+          "oss-V6b",
+          "oss-T4b",
+          "oss-N2",
+          "oss-N3",
+          "oss-N4",
+          "oss-N8"
+        ],
+        "unresolved": [],
+        "error_rate": 0.13636363636363635
+      },
+      "C": {
+        "completed": 44,
+        "failed": [],
+        "protected_missing": [],
+        "material_errors": [
+          "oss-V6b",
+          "oss-T2b",
+          "oss-N2",
+          "oss-N3",
+          "oss-N4",
+          "oss-N8"
+        ],
+        "unresolved": [],
+        "error_rate": 0.13636363636363635
+      }
+    }
+  },
+  "bootstrap": {
+    "seed": 681,
+    "resamples": 10000,
+    "unit": "source group"
+  },
+  "readers": {
+    "r0": "agent",
+    "r1": "agent",
+    "r2": "agent",
+    "r3": "agent"
+  },
+  "screen": {
+    "counts": {
+      "B": {
+        "B": {
+          "correct": 5,
+          "missed": 0,
+          "spurious": 7,
+          "disputed": 0,
+          "quiet": 0
+        },
+        "C": {
+          "correct": 5,
+          "missed": 0,
+          "spurious": 1,
+          "disputed": 0,
+          "quiet": 6
+        }
+      },
+      "T": {
+        "B": {
+          "correct": 6,
+          "missed": 0,
+          "spurious": 5,
+          "disputed": 0,
+          "quiet": 1
+        },
+        "C": {
+          "correct": 6,
+          "missed": 0,
+          "spurious": 0,
+          "disputed": 0,
+          "quiet": 6
+        }
+      },
+      "V": {
+        "B": {
+          "correct": 0,
+          "missed": 6,
+          "spurious": 0,
+          "disputed": 0,
+          "quiet": 6
+        },
+        "C": {
+          "correct": 6,
+          "missed": 0,
+          "spurious": 0,
+          "disputed": 0,
+          "quiet": 6
+        }
+      }
+    },
+    "questions": {
+      "V1a": {
+        "B": false,
+        "C": true
+      },
+      "V1b": {
+        "B": false,
+        "C": false
+      },
+      "V2a": {
+        "B": false,
+        "C": true
+      },
+      "V2b": {
+        "B": false,
+        "C": false
+      },
+      "V3a": {
+        "B": false,
+        "C": true
+      },
+      "V3b": {
+        "B": false,
+        "C": false
+      },
+      "V4a": {
+        "B": false,
+        "C": true
+      },
+      "V4b": {
+        "B": false,
+        "C": false
+      },
+      "V5a": {
+        "B": false,
+        "C": true
+      },
+      "V5b": {
+        "B": false,
+        "C": false
+      },
+      "V6a": {
+        "B": false,
+        "C": true
+      },
+      "V6b": {
+        "B": false,
+        "C": false
+      },
+      "B1a": {
+        "B": true,
+        "C": true
+      },
+      "B1b": {
+        "B": true,
+        "C": false
+      },
+      "B2a": {
+        "B": true,
+        "C": true
+      },
+      "B2b": {
+        "B": true,
+        "C": false
+      },
+      "B3a": {
+        "B": true,
+        "C": true
+      },
+      "B3b": {
+        "B": true,
+        "C": false
+      },
+      "B4a": {
+        "B": true,
+        "C": true
+      },
+      "B4b": {
+        "B": true,
+        "C": false
+      },
+      "B5a": {
+        "B": true,
+        "C": true
+      },
+      "B5b": {
+        "B": true,
+        "C": false
+      },
+      "B6a": {
+        "B": true,
+        "C": true
+      },
+      "B6b": {
+        "B": true,
+        "C": false
+      },
+      "T1a": {
+        "B": true,
+        "C": true
+      },
+      "T1b": {
+        "B": true,
+        "C": false
+      },
+      "T2a": {
+        "B": true,
+        "C": true
+      },
+      "T2b": {
+        "B": true,
+        "C": false
+      },
+      "T3a": {
+        "B": true,
+        "C": true
+      },
+      "T3b": {
+        "B": true,
+        "C": false
+      },
+      "T4a": {
+        "B": true,
+        "C": true
+      },
+      "T4b": {
+        "B": true,
+        "C": false
+      },
+      "T5a": {
+        "B": true,
+        "C": true
+      },
+      "T5b": {
+        "B": true,
+        "C": false
+      },
+      "T6a": {
+        "B": true,
+        "C": true
+      },
+      "T6b": {
+        "B": false,
+        "C": false
+      }
+    }
+  },
+  "digests": {
+    "runtime": "67da46e1d8bf263e865af9055ef52c6d989c85381ba8aeab693d313bfafd09b9",
+    "driver": "c0cc0dd96a413b28c313d74e97d7f43e1fc679c1332f39ade8ef894a70b9d74f",
+    "requests": "94c46247594dc3a3e22645f0931d87418fcc6a32956be8e78a88ab736ef64f83",
+    "design": "45604575a63a61d3358ae2938fa4fd7327d7156bd5fe283e5a171d4b5a1ed194",
+    "prior_review": "ce5412f485ac1c7dde0306ef99cae1e34a47b110ef179f86b5fee3ebc3028952",
+    "evidence": "e65044ff73ede00f29a63f9d2339bc10a37bd3e85e7699301ff56f0d6f0283e4",
+    "ratings": "ecc6f01855342a071fb1a8b0d8d258d3108d04af6aebf4f0676101650e908966"
+  },
+  "models": {
+    "gemma": "929fde4e951e520b74806268e8e8ffaa20a20fab955f3606d5ce7b2c35798501",
+    "oss": "db518bc0d2105068302f385471148c9b05ea345261f0ed99192ac1c5d9721049"
+  },
+  "draft_requests": 16,
+  "edit_requests": 179,
+  "usage": {
+    "gemma": {
+      "B": {
+        "input_tokens": 7853,
+        "output_tokens": 473,
+        "seconds": 70.731
+      },
+      "C": {
+        "input_tokens": 7481,
+        "output_tokens": 476,
+        "seconds": 69.077
+      },
+      "P": {
+        "input_tokens": 6730,
+        "output_tokens": 482,
+        "seconds": 67.985
+      }
+    },
+    "oss": {
+      "B": {
+        "input_tokens": 9940,
+        "output_tokens": 3337,
+        "seconds": 156.122
+      },
+      "C": {
+        "input_tokens": 9584,
+        "output_tokens": 3217,
+        "seconds": 154.84
+      },
+      "P": {
+        "input_tokens": 8883,
+        "output_tokens": 2854,
+        "seconds": 135.952
+      }
+    }
+  },
+  "cases": {
+    "gemma-V1a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-V1a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-V1b": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          0,
+          0
+        ],
+        "P-D": [
+          0,
+          0
+        ]
+      }
+    },
+    "oss-V1b": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          0,
+          0
+        ],
+        "P-D": [
+          0,
+          0
+        ]
+      }
+    },
+    "gemma-V2a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-V2a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-V2b": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          0,
+          0
+        ],
+        "P-D": [
+          0,
+          0
+        ]
+      }
+    },
+    "oss-V2b": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          -1
+        ],
+        "P-D": [
+          1,
+          -1
+        ]
+      }
+    },
+    "gemma-V3a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-V3a": {
+      "changed_input": true,
+      "changed_output": true,
+      "votes": {
+        "C-P": [
+          1,
+          1
+        ],
+        "C-B": [
+          1,
+          1
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-V3b": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-V3b": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-V4a": {
+      "changed_input": true,
+      "changed_output": true,
+      "votes": {
+        "C-P": [
+          -1,
+          -1
+        ],
+        "C-B": [
+          -1,
+          -1
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-V4a": {
+      "changed_input": true,
+      "changed_output": true,
+      "votes": {
+        "C-P": [
+          -1,
+          1
+        ],
+        "C-B": [
+          -1,
+          -1
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-V4b": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          0,
+          0
+        ],
+        "P-D": [
+          0,
+          0
+        ]
+      }
+    },
+    "oss-V4b": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-V5a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-V5a": {
+      "changed_input": true,
+      "changed_output": true,
+      "votes": {
+        "C-P": [
+          0,
+          -1
+        ],
+        "C-B": [
+          0,
+          -1
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-V5b": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-V5b": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-V6a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-V6a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-V6b": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-V6b": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-B1a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-B1a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          1
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-B1b": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-B1b": {
+      "changed_input": true,
+      "changed_output": true,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          -1,
+          -1
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-B2a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-B2a": {
+      "changed_input": true,
+      "changed_output": true,
+      "votes": {
+        "C-P": [
+          -1,
+          0
+        ],
+        "C-B": [
+          -1,
+          -1
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-B2b": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-B2b": {
+      "changed_input": true,
+      "changed_output": true,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          -1
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-B3a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-B3a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-B3b": {
+      "changed_input": true,
+      "changed_output": true,
+      "votes": {
+        "C-P": [
+          1,
+          1
+        ],
+        "C-B": [
+          1,
+          1
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-B3b": {
+      "changed_input": true,
+      "changed_output": true,
+      "votes": {
+        "C-P": [
+          1,
+          1
+        ],
+        "C-B": [
+          1,
+          1
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-B4a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-B4a": {
+      "changed_input": true,
+      "changed_output": true,
+      "votes": {
+        "C-P": [
+          -1,
+          -1
+        ],
+        "C-B": [
+          -1,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-B4b": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-B4b": {
+      "changed_input": true,
+      "changed_output": true,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          -1,
+          -1
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-B5a": {
+      "changed_input": true,
+      "changed_output": true,
+      "votes": {
+        "C-P": [
+          1,
+          1
+        ],
+        "C-B": [
+          1,
+          1
+        ],
+        "C-D": [
+          0,
+          0
+        ],
+        "P-D": [
+          -1,
+          -1
+        ]
+      }
+    },
+    "oss-B5a": {
+      "changed_input": true,
+      "changed_output": true,
+      "votes": {
+        "C-P": [
+          1,
+          1
+        ],
+        "C-B": [
+          1,
+          1
+        ],
+        "C-D": [
+          0,
+          0
+        ],
+        "P-D": [
+          -1,
+          -1
+        ]
+      }
+    },
+    "gemma-B5b": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-B5b": {
+      "changed_input": true,
+      "changed_output": true,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          -1
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-B6a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-B6a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          1,
+          1
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-B6b": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-B6b": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-T1a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-T1a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-T1b": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-T1b": {
+      "changed_input": true,
+      "changed_output": true,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-T2a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-T2a": {
+      "changed_input": true,
+      "changed_output": true,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          -1
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-T2b": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-T2b": {
+      "changed_input": true,
+      "changed_output": true,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          -1,
+          -1
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-T3a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-T3a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-T3b": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-T3b": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-T4a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-T4a": {
+      "changed_input": true,
+      "changed_output": true,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-T4b": {
+      "changed_input": true,
+      "changed_output": true,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          -1,
+          -1
+        ],
+        "C-D": [
+          -1,
+          -1
+        ],
+        "P-D": [
+          -1,
+          -1
+        ]
+      }
+    },
+    "oss-T4b": {
+      "changed_input": true,
+      "changed_output": true,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          1,
+          1
+        ],
+        "C-D": [
+          0,
+          0
+        ],
+        "P-D": [
+          0,
+          0
+        ]
+      }
+    },
+    "gemma-T5a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-T5a": {
+      "changed_input": true,
+      "changed_output": true,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-T5b": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-T5b": {
+      "changed_input": true,
+      "changed_output": true,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-T6a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-T6a": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          1
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-T6b": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          0,
+          0
+        ],
+        "P-D": [
+          0,
+          0
+        ]
+      }
+    },
+    "oss-T6b": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          0,
+          0
+        ],
+        "P-D": [
+          0,
+          0
+        ]
+      }
+    },
+    "gemma-N1": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-N1": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-N2": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-N2": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-N3": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-N3": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-N4": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-N4": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          -1,
+          -1
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-N5": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-N5": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          1,
+          1
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-N6": {
+      "changed_input": true,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-N6": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-N7": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-N7": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "gemma-N8": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    },
+    "oss-N8": {
+      "changed_input": false,
+      "changed_output": false,
+      "votes": {
+        "C-P": [
+          0,
+          0
+        ],
+        "C-B": [
+          0,
+          0
+        ],
+        "C-D": [
+          1,
+          1
+        ],
+        "P-D": [
+          1,
+          1
+        ]
+      }
+    }
+  }
+}

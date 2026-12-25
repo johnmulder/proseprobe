@@ -27,13 +27,13 @@ from proseprobe.data.vocabulary import (
 from proseprobe.parsers.markdown import is_example_line
 from proseprobe.parsers.prose import (
     ProseSentence,
-    iter_prose_blocks,
     iter_prose_sentences,
     matches_source_line,
 )
 from proseprobe.rules._phrases import (
     _FINITE_CLAUSE,
     _claim_scope,
+    _quoted_word_positions,
     iter_prose_regex_matches,
     longest_literal_phrase_issues,
     original_prose_slice,
@@ -134,40 +134,24 @@ def _has_quantity_evidence(
     )
 
 
-_QUOTATION = re.compile(
-    r'"[^"]+"|“[^“”]+”'
-    r"|(?<!\w)'(?:[^']|(?<=\w)'(?=\w))+'(?!\w)"
-    r"|\u2018(?:[^\u2018\u2019]|(?<=\w)\u2019(?=\w))+\u2019"
-)
 _DECISION_COMPOUND = re.compile(
     r"\s+(?:boundary|matrix|model|rule|table|tree)\b", re.IGNORECASE
 )
-_OF_COMPLEMENT = re.compile(r"\s+of\b", re.IGNORECASE)
-
-
-def _quoted_word_positions(content: str, filename: str) -> set[tuple[int, int]]:
-    """Map words in paired quotations to source lines, even across sentences."""
-    positions: set[tuple[int, int]] = set()
-    for block in iter_prose_blocks(content, filename):
-        text = "\n".join(line for _, line in block.lines)
-        line_index = line_start = 0
-        for quote in _QUOTATION.finditer(text):
-            for word in re.finditer(r"\b\w", quote.group()):
-                offset = quote.start() + word.start()
-                while offset >= line_start + len(block.lines[line_index][1]):
-                    line_start += len(block.lines[line_index][1]) + 1
-                    line_index += 1
-                positions.add((block.lines[line_index][0], offset - line_start + 1))
-    return positions
+_VERB_COMPLEMENT = re.compile(r"[*~]*\s+[*~]*(?:of|about|for|into)\b", re.IGNORECASE)
+# A short inverted subject or intervening adverbs can separate auxiliary and verb.
+_BEFORE_CAN = re.compile(
+    r"\b(?:can(?:not)?|could|may|might|must|shall|should|will|would|to|do|does|did"
+    r"|\w+n['\u2019]t|['\u2019]ll)"
+    r"(?:\s+(?:I|you|we|he|she|it|they|(?:the|my|our|your|his|her|their)\s+\w+))?"
+    r"(?:\s+(?:not|never|yet|still|always|also|even|ever|soon|quite|now|often|"
+    r"then|sometimes|already|just|[\w-]+ly))*\s+$",
+    re.IGNORECASE,
+)
 
 
 def _incompatible_prefix(prefix: str, suggestion: str) -> bool:
     """Avoid leaving an incompatible article or a second modal verb."""
-    if suggestion == "can" and re.search(
-        r"\b(?:can|could|may|might|must|shall|should|will|would|to|do|does|did)\s+$",
-        prefix,
-        re.IGNORECASE,
-    ):
+    if suggestion == "can" and _BEFORE_CAN.search(re.sub(r"[*~_]", "", prefix)):
         return True
     article = re.search(r"\b(an?)\s+$", prefix, re.IGNORECASE)
     if not article:
@@ -245,7 +229,7 @@ def _replacement_phrase_issues(
                     or (
                         phrase.endswith((" analysis", " explanation"))
                         and _has_literal_suffix(
-                            sentence, source, filename, match.end(), _OF_COMPLEMENT
+                            sentence, source, filename, match.end(), _VERB_COMPLEMENT
                         )
                     )
                 ):
@@ -362,6 +346,25 @@ class AIVocabularyRule(Rule):
             r"\b(?P<term>dynamic)\s+(?:range\b|(?P<bold>\*\*|__)dispatch(?P=bold))",
             r"\bfilter\s+(?P<term>bandwidth)\b",
             r"\bunroll(?:s|ed|ing)?\s+(?:a|the)\s+(?P<term>tapestry)\b",
+            r"\b(?P<term>groundbreaking|innovative)\b[*~]*,?\s+[*~]*new\b",
+            r"\bnew\b[*~]*,?\s+[*~]*(?P<term>groundbreaking|innovative)\b",
+        )
+    )
+
+    # These words also name punctuation, equipment or a physical process.
+    # Require positive evidence for the sense that supports the synonym.
+    _AMBIGUOUS: ClassVar[re.Pattern[str]] = re.compile(
+        r"\b(?:underscores|harness|unraveling)\b", re.IGNORECASE
+    )
+    _FIGURATIVE: ClassVar[tuple[re.Pattern[str], ...]] = tuple(
+        re.compile(pattern, re.IGNORECASE)
+        for pattern in (
+            r"\b(?:article|report|study|evidence|finding|result|example|case|this|it)"
+            r"\s+(?P<term>underscores)\s+\w+",
+            r"\b(?P<term>underscores)\s+the\s+(?:need|importance|risk)\b",
+            r"(?:^|\b(?:we|they|you|to|can|will|should|must)\s+)(?P<term>harness)\s+(?:the\s+)?"
+            r"(?:potential|expertise|data|(?:solar\s+|wind\s+)?(?:power|energy))\b",
+            r"\b(?P<term>unraveling)\s+(?:the|a|this)\s+(?:mystery|puzzle|riddle)\b",
         )
     )
 
@@ -387,6 +390,19 @@ class AIVocabularyRule(Rule):
         positions = _quoted_word_positions(content, filename)
         for sentence in iter_prose_sentences(content, filename):
             source = sentence.source_text(content)
+            if cls._AMBIGUOUS.search(sentence.text):
+                supported = {
+                    match.start("term")
+                    for pattern in cls._FIGURATIVE
+                    for match in iter_prose_regex_matches(
+                        sentence, source, filename, pattern
+                    )
+                }
+                positions.update(
+                    sentence.source_position(match.start())
+                    for match in cls._AMBIGUOUS.finditer(sentence.text)
+                    if match.start() not in supported
+                )
             for pattern in cls._REVIEW_ONLY_PATTERNS:
                 for match in iter_prose_regex_matches(
                     sentence, source, filename, pattern

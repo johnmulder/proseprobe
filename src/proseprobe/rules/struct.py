@@ -39,6 +39,7 @@ from proseprobe.parsers.prose import (
 from proseprobe.rules._phrases import (
     iter_prose_regex_matches,
     longest_literal_phrase_issues,
+    sentence_pattern_issues,
 )
 from proseprobe.rules.base import Confidence, Issue, Rule, Severity
 
@@ -110,23 +111,13 @@ class NegativeParallelismRule(Rule):
 
     def check(self, content: str, filename: str) -> list[Issue]:
         """Check for negative parallelism."""
-        issues: list[Issue] = []
-        for line_num, line in iter_prose_block_lines(content, filename):
-            for pattern in NEGATIVE_PARALLELISM_PATTERNS:
-                match = re.search(pattern, line, re.IGNORECASE)
-                if match:
-                    issues.append(
-                        Issue(
-                            rule_id=self.id,
-                            message=f"Negative parallelism: '{match.group()}'",
-                            line=line_num,
-                            column=match.start() + 1,
-                            end_column=match.end() + 1,
-                            severity=self.severity,
-                        )
-                    )
-
-        return issues
+        return sentence_pattern_issues(
+            self,
+            content,
+            filename,
+            NEGATIVE_PARALLELISM_PATTERNS,
+            "Negative parallelism",
+        )
 
 
 class ChallengeConclusionsRule(Rule):

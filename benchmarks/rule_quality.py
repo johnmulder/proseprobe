@@ -376,8 +376,8 @@ def _source_group_intervals(
         counts["precision"][group][1] += 1
         if item.finding.severity in {"warning", "error"}:
             counts["density"][group][0] += 1
-    for item in score.false_negatives:
-        group = eligible.source_groups.get(item.path, "unspecified")
+    for missed in score.false_negatives:
+        group = eligible.source_groups.get(missed.path, "unspecified")
         counts["recall"][group][1] += 1
     return {
         metric: source_group_interval(

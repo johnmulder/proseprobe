@@ -1,0 +1,177 @@
+{
+  "K": {
+    "all": {
+      "A": {
+        "answered": 9,
+        "assigned": 12,
+        "correct": 8,
+        "ease": {
+          "easy": 9,
+          "reread": 0,
+          "uncertain": 0
+        },
+        "missing_answer": 0,
+        "missing_output": 3,
+        "paired_correct": 8
+      },
+      "K": {
+        "answered": 11,
+        "assigned": 12,
+        "correct": 10,
+        "ease": {
+          "easy": 11,
+          "reread": 0,
+          "uncertain": 0
+        },
+        "missing_answer": 0,
+        "missing_output": 1,
+        "paired_correct": 8
+      },
+      "paired": 9
+    },
+    "assigned": 12,
+    "different": 7,
+    "different_pairs": {
+      "A": {
+        "answered": 7,
+        "assigned": 7,
+        "correct": 6,
+        "ease": {
+          "easy": 7,
+          "reread": 0,
+          "uncertain": 0
+        },
+        "missing_answer": 0,
+        "missing_output": 0,
+        "paired_correct": 6
+      },
+      "K": {
+        "answered": 7,
+        "assigned": 7,
+        "correct": 6,
+        "ease": {
+          "easy": 7,
+          "reread": 0,
+          "uncertain": 0
+        },
+        "missing_answer": 0,
+        "missing_output": 0,
+        "paired_correct": 6
+      },
+      "paired": 7
+    },
+    "effort": "60c7066ac5276347f0a01df65adb34f71e5730b989c1bfbb438ea61ae2770d52",
+    "grades": "58f674f9ae65f714bf01575bb067a42f6107141341a1834236c5ff1d5988c7fc",
+    "identical": 2,
+    "incomplete": 3,
+    "readings": "57c69c746019e0f28e58aff6ba5aaf34ada372594dde2e2dc37d0097fd5ce46e"
+  },
+  "R": {
+    "all": {
+      "A": {
+        "answered": 9,
+        "assigned": 12,
+        "correct": 8,
+        "ease": {
+          "easy": 9,
+          "reread": 0,
+          "uncertain": 0
+        },
+        "missing_answer": 0,
+        "missing_output": 3,
+        "paired_correct": 8
+      },
+      "R": {
+        "answered": 10,
+        "assigned": 12,
+        "correct": 9,
+        "ease": {
+          "easy": 10,
+          "reread": 0,
+          "uncertain": 0
+        },
+        "missing_answer": 0,
+        "missing_output": 2,
+        "paired_correct": 8
+      },
+      "paired": 9
+    },
+    "assigned": 12,
+    "different": 8,
+    "different_pairs": {
+      "A": {
+        "answered": 8,
+        "assigned": 8,
+        "correct": 7,
+        "ease": {
+          "easy": 8,
+          "reread": 0,
+          "uncertain": 0
+        },
+        "missing_answer": 0,
+        "missing_output": 0,
+        "paired_correct": 7
+      },
+      "R": {
+        "answered": 8,
+        "assigned": 8,
+        "correct": 7,
+        "ease": {
+          "easy": 8,
+          "reread": 0,
+          "uncertain": 0
+        },
+        "missing_answer": 0,
+        "missing_output": 0,
+        "paired_correct": 7
+      },
+      "paired": 8
+    },
+    "effort": "0038773567e90f875df9d3a73f083a7aa9e780aef1308c09612eb4aed6093571",
+    "grades": "f9beb5a90b338be29f1ddbed91fa31df19a10d95c19cb252d3ac2e5e78bb20f5",
+    "identical": 1,
+    "incomplete": 3,
+    "readings": "2e99bef37ab54d47c75fd3979c89985873f4e81c5466476f0699b0b0aa10a584"
+  },
+  "arms": {
+    "A": {
+      "actions": {
+        "accept": 2,
+        "keep": 1,
+        "refer": 3,
+        "repair": 6
+      },
+      "dispositions": {
+        "open": 3,
+        "ready": 6,
+        "referred": 3
+      }
+    },
+    "K": {
+      "actions": {
+        "accept": 1,
+        "refer": 1,
+        "repair": 10
+      },
+      "dispositions": {
+        "open": 2,
+        "ready": 9,
+        "referred": 1
+      }
+    },
+    "R": {
+      "actions": {
+        "accept": 1,
+        "refer": 2,
+        "repair": 9
+      },
+      "dispositions": {
+        "open": 3,
+        "ready": 7,
+        "referred": 2
+      }
+    }
+  },
+  "choices": "8ab9f0392fafc74e181f33c51fd5635cbf81b9618b7725d0443e8f4ef1740b94",
+  "missing_drafts": 0
+}

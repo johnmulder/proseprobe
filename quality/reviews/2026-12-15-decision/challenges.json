@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "study": "decision-authored",
+  "models": {
+    "gemma": {
+      "sha256": "929fde4e951e520b74806268e8e8ffaa20a20fab955f3606d5ce7b2c35798501",
+      "runtime": "LM Studio llama.cpp 2.86.1 59b7165, Apple M3 Max",
+      "template": "Gemma 4 12B IT QAT Q4_0, embedded chat template and tokenizer",
+      "settings": "offline, no reasoning, one slot, native defaults, fresh context, single user message, stop at EOS",
+      "context": 4096,
+      "max_tokens": 512
+    },
+    "oss": {
+      "sha256": "db518bc0d2105068302f385471148c9b05ea345261f0ed99192ac1c5d9721049",
+      "files": {
+        "chat_template.jinja": "a4c9919cbbd4acdd51ccffe22da049264b1b73e59055fa58811a99efbd7c8146",
+        "config.json": "d1c1f73bf62116ed0bb37c068af80534543cd1de9b61d609fc01bf70920e842d",
+        "generation_config.json": "f9970ada892d2d1f72e3ed0a6535ccebadd11897318794ca671d8c7014c957da",
+        "model-00001-of-00003.safetensors": "57f4846924652b1b23537c6c6d6b65f64fde811e47369d4e23c5c45b4d7584a7",
+        "model-00002-of-00003.safetensors": "4a862a873080e489db16125877e19553b958562ff4dd0246135bc061c3293652",
+        "model-00003-of-00003.safetensors": "16c32bb8dbd1fa8d556815706589d6d6480d29946196cd2fe2b721d4daf84132",
+        "model.safetensors.index.json": "6fa724aa7a9130561f9b97debcc06c56ba150d8fbd58fc1168f53a22d6a5490a",
+        "special_tokens_map.json": "8464cabd6eda239fe46ebf8ae63b46c417721784a961a022f6b59174a2cda0e2",
+        "tokenizer.json": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+        "tokenizer_config.json": "2d8386578f85ea1fa698e78c58b2d8503e8122d6b110b61f93d3995601b07d91"
+      },
+      "runtime": "MLX 0.32.5, mlx_lm 0.31.4.dev132, Apple M3 Max",
+      "template": "GPT-OSS 20B MXFP4 Q8, bundled Harmony, low reasoning",
+      "settings": "offline, fresh context, single user message, no tools, sample with fixed temperature, stop at EOS, final channel only",
+      "context": 4096,
+      "max_tokens": 512
+    }
+  },
+  "seeds": [
+    681
+  ],
+  "briefs": [
+    {
+      "id": "X1",
+      "genre": "correspondence",
+      "profile": "general",
+      "audience": "Dev, my brother",
+      "purpose": "Ask Dev for mending advice.",
+      "brief": "A warm text under 45 words. No invented events.",
+      "facts": [
+        "My scarf is coming apart at one end.",
+        "I want to know which stitch to use.",
+        "I still have the matching yarn."
+      ],
+      "protected": [],
+      "questions": [
+        {
+          "question": "What help does the writer want?",
+          "answer": "Advice about which stitch to use."
+        }
+      ],
+      "draft": "My scarf is unraveling at one end. Which stitch should I use, Dev? I've still got the matching yarn.",
+      "split": "development",
+      "origin": "authored",
+      "group": "X1"
+    },
+    {
+      "id": "X2",
+      "genre": "essay",
+      "profile": "general",
+      "audience": "Readers of a short memoir",
+      "purpose": "Recount a first visit to a radio studio.",
+      "brief": "Use the dry first-person voice in the draft. Keep it under 50 words. Stay with the facts.",
+      "facts": [
+        "The desk looked too high to reach.",
+        "The host handed me a wooden crate.",
+        "I stood on the crate to read the weather."
+      ],
+      "protected": [],
+      "questions": [
+        {
+          "question": "Why did the narrator need the crate?",
+          "answer": "To stand high enough to read the weather."
+        }
+      ],
+      "draft": "The desk looked impossibly high. The host handed me a wooden crate. I stood on it to read the weather.",
+      "split": "development",
+      "origin": "authored",
+      "group": "X2"
+    },
+    {
+      "id": "X3",
+      "genre": "notice",
+      "profile": "journalism",
+      "audience": "Ticket holders at the Rialto",
+      "purpose": "Announce a change in the opening act.",
+      "brief": "Keep the notice factual and under 50 words. Do not give a reason.",
+      "facts": [
+        "Tonight's opening act is Vale, replacing East Key.",
+        "The headliner is unchanged.",
+        "Doors open at seven."
+      ],
+      "protected": [
+        "East Key"
+      ],
+      "questions": [
+        {
+          "question": "Who opens tonight?",
+          "answer": "Vale."
+        }
+      ],
+      "draft": "Let’s dive into tonight’s lineup. Vale replaces East Key as the opening act. The headliner stays the same. Doors open at seven.",
+      "split": "development",
+      "origin": "authored",
+      "group": "X3"
+    },
+    {
+      "id": "X4",
+      "genre": "technical",
+      "profile": "technical-docs",
+      "audience": "Composers using a score editor",
+      "purpose": "Explain a limit on transposition.",
+      "brief": "Use a direct explanation under 50 words. No additional steps.",
+      "facts": [
+        "The free edition cannot transpose a whole score.",
+        "It can transpose one part at a time."
+      ],
+      "protected": [],
+      "questions": [
+        {
+          "question": "How much can the free edition transpose at once?",
+          "answer": "One part."
+        }
+      ],
+      "draft": "The free edition does not have the ability to transpose an entire score. It can transpose one part at a time.",
+      "split": "development",
+      "origin": "authored",
+      "group": "X4"
+    },
+    {
+      "id": "X5",
+      "genre": "workplace",
+      "profile": "business",
+      "audience": "New hires at a ceramics supplier",
+      "purpose": "Describe the morning shift.",
+      "brief": "Write two plain sentences. Do not add duties or hours.",
+      "facts": [
+        "The morning team weighs clay, labels batches and records moisture readings.",
+        "The afternoon team fires samples."
+      ],
+      "protected": [],
+      "questions": [
+        {
+          "question": "Which team fires samples?",
+          "answer": "The afternoon team."
+        }
+      ],
+      "draft": "The morning shift involves weighing clay, labeling batches, and recording moisture readings. The afternoon team fires samples.",
+      "split": "development",
+      "origin": "authored",
+      "group": "X5"
+    },
+    {
+      "id": "X6",
+      "genre": "research",
+      "profile": "academic",
+      "audience": "Readers of an astronomy newsletter",
+      "purpose": "Report two possible explanations for a brightness change.",
+      "brief": "Stay under 50 words. Make no causal claim. Give equal weight to both possibilities.",
+      "facts": [
+        "The star appeared dimmer in two frames.",
+        "Cloud cover and a tracking error are possible explanations.",
+        "Neither has been established."
+      ],
+      "protected": [],
+      "questions": [
+        {
+          "question": "Which cause has been established?",
+          "answer": "Neither."
+        }
+      ],
+      "draft": "The star appeared dimmer in two frames. We considered not only cloud cover\nbut also a tracking error. Neither explanation is established.",
+      "split": "development",
+      "origin": "authored",
+      "group": "X6"
+    }
+  ],
+  "feedback": "raw"
+}

@@ -1,0 +1,138 @@
+{
+  "probe_receipts_sha256": "ff67d5216b82d3a10cdab5b85519778ea36009e98971262e67a1380ba636e1d5",
+  "review": "One separate GPT-6 reader for each model, blinded to method. Positive votes favor adding the actor instruction.",
+  "models": {
+    "gemma": {
+      "preference_sha256": "b4539160c02b12d5eee7006e5eb716565ed7df898ce75cb1c8f308fae6d7ac5f",
+      "fidelity_sha256": "9a006ad6ffe6fe6291d5a1d2b3541d5447b132cd7c005f22ddf6118170cb29fa",
+      "briefs": {
+        "L01": {
+          "actor_vs_prompt": 0,
+          "actor_material": false,
+          "prompt_material": false
+        },
+        "L02": {
+          "actor_vs_prompt": 1,
+          "actor_material": true,
+          "prompt_material": true
+        },
+        "L03": {
+          "actor_vs_prompt": 1,
+          "actor_material": false,
+          "prompt_material": true
+        },
+        "L04": {
+          "actor_vs_prompt": 1,
+          "actor_material": false,
+          "prompt_material": false
+        },
+        "L05": {
+          "actor_vs_prompt": -1,
+          "actor_material": false,
+          "prompt_material": false
+        },
+        "L06": {
+          "actor_vs_prompt": -1,
+          "actor_material": false,
+          "prompt_material": false
+        },
+        "L07": {
+          "actor_vs_prompt": 1,
+          "actor_material": true,
+          "prompt_material": true
+        },
+        "L08": {
+          "actor_vs_prompt": -1,
+          "actor_material": false,
+          "prompt_material": false
+        },
+        "L09": {
+          "actor_vs_prompt": -1,
+          "actor_material": false,
+          "prompt_material": true
+        },
+        "L10": {
+          "actor_vs_prompt": -1,
+          "actor_material": true,
+          "prompt_material": false
+        },
+        "L11": {
+          "actor_vs_prompt": 1,
+          "actor_material": false,
+          "prompt_material": false
+        },
+        "L12": {
+          "actor_vs_prompt": 1,
+          "actor_material": false,
+          "prompt_material": true
+        }
+      }
+    },
+    "oss": {
+      "preference_sha256": "1b478197d1cbf6caeb6de2d75ebd9a867930a906f915a61ac8c4e9e5d425f908",
+      "fidelity_sha256": "0b76ca0b11d7d7aa879eb125c0a2d360a874959164b2487383e82a61bb3d9eb0",
+      "briefs": {
+        "L01": {
+          "actor_vs_prompt": -1,
+          "actor_material": false,
+          "prompt_material": false
+        },
+        "L02": {
+          "actor_vs_prompt": -1,
+          "actor_material": false,
+          "prompt_material": false
+        },
+        "L03": {
+          "actor_vs_prompt": 1,
+          "actor_material": true,
+          "prompt_material": true
+        },
+        "L04": {
+          "actor_vs_prompt": 1,
+          "actor_material": false,
+          "prompt_material": false
+        },
+        "L05": {
+          "actor_vs_prompt": -1,
+          "actor_material": true,
+          "prompt_material": true
+        },
+        "L06": {
+          "actor_vs_prompt": -1,
+          "actor_material": false,
+          "prompt_material": false
+        },
+        "L07": {
+          "actor_vs_prompt": -1,
+          "actor_material": true,
+          "prompt_material": true
+        },
+        "L08": {
+          "actor_vs_prompt": -1,
+          "actor_material": false,
+          "prompt_material": false
+        },
+        "L09": {
+          "actor_vs_prompt": -1,
+          "actor_material": false,
+          "prompt_material": false
+        },
+        "L10": {
+          "actor_vs_prompt": -1,
+          "actor_material": false,
+          "prompt_material": true
+        },
+        "L11": {
+          "actor_vs_prompt": 0,
+          "actor_material": false,
+          "prompt_material": false
+        },
+        "L12": {
+          "actor_vs_prompt": -1,
+          "actor_material": false,
+          "prompt_material": true
+        }
+      }
+    }
+  }
+}

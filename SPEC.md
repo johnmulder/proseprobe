@@ -96,6 +96,15 @@ join separate paragraphs, list items, or code gaps, or change existing profiles,
 baselines, or corpus contracts. See
 [V001 rule details](docs/rules.md#v001-overused-vocabulary).
 
+G002 checks word boundaries. G003 skips common lists of tasks that share
+a verb. S002 limits paired contrasts to one sentence. G011 and G012 count
+phrases across soft wraps within a sentence at the existing thresholds.
+
+A finding can stand without a replacement. V001, V009 and V011 can omit
+a suggestion when the surrounding words make the substitution unsafe.
+G029 can ask about certainty and withholds advice in recognized quotations.
+Callers should treat suggestions as guidance for review.
+
 V001 can withhold suggestions inside paired straight or curly quotations in
 one prose block. Other rules can still flag quoted text. T004 checks for
 mixed quote styles and treats single marks as delimiters only in pairs.

@@ -26,16 +26,18 @@ from proseprobe.parsers.markdown import is_example_line, is_markdown_file
 from proseprobe.parsers.prose import (
     ProseSentence,
     iter_prose_block_lines,
-    iter_prose_scopes,
+    iter_prose_blocks,
     iter_prose_sentences,
     matches_source_line,
 )
 from proseprobe.rules._phrases import (
     _FINITE_CLAUSE,
     _claim_scope,
+    _quoted_word_positions,
     iter_prose_regex_matches,
     longest_literal_phrase_issues,
     original_prose_slice,
+    sentence_pattern_issues,
 )
 from proseprobe.rules.base import Confidence, Issue, Rule, Severity
 
@@ -89,8 +91,8 @@ class ExcessiveHedgingRule(Rule):
 
     # Individual hedge words for per-sentence stacking detection
     _HEDGE_WORDS = re.compile(
-        r"\b(?:may|might|potentially|arguably|possibly|perhaps)\b"
-        r"|(?:appears?\s+to|suggests?\s+that|could\s+be(?:\s+interpreted\s+as)?)",
+        r"\b(?:may|might|potentially|arguably|possibly|perhaps"
+        r"|appears?\s+to|suggests?\s+that|could\s+be(?:\s+interpreted\s+as)?)\b",
         re.IGNORECASE,
     )
     _REDUNDANT_MODAL = re.compile(
@@ -265,13 +267,39 @@ class ParticipleChainsRule(Rule):
         r"(?P<third>(?<!-)\b[a-z]+ing\b)(?=\s+[a-z]))?",
         re.IGNORECASE,
     )
+    # The chain pattern can start at item two in a list of gerunds. Check
+    # the lead-in and the closing conjunction before treating it as a chain.
+    _shared_verb = re.compile(
+        r"\b(?:(?:involv|includ|requir)(?:e[sd]?|ing)|entails?|covers?|means?|consists?\s+of"
+        r"|(?:spends?|spent)(?:\s+[\w-]+){1,5})\s+[a-z]+ing\b[^,;.!?]*$",
+        re.IGNORECASE,
+    )
+    _coordinator = re.compile(r"\b(?:and|or)\s+[a-z]+ing\b", re.IGNORECASE)
 
     def check(self, content: str, filename: str) -> list[Issue]:
         """Check for participle chains."""
         issues: list[Issue] = []
-        for line_num, line in iter_prose_block_lines(content, filename):
-            match = self._pattern.search(line)
-            if match:
+        for block in iter_prose_blocks(content, filename):
+            for index, (line_num, line) in enumerate(block.lines):
+                match = self._pattern.search(line)
+                if not match or not matches_source_line(content, line_num, match):
+                    continue
+                if self._coordinator.search(match.group()):
+                    # Only the lead-in can wrap. A line-ending noun such as
+                    # "warning" must not gain a complement from the next line.
+                    lead = (
+                        line[: match.start()]
+                        if match.start()
+                        else line.partition(",")[0]
+                    )
+                    if index:
+                        previous = block.lines[index - 1][1].rstrip()
+                        if not match.start() and previous.endswith(","):
+                            lead = previous
+                        else:
+                            lead = previous + "\n" + lead
+                    if self._shared_verb.search(lead.rstrip().removesuffix(",")):
+                        continue
                 words = [match.group("first"), match.group("second")]
                 if third := match.group("third"):
                     words.append(third)
@@ -470,27 +498,14 @@ class NominalizationOverloadRule(Rule):
 
     def check(self, content: str, filename: str) -> list[Issue]:
         """Check for overused nominalization constructions."""
-        issues: list[Issue] = []
-        for block in iter_prose_scopes(content, filename):
-            matches: list[tuple[int, re.Match[str]]] = []
-            for line_num, line in block.lines:
-                for pattern in NOMINALIZATION_PATTERNS:
-                    for match in re.finditer(pattern, line, re.IGNORECASE):
-                        if matches_source_line(content, line_num, match):
-                            matches.append((line_num, match))
-            if len(matches) >= self.threshold:
-                for line_num, match in matches:
-                    issues.append(
-                        Issue(
-                            rule_id=self.id,
-                            message=f"Nominalization: '{match.group()}'",
-                            line=line_num,
-                            column=match.start() + 1,
-                            end_column=match.end() + 1,
-                            severity=self.severity,
-                        )
-                    )
-        return issues
+        return sentence_pattern_issues(
+            self,
+            content,
+            filename,
+            NOMINALIZATION_PATTERNS,
+            "Nominalization",
+            self.threshold,
+        )
 
 
 class PassiveVoiceOveruseRule(Rule):
@@ -510,27 +525,14 @@ class PassiveVoiceOveruseRule(Rule):
 
     def check(self, content: str, filename: str) -> list[Issue]:
         """Check for overused formulaic academic passives."""
-        issues: list[Issue] = []
-        for block in iter_prose_scopes(content, filename):
-            matches: list[tuple[int, re.Match[str]]] = []
-            for line_num, line in block.lines:
-                for pattern in PASSIVE_VOICE_PATTERNS:
-                    for match in re.finditer(pattern, line, re.IGNORECASE):
-                        if matches_source_line(content, line_num, match):
-                            matches.append((line_num, match))
-            if len(matches) >= self.threshold:
-                for line_num, match in matches:
-                    issues.append(
-                        Issue(
-                            rule_id=self.id,
-                            message=f"Academic passive: '{match.group()}'",
-                            line=line_num,
-                            column=match.start() + 1,
-                            end_column=match.end() + 1,
-                            severity=self.severity,
-                        )
-                    )
-        return issues
+        return sentence_pattern_issues(
+            self,
+            content,
+            filename,
+            PASSIVE_VOICE_PATTERNS,
+            "Academic passive",
+            self.threshold,
+        )
 
 
 class GapRitualRule(Rule):
@@ -985,9 +987,16 @@ class DoubleNegativeRule(Rule):
     applies_to: ClassVar[set[str]] = {"markdown", "python"}
     content_scope = "prose"
 
+    _QUALIFIER: ClassVar[re.Pattern[str]] = re.compile(
+        r"\b(?:but|although|though|yet|however|might|may|could|perhaps|possibly|"
+        r"uncertain|necessarily|entirely|altogether)\b",
+        re.IGNORECASE,
+    )
+
     def check(self, content: str, filename: str) -> list[Issue]:
         """Check prose for fixed double-negative phrases."""
         issues: list[Issue] = []
+        quoted = _quoted_word_positions(content, filename)
         for sentence in iter_prose_sentences(content, filename):
             if sentence.context == "heading":
                 continue
@@ -999,17 +1008,17 @@ class DoubleNegativeRule(Rule):
                     + r"\b",
                     re.IGNORECASE,
                 )
-                for match in pattern.finditer(sentence.text):
-                    original = source[match.start() : match.end()]
-                    if filename.lower().endswith(".py"):
-                        original = re.sub(r"(?m)^[ \t]*#[ \t]?", "", original)
-                    elif sentence.context == "blockquote":
-                        original = re.sub(r"(?m)^(?: {0,3}>[ \t]?)+", "", original)
-                    if pattern.fullmatch(original) is None:
-                        continue
+                for match in iter_prose_regex_matches(
+                    sentence, source, filename, pattern
+                ):
                     line, column = sentence.source_position(match.start())
                     end_line, end_column = sentence.source_position(match.end())
                     normalized = " ".join(match.group().split())
+                    suggestion: str | None = DOUBLE_NEGATIVE_REPLACEMENTS[phrase]
+                    if (line, column) in quoted:
+                        suggestion = None
+                    elif self._QUALIFIER.search(sentence.text):
+                        suggestion = "Would a positive phrasing preserve the degree of certainty?"
                     issues.append(
                         Issue(
                             rule_id=self.id,
@@ -1020,9 +1029,7 @@ class DoubleNegativeRule(Rule):
                             end_column=end_column,
                             severity=self.severity,
                             confidence=self.default_confidence,
-                            suggestion=DOUBLE_NEGATIVE_REPLACEMENTS[
-                                normalized.casefold()
-                            ],
+                            suggestion=suggestion,
                         )
                     )
         return sorted(issues, key=lambda issue: (issue.line, issue.column))

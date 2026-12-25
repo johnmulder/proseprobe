@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "study": "phase5-stress",
+  "sample": "stress",
+  "models": "../2026-12-15-decision/development.json",
+  "source": "stress.json",
+  "protocol": "../2026-12-15-reevaluation/evaluation-protocol.md",
+  "worker_sha256": "7851cbeb7b61cd5ba073c01b4ea45b2fca4a125cd376a94dc20336b77da98bb3",
+  "seeds": [
+    681
+  ],
+  "primary": "L-P",
+  "baseline": null,
+  "selection": [
+    {
+      "brief": "OC3",
+      "model": "gemma",
+      "seed": 681
+    },
+    {
+      "brief": "OE3",
+      "model": "oss",
+      "seed": 681
+    },
+    {
+      "brief": "ON3",
+      "model": "gemma",
+      "seed": 681
+    },
+    {
+      "brief": "OT3",
+      "model": "oss",
+      "seed": 681
+    },
+    {
+      "brief": "OW3",
+      "model": "gemma",
+      "seed": 681
+    },
+    {
+      "brief": "OR3",
+      "model": "oss",
+      "seed": 681
+    }
+  ]
+}

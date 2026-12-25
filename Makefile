@@ -13,7 +13,7 @@ MYPY = $(VENV_BIN)/mypy
 TIME = /usr/bin/time
 
 PUBLIC_DOCS = README.md SPEC.md CHANGELOG.md RELEASE_BLOCKERS.md docs/ \
-	quality/README.md skills/proseprobe/SKILL.md \
+	quality/README.md quality/local-editing.md skills/proseprobe/SKILL.md \
 	.agents/plugins/plugins/proseprobe/skills/proseprobe/SKILL.md
 
 PYTEST_ARGS ?= tests/
@@ -101,6 +101,8 @@ check: rule-docs-check lint typecheck test ## Run generated-doc, lint, type, and
 merge-check: doc-audit lint typecheck coverage-analyze dogfood rule-quality-regression spec-verify ## Run deterministic merge acceptance checks
 
 # Clean build artifacts
+# Local trials and downloaded corpora can contain irreplaceable inputs.
+CLEAN_FIND = find . \( -path ./.cache -o -path ./downloads \) -prune -o
 clean: ## Remove generated artifacts
 	rm -rf build/
 	rm -rf dist/
@@ -111,14 +113,13 @@ clean: ## Remove generated artifacts
 	rm -rf .hypothesis/
 	rm -rf .tox/
 	rm -rf .nox/
-	rm -rf .cache/
 	rm -f .coverage
 	rm -f .coverage.*
 	rm -f coverage.xml
 	rm -f junit.xml
-	find . -type d -name __pycache__ -prune -exec rm -rf {} +
-	find . -type d -name "*.egg-info" -prune -exec rm -rf {} +
-	find . -type f \( -name "*.pyc" -o -name "*.pyo" \) -delete
+	$(CLEAN_FIND) -type d -name __pycache__ -prune -exec rm -rf {} +
+	$(CLEAN_FIND) -type d -name "*.egg-info" -prune -exec rm -rf {} +
+	$(CLEAN_FIND) -type f \( -name "*.pyc" -o -name "*.pyo" \) -exec rm -f {} +
 
 # Build package
 build: clean ## Build package

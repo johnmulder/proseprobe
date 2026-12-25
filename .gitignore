@@ -82,3 +82,8 @@ Thumbs.db
 .humanize.toml
 PLAN.md
 PROPOSALS.md
+
+# Keep private handoffs and pilot records out of Git and source packages.
+/EVALUATION_HANDOFF.md
+/quality/reviews/2026-12-13-evaluation/
+/quality/reviews/2026-12-13-local-model/

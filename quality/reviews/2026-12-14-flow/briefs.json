@@ -1,0 +1,271 @@
+[
+  {
+    "id": "A7",
+    "trial": "trial.terms",
+    "profile": "business",
+    "audience": "new sales hires",
+    "purpose": "Write a first-week instruction.",
+    "facts": [
+      "QBR means quarterly business review.",
+      "Use next week's QBR to choose the annual recurring revenue (ARR) target."
+    ],
+    "questions": [
+      {
+        "question": "What does QBR mean here?",
+        "answer": "Quarterly business review."
+      }
+    ]
+  },
+  {
+    "id": "A8",
+    "trial": "trial.terms",
+    "profile": "general",
+    "audience": "first-time volunteers",
+    "purpose": "Write a short note about the RPL.",
+    "facts": [
+      "RPL is the reading partners list.",
+      "Send changes to Eli before noon."
+    ],
+    "questions": [
+      {
+        "question": "Which list is the note about?",
+        "answer": "The reading partners list."
+      }
+    ]
+  },
+  {
+    "id": "R7",
+    "trial": "trial.reference",
+    "profile": "technical-docs",
+    "audience": "night support staff",
+    "purpose": "Write a handover note.",
+    "facts": [
+      "Lena told Iris about a missed call. Iris missed it.",
+      "Lena will call back."
+    ],
+    "questions": [
+      {
+        "question": "Who missed the call?",
+        "answer": "Iris."
+      }
+    ]
+  },
+  {
+    "id": "R8",
+    "trial": "trial.reference",
+    "profile": "technical-docs",
+    "audience": "studio staff",
+    "purpose": "Write a status update.",
+    "facts": [
+      "Two bookings changed. Reed moved to Tuesday. Mae canceled.",
+      "Only the cancellation freed a room."
+    ],
+    "questions": [
+      {
+        "question": "Whose change freed a room?",
+        "answer": "Mae's cancellation."
+      }
+    ]
+  },
+  {
+    "id": "N7",
+    "trial": "trial.nested",
+    "profile": "academic",
+    "audience": "curators",
+    "purpose": "Summarize the finding in one sentence.",
+    "facts": [
+      "Jo restored a box made by Sal.",
+      "The box held maps."
+    ],
+    "questions": [
+      {
+        "question": "Who made the box?",
+        "answer": "Sal."
+      }
+    ]
+  },
+  {
+    "id": "N8",
+    "trial": "trial.nested",
+    "profile": "technical-docs",
+    "audience": "app developers",
+    "purpose": "Summarize a failed test.",
+    "facts": [
+      "The test used data that Pat had exported.",
+      "The test failed. The export succeeded."
+    ],
+    "questions": [
+      {
+        "question": "What failed?",
+        "answer": "The test, not the export."
+      }
+    ]
+  },
+  {
+    "id": "M7",
+    "trial": "trial.modifiers",
+    "profile": "technical-docs",
+    "audience": "new support staff",
+    "purpose": "Describe the purpose of a new form.",
+    "facts": [
+      "Staff use it to request a change to a customer account limit.",
+      "A manager reviews the form."
+    ],
+    "questions": [
+      {
+        "question": "What can staff request?",
+        "answer": "A change to a customer's account limit."
+      }
+    ]
+  },
+  {
+    "id": "M8",
+    "trial": "trial.modifiers",
+    "profile": "academic",
+    "audience": "visiting scholars",
+    "purpose": "Explain a library procedure.",
+    "facts": [
+      "The archive has a process for requests to copy rare maps.",
+      "Only the librarian approves those requests."
+    ],
+    "questions": [
+      {
+        "question": "Who can approve a copy?",
+        "answer": "The librarian."
+      }
+    ]
+  },
+  {
+    "id": "I7",
+    "trial": "trial.interruption",
+    "profile": "academic",
+    "audience": "parents",
+    "purpose": "Write a school update.",
+    "facts": [
+      "The school bus, normally at the station at eight, is late.",
+      "A new arrival time is unknown."
+    ],
+    "questions": [
+      {
+        "question": "What time is the bus expected now?",
+        "answer": "Unknown."
+      }
+    ]
+  },
+  {
+    "id": "I8",
+    "trial": "trial.interruption",
+    "profile": "technical-docs",
+    "audience": "technical leads",
+    "purpose": "Report the change and its limit.",
+    "facts": [
+      "A prototype tested last year at three branches is ready for a trial.",
+      "Use restricted to staff."
+    ],
+    "questions": [
+      {
+        "question": "Who can use it?",
+        "answer": "Staff only."
+      }
+    ]
+  },
+  {
+    "id": "P7",
+    "trial": "trial.pairs",
+    "profile": "technical-docs",
+    "audience": "field staff",
+    "purpose": "Write a short packing list.",
+    "facts": [
+      "Pack four pairs. Pens and pads, soap and towels, cups and plates, lamps and batteries."
+    ],
+    "questions": [
+      {
+        "question": "What goes with the lamps?",
+        "answer": "Batteries."
+      }
+    ]
+  },
+  {
+    "id": "P8",
+    "trial": "trial.pairs",
+    "profile": "technical-docs",
+    "audience": "club members",
+    "purpose": "Give the picnic shopping instructions.",
+    "facts": [
+      "Buy bread and butter, tea and milk, pears and apples, salt and pepper.",
+      "Keep the pairings."
+    ],
+    "questions": [
+      {
+        "question": "Which two fruits are needed?",
+        "answer": "Pears and apples."
+      }
+    ]
+  },
+  {
+    "id": "T7",
+    "trial": "trial.topic",
+    "profile": "general",
+    "audience": "museum visitors",
+    "purpose": "Explain how the model works in three short sentences.",
+    "facts": [
+      "Pump fills tank. Tank feeds water wheel. Water wheel rings bell."
+    ],
+    "questions": [
+      {
+        "question": "What rings the bell?",
+        "answer": "The water wheel."
+      }
+    ]
+  },
+  {
+    "id": "T8",
+    "trial": "trial.topic",
+    "profile": "general",
+    "audience": "new staff",
+    "purpose": "Explain the route of a returned book in three short sentences.",
+    "facts": [
+      "Book goes into bin. Bin slides onto cart. Cart goes to basement."
+    ],
+    "questions": [
+      {
+        "question": "What goes to the basement?",
+        "answer": "The cart."
+      }
+    ]
+  },
+  {
+    "id": "E7",
+    "trial": "trial.emphasis",
+    "profile": "general",
+    "audience": "readers of a personal essay",
+    "purpose": "Write a first-person scene that ends on a surprise.",
+    "facts": [
+      "I heard a tap at my front door. I opened it.",
+      "The visitor was my own cat."
+    ],
+    "questions": [
+      {
+        "question": "Who was at the door?",
+        "answer": "My own cat."
+      }
+    ]
+  },
+  {
+    "id": "E8",
+    "trial": "trial.emphasis",
+    "profile": "business",
+    "audience": "volunteers",
+    "purpose": "Announce a fundraising milestone. End on its consequence.",
+    "facts": [
+      "Donors raised 500 dollars.",
+      "The money pays for a second van trip."
+    ],
+    "questions": [
+      {
+        "question": "What does the money buy?",
+        "answer": "A second van trip."
+      }
+    ]
+  }
+]

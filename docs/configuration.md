@@ -427,7 +427,10 @@ inputs use their common scan root, independent of argument order.
 Version 1 fingerprint files remain readable for one compatibility cycle. Their
 opaque identity includes the diagnostic message; an intentional advice change
 may make an old entry stale. Version 2 source identities exclude that advice.
-Review stale legacy findings before accepting a new identity.
+For example, V001 can still flag `underscores` while withholding a
+synonym. If that changes the message alone, version 2 retains the match.
+A correction to the matched span can affect either version. Check
+`baseline summary` with the same profile and inputs before accepting edits.
 `update` or `prune` migrates observable active findings to version 2 and reports
 unmatched opaque hashes as stale. Baseline writes use atomic replacement and
 deterministic ordering. An explicitly requested missing, malformed, unreadable,

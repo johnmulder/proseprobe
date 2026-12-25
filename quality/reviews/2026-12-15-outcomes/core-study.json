@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "study": "phase5-core",
+  "sample": "core",
+  "models": "../2026-12-15-decision/development.json",
+  "source": "briefs.json",
+  "protocol": "../2026-12-15-reevaluation/evaluation-protocol.md",
+  "worker_sha256": "7851cbeb7b61cd5ba073c01b4ea45b2fca4a125cd376a94dc20336b77da98bb3",
+  "seeds": [
+    681,
+    682,
+    683
+  ],
+  "primary": "L-P",
+  "baseline": null,
+  "selection": [
+    {
+      "brief": "OC1",
+      "model": "gemma",
+      "seed": 681
+    },
+    {
+      "brief": "OC2",
+      "model": "oss",
+      "seed": 682
+    },
+    {
+      "brief": "OE1",
+      "model": "oss",
+      "seed": 683
+    },
+    {
+      "brief": "OE2",
+      "model": "gemma",
+      "seed": 681
+    },
+    {
+      "brief": "ON1",
+      "model": "gemma",
+      "seed": 682
+    },
+    {
+      "brief": "ON2",
+      "model": "oss",
+      "seed": 683
+    },
+    {
+      "brief": "OT1",
+      "model": "oss",
+      "seed": 681
+    },
+    {
+      "brief": "OT2",
+      "model": "gemma",
+      "seed": 682
+    },
+    {
+      "brief": "OW1",
+      "model": "gemma",
+      "seed": 683
+    },
+    {
+      "brief": "OW2",
+      "model": "oss",
+      "seed": 681
+    },
+    {
+      "brief": "OR1",
+      "model": "oss",
+      "seed": 682
+    },
+    {
+      "brief": "OR2",
+      "model": "gemma",
+      "seed": 683
+    }
+  ]
+}

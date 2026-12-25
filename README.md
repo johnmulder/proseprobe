@@ -7,7 +7,9 @@ A Unix-style linter for common prose, documentation, and Markdown problems.
 
 ## Overview
 
-Overused vocabulary, structural clichés, promotional language, and careless markup creep into documentation and code all the time. **ProseProbe** detects these bad practices and helps you write clearer, more direct prose.
+**ProseProbe** flags wording and markup for review in documentation and code.
+It shows the source location and offers a suggestion when one is available.
+You decide which changes serve the reader.
 
 ## Features
 
@@ -88,6 +90,12 @@ See the
 [configuration guide](https://github.com/johnmulder/proseprobe/blob/main/docs/configuration.md)
 for watch mode, standard input, baselines, filters, output formats, and
 integrations.
+
+### Editing a draft with a local model
+
+Start with [one edit from the brief and draft](https://github.com/johnmulder/proseprobe/blob/main/docs/agent-integration.md#a-single-pass-with-a-local-model).
+Check the facts and exact wording against the brief. Review ProseProbe
+findings separately. An edit can clear a warning and still change the meaning.
 
 ## Detection Categories
 

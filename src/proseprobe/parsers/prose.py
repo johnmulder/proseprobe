@@ -273,3 +273,12 @@ def iter_prose_scopes(content: str, filename: str) -> list[ProseBlock]:
     if not lines:
         return []
     return [ProseBlock("body", lines[0][0], lines[-1][0], tuple(lines))]
+
+
+def iter_sentence_scopes(content: str, filename: str) -> Iterator[list[ProseSentence]]:
+    """Count across paragraphs in a document or a single Python prose block."""
+    if filename.lower().endswith(".py"):
+        for block in iter_prose_scopes(content, filename):
+            yield _sentences_from_blocks([block])
+    else:
+        yield iter_prose_sentences(content, filename)
